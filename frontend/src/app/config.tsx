@@ -1,34 +1,27 @@
-import { useState } from "react"
-import { ChevronDown, ClipboardList, FolderCog, ListChecks, LogOut, ShieldCheck, Table2, UserRound, KeyRound } from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { go, type AppConfig } from "@/shell/types"
+import { ChevronDown, ClipboardList, ListChecks, Settings2, ShieldCheck, Table2, UserRound } from "lucide-react"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import type { AppConfig, UserMenuProps } from "@/shell/types"
 import logo from "@/assets/logo-mark.png"
 import { BangDiem } from "./BangDiem"
-import { ChiTiet } from "./NhanVien"
-import { CuaToi } from "./CuaToi"
-import { DangNhap } from "./DangNhap"
+import { CaiDat } from "./CaiDat"
 import { DanhMuc } from "./DanhMuc"
 import { LuotTru } from "./LuotTru"
-import { QuanTri } from "./QuanTri"
-import { PasswordDialog, TruDiemDialog } from "./dialogs"
-import { ME } from "./mock"
+import { ChiTiet } from "./NhanVien"
+import { TruDiemDialog } from "./dialogs"
+import { savedLayout, saveLayout } from "./store"
 
-function UserMenu() {
-  const [pw, setPw] = useState(false)
+// Giai đoạn 1 chưa có đăng nhập: menu tài khoản chỉ để chọn bố cục
+function UserMenu({ variants, variant, setVariant }: UserMenuProps) {
   return (
-    <>
-      <DropdownMenu>
-        <DropdownMenuTrigger className="flex items-center gap-1.5 hover:text-white"><UserRound className="size-3.5" /> {ME.name} · {ME.role} <ChevronDown className="size-3" /></DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
-          <DropdownMenuLabel>Xem thử giao diện theo vai trò</DropdownMenuLabel>
-          <DropdownMenuItem onSelect={() => go("cua-toi")}><UserRound /> Màn hình của nhân viên</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => setPw(true)}><KeyRound /> Đổi mật khẩu</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => go("dang-nhap")}><LogOut /> Đăng xuất</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <PasswordDialog open={pw} onClose={() => setPw(false)} />
-    </>
+    <DropdownMenu>
+      <DropdownMenuTrigger className="flex items-center gap-1.5 hover:text-white"><UserRound className="size-3.5" /> Quản trị viên <ChevronDown className="size-3" /></DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuLabel>Bố cục màn hình</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={variant.id} onValueChange={(v) => { saveLayout(v); setVariant(v) }}>
+          {variants.map((v) => <DropdownMenuRadioItem key={v.id} value={v.id}>{v.label}</DropdownMenuRadioItem>)}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -39,14 +32,13 @@ export const config: AppConfig = {
   logo,
   userMenu: UserMenu,
   overlay: TruDiemDialog,
+  initialVariant: savedLayout,
   screens: [
     { id: "bang-diem", label: "Bảng điểm", icon: Table2, component: BangDiem },
-    { id: "luot-tru", label: "Lượt trừ, phản hồi", icon: ListChecks, component: LuotTru },
+    { id: "luot-tru", label: "Lượt trừ", icon: ListChecks, component: LuotTru },
     { id: "danh-muc", label: "Danh mục", icon: ClipboardList, component: DanhMuc },
-    { id: "quan-tri", label: "Quản trị", icon: FolderCog, component: QuanTri },
+    { id: "cai-dat", label: "Cài đặt", icon: Settings2, component: CaiDat },
     { id: "chi-tiet", label: "Chi tiết nhân viên", icon: UserRound, component: ChiTiet, parent: "bang-diem" },
-    { id: "cua-toi", label: "Điểm của tôi", icon: UserRound, component: CuaToi, hidden: true },
-    { id: "dang-nhap", label: "Đăng nhập", icon: LogOut, component: DangNhap, hidden: true, bare: true },
   ],
   variants: [
     { id: "a", label: "A · Bảng điểm", layout: "topbar" },

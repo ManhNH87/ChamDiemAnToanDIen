@@ -8,7 +8,7 @@ import { go, type AppConfig } from "./types"
 // Nội dung khai báo trong src/app/config.tsx
 export function AppShell({ config }: { config: AppConfig }) {
   const asked = new URLSearchParams(location.search).get("v")
-  const [variantId, setVariantId] = useState(asked ?? config.variants[0].id)
+  const [variantId, setVariantId] = useState(asked ?? config.initialVariant?.() ?? config.variants[0].id)
   const [hash, setHash] = useState(location.hash.slice(1))
   const variant = config.variants.find((v) => v.id === variantId) ?? config.variants[0]
   const screen = config.screens.find((s) => s.id === hash) ?? config.screens.find((s) => !s.bare) ?? config.screens[0]
@@ -31,7 +31,8 @@ export function AppShell({ config }: { config: AppConfig }) {
 
   if (screen.bare) return <TooltipProvider><screen.component variant={variant} />{extras}</TooltipProvider>
 
-  const switcher = config.variants.length > 1 && (
+  // Không có menu tài khoản thì hiện nút đổi bố cục trên đầu trang
+  const switcher = !UserMenu && config.variants.length > 1 && (
     <div className="flex items-center gap-1 rounded-md border border-dashed px-2 py-1 text-xs">
       <span className="text-muted-foreground">Bố cục:</span>
       {config.variants.map((v) => (
@@ -60,8 +61,8 @@ export function AppShell({ config }: { config: AppConfig }) {
         {/* Dải trên */}
         <div className="bg-[var(--evn-navy)] text-white/85">
           <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-1 text-xs lg:px-6">
-            <span>Thứ Tư, 09/12/2026</span>
-            <span className="ml-auto">{UserMenu && <UserMenu />}</span>
+            <span className="first-letter:uppercase">{new Date().toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })}</span>
+            <span className="ml-auto">{UserMenu && <UserMenu variants={config.variants} variant={variant} setVariant={setVariantId} />}</span>
           </div>
         </div>
         {/* Đầu trang có logo */}

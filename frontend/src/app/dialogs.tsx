@@ -1,92 +1,119 @@
-import { useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { toast } from "sonner"
-import { AlertTriangle, Camera, Download, FileSpreadsheet, Upload } from "lucide-react"
+import { AlertTriangle, Camera, Download, FileSpreadsheet, Upload, X } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import { depts, TODAY, type Deduction } from "./mock"
-import { deptName, empOf, fmt, isLocked, log, monthOf, set, useStore } from "./store"
+import { api, ApiError, type Criterion, type Deduction, type Dept, type Employee, type ImportResult } from "./api"
+import { dmy, fmt, refresh, set, useApi, useStore } from "./store"
 
-const toIso = (dmy: string) => dmy.split("/").reverse().join("-")
-const toDmy = (iso: string) => iso.split("-").reverse().join("/")
+export function useDepts() {
+  return useApi<Dept[]>(() => api.depts(), [])
+}
+
+export function DeptSelect({ value, onChange, all, depts }: { value: number | "all"; onChange: (v: number | "all") => void; all?: boolean; depts?: Dept[] }) {
+  const q = useDepts()
+  const list = depts ?? q.data ?? []
+  return (
+    <NativeSelect value={String(value)} onChange={(e) => onChange(e.target.value === "all" ? "all" : Number(e.target.value))}>
+      {all && <NativeSelectOption value="all">Tất cả phòng ban</NativeSelectOption>}
+      {!all && !list.length && <NativeSelectOption value="">Chưa có phòng ban</NativeSelectOption>}
+      {list.map((d) => <NativeSelectOption key={d.id} value={String(d.id)}>{d.name}</NativeSelectOption>)}
+    </NativeSelect>
+  )
+}
 
 /** Hộp thoại Trừ điểm dùng chung, mở bằng set({ tru: { empId } }) */
 export function TruDiemDialog() {
   const s = useStore()
   const open = !!s.tru
-  const first = s.tru?.empId ? empOf(s.tru.empId) : undefined
-  const [deptId, setDeptId] = useState("")
-  const [empId, setEmpId] = useState("")
-  const [code, setCode] = useState("")
-  const [date, setDate] = useState(toIso(TODAY))
+  const [meta, setMeta] = useState<{ today: string }>()
+  const [depts, setDepts] = useState<Dept[]>([])
+  const [emps, setEmps] = useState<Employee[]>([])
+  const [crits, setCrits] = useState<Criterion[]>([])
+  const [deptId, setDeptId] = useState<number>()
+  const [empId, setEmpId] = useState<number>()
+  const [critId, setCritId] = useState<number>()
+  const [date, setDate] = useState("")
   const [note, setNote] = useState("")
+  const [photo, setPhoto] = useState<File | null>(null)
+  const [dup, setDup] = useState(false)
   const [confirmDup, setConfirmDup] = useState(false)
-  const [lastKey, setLastKey] = useState<string>()
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string>()
+  const fileRef = useRef<HTMLInputElement>(null)
 
-  // Đặt lại form mỗi lần mở
-  const key = open ? `${s.tru?.empId ?? ""}` : undefined
-  if (key !== lastKey) {
-    setLastKey(key)
-    setDeptId(first?.deptId ?? "vh"); setEmpId(first?.id ?? ""); setCode(""); setDate(toIso(TODAY)); setNote(""); setConfirmDup(false)
-  }
+  // Mở hộp thoại: tải phòng, nhân viên đang làm, đặt lại form
+  useEffect(() => {
+    if (!open) return
+    setErr(undefined); setCritId(undefined); setNote(""); setPhoto(null); setDup(false); setConfirmDup(false)
+    Promise.all([api.meta(), api.depts(), api.employees()]).then(([m, d, e]) => {
+      setMeta(m); setDate(m.today); setDepts(d); setEmps(e)
+      const pre = e.find((x) => x.id === s.tru?.empId)
+      setDeptId(pre?.dept_id ?? (s.deptId !== "all" ? s.deptId : d[0]?.id)); setEmpId(pre?.id)
+    }).catch((x: Error) => setErr(x.message))
+  }, [open, s.tru?.empId]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const emps = s.employees.filter((e) => e.deptId === deptId && e.active)
-  const crits = s.criteria.filter((c) => c.deptId === deptId && c.active)
-  const crit = crits.find((c) => c.code === code)
-  const future = date > toIso(TODAY)
-  const dup = s.deductions.some((d) => d.empId === empId && d.code === code && d.date === toDmy(date) && d.status === "active")
-  const ok = empId && crit && date && !future && (!dup || confirmDup)
+  useEffect(() => {
+    if (!open || !deptId) { setCrits([]); return }
+    api.criteria(deptId).then((c) => setCrits(c.filter((x) => x.active))).catch((x: Error) => setErr(x.message))
+  }, [open, deptId])
 
-  const save = () => {
-    const e = empOf(empId)!
-    const row: Deduction = {
-      id: `N${Date.now()}`, empId, deptId, code: crit!.code, content: crit!.content, points: crit!.points,
-      date: toDmy(date), note: note || undefined, by: "Trần Thị Hoa", status: "active",
-    }
-    set((st) => ({ deductions: [row, ...st.deductions], tru: undefined }))
-    log("Trừ điểm", `${e.id} – ${crit!.code} – ${fmt(crit!.points)} điểm`)
-    toast.success(`Đã trừ ${fmt(crit!.points)} điểm của ${e.name}`)
+  const deptEmps = emps.filter((e) => e.dept_id === deptId)
+  const crit = crits.find((c) => c.id === critId)
+  const future = !!meta && date > meta.today
+  const ok = empId && crit && date && !future && (!dup || confirmDup) && !busy
+
+  const close = () => set({ tru: undefined })
+  const save = async () => {
+    setBusy(true); setErr(undefined)
+    try {
+      await api.deduct({ employee_id: empId!, criterion_id: critId!, date, note, confirm_duplicate: confirmDup, photo })
+      const e = emps.find((x) => x.id === empId)!
+      toast.success(`Đã trừ ${fmt(crit!.points)} điểm của ${e.name}`)
+      close(); refresh()
+    } catch (x) {
+      if (x instanceof ApiError && x.status === 409) setDup(true)
+      else setErr((x as Error).message)
+    } finally { setBusy(false) }
   }
 
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && set({ tru: undefined })}>
+    <Dialog open={open} onOpenChange={(o) => !o && close()}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Trừ điểm</DialogTitle>
-          <DialogDescription>Trừ là tính ngay. Nhân viên sẽ thấy lượt trừ và có thể phản hồi.</DialogDescription>
+          <DialogDescription>Trừ là tính ngay vào điểm tháng của ngày vi phạm.</DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <div className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel>Phòng ban</FieldLabel>
-              <NativeSelect value={deptId} onChange={(e) => { setDeptId(e.target.value); setEmpId(""); setCode("") }}>
-                {depts.map((d) => <NativeSelectOption key={d.id} value={d.id}>{d.name}</NativeSelectOption>)}
-              </NativeSelect>
-              <FieldDescription>Quản lý chỉ thấy phòng mình phụ trách.</FieldDescription>
+              <DeptSelect depts={depts} value={deptId ?? "all"} onChange={(v) => { setDeptId(v as number); setEmpId(undefined); setCritId(undefined); setDup(false) }} />
             </Field>
             <Field>
               <FieldLabel>Nhân viên</FieldLabel>
-              <NativeSelect value={empId} onChange={(e) => setEmpId(e.target.value)}>
+              <NativeSelect value={empId ?? ""} onChange={(e) => { setEmpId(Number(e.target.value) || undefined); setDup(false) }}>
                 <NativeSelectOption value="">Chọn nhân viên</NativeSelectOption>
-                {emps.map((e) => <NativeSelectOption key={e.id} value={e.id}>{e.id} – {e.name}</NativeSelectOption>)}
+                {deptEmps.map((e) => <NativeSelectOption key={e.id} value={e.id}>{e.code} – {e.name}</NativeSelectOption>)}
               </NativeSelect>
               <FieldDescription>Người đã nghỉ việc không có trong danh sách.</FieldDescription>
             </Field>
           </div>
           <Field>
             <FieldLabel>Tiêu chí vi phạm</FieldLabel>
-            <NativeSelect value={code} onChange={(e) => setCode(e.target.value)}>
-              <NativeSelectOption value="">Chọn tiêu chí của {deptName(deptId)}</NativeSelectOption>
+            <NativeSelect value={critId ?? ""} onChange={(e) => { setCritId(Number(e.target.value) || undefined); setDup(false) }}>
+              <NativeSelectOption value="">{crits.length ? "Chọn tiêu chí" : "Phòng này chưa có tiêu chí"}</NativeSelectOption>
               {[...new Set(crits.map((c) => c.group))].map((g) => (
-                <NativeSelectOptGroup key={g} label={g}>
+                <NativeSelectOptGroup key={g} label={g || "Khác"}>
                   {crits.filter((c) => c.group === g).map((c) => (
-                    <NativeSelectOption key={c.code} value={c.code}>{c.code} · {c.content} (−{fmt(c.points)})</NativeSelectOption>
+                    <NativeSelectOption key={c.id} value={c.id}>{c.code} · {c.content} (−{fmt(c.points)})</NativeSelectOption>
                   ))}
                 </NativeSelectOptGroup>
               ))}
@@ -96,13 +123,17 @@ export function TruDiemDialog() {
           <div className="grid grid-cols-2 gap-3">
             <Field data-invalid={future || undefined}>
               <FieldLabel>Ngày vi phạm</FieldLabel>
-              <Input type="date" value={date} max={toIso(TODAY)} onChange={(e) => setDate(e.target.value)} />
+              <Input type="date" value={date} max={meta?.today} onChange={(e) => { setDate(e.target.value); setDup(false) }} />
               {future && <FieldError>Ngày vi phạm không được sau hôm nay.</FieldError>}
             </Field>
             <Field>
               <FieldLabel>Ảnh bằng chứng</FieldLabel>
-              <Button variant="outline" type="button" onClick={() => toast.info("Chọn ảnh từ máy (minh họa)")}><Camera /> Chọn ảnh</Button>
-              <FieldDescription>Không bắt buộc.</FieldDescription>
+              <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+              {photo ? (
+                <div className="flex items-center gap-1 text-sm"><Camera className="size-4 shrink-0" /><span className="truncate">{photo.name}</span>
+                  <Button size="icon" variant="ghost" aria-label="Bỏ ảnh" onClick={() => { setPhoto(null); if (fileRef.current) fileRef.current.value = "" }}><X /></Button></div>
+              ) : <Button variant="outline" type="button" onClick={() => fileRef.current?.click()}><Camera /> Chọn ảnh</Button>}
+              <FieldDescription>Không bắt buộc, tối đa 10 MB.</FieldDescription>
             </Field>
           </div>
           <Field>
@@ -114,253 +145,133 @@ export function TruDiemDialog() {
               <AlertTriangle />
               <AlertTitle>Đã có lượt trừ giống hệt</AlertTitle>
               <AlertDescription>
-                Nhân viên này đã bị trừ cùng tiêu chí trong cùng ngày.
-                <label className="mt-2 flex items-center gap-2"><input type="checkbox" checked={confirmDup} onChange={(e) => setConfirmDup(e.target.checked)} /> Tôi chắc chắn, vẫn lưu</label>
+                Nhân viên này đã bị trừ cùng tiêu chí trong ngày {dmy(date)}.
+                <label className="mt-2 flex items-center gap-2"><Checkbox checked={confirmDup} onCheckedChange={(v) => setConfirmDup(v === true)} /> Tôi chắc chắn, vẫn lưu</label>
               </AlertDescription>
             </Alert>
           )}
+          {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
         </FieldGroup>
         <DialogFooter>
-          <Button variant="outline" onClick={() => set({ tru: undefined })}>Đóng</Button>
-          <Button disabled={!ok} onClick={save}>Trừ điểm</Button>
+          <Button variant="outline" onClick={close}>Đóng</Button>
+          <Button disabled={!ok} onClick={save}>{busy && <Spinner />} Trừ điểm</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   )
 }
 
-/** Hủy lượt trừ: cần lý do; tháng đã khóa thì chỉ quản trị viên */
+/** Hủy lượt trừ: cần lý do; tháng đã khóa thì báo rõ */
 export function CancelDialog({ d, onClose }: { d?: Deduction; onClose: () => void }) {
   const [reason, setReason] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string>()
   if (!d) return null
-  const e = empOf(d.empId)!
-  const locked = isLocked(monthOf(d.date))
-  const save = () => {
-    set((s) => ({ deductions: s.deductions.map((x) => (x.id === d.id ? { ...x, status: "cancelled", cancelReason: reason, cancelledBy: "Trần Thị Hoa" } : x)) }))
-    log("Hủy lượt trừ", `${e.id} – ${d.code}: ${reason}`)
-    toast.success(`Đã hủy, ${e.name} được cộng lại ${fmt(d.points)} điểm`)
-    setReason(""); onClose()
+  const close = () => { setReason(""); setErr(undefined); onClose() }
+  const save = async () => {
+    setBusy(true); setErr(undefined)
+    try {
+      await api.cancel(d.id, reason)
+      toast.success(`Đã hủy, ${d.employee_name} được cộng lại ${fmt(d.points)} điểm`)
+      close(); refresh()
+    } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
+    <Dialog open onOpenChange={(o) => !o && close()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Hủy lượt trừ</DialogTitle>
-          <DialogDescription>{e.name} · {d.code} · −{fmt(d.points)} điểm · ngày {d.date}</DialogDescription>
+          <DialogDescription>{d.employee_name} · {d.code} · −{fmt(d.points)} điểm · ngày {dmy(d.date)}</DialogDescription>
         </DialogHeader>
-        {locked && (
+        {d.locked && (
           <Alert className="border-amber-300">
             <AlertTriangle />
-            <AlertTitle>Tháng {monthOf(d.date)} đã khóa</AlertTitle>
-            <AlertDescription>Quản lý phòng không hủy được. Bạn đang hủy với quyền quản trị viên, việc này được ghi vào nhật ký.</AlertDescription>
+            <AlertTitle>Tháng đã khóa</AlertTitle>
+            <AlertDescription>Bạn đang hủy với quyền quản trị viên. Điểm của tháng đó sẽ thay đổi.</AlertDescription>
           </Alert>
         )}
         <Field>
           <FieldLabel>Lý do hủy</FieldLabel>
-          <Textarea rows={2} value={reason} onChange={(ev) => setReason(ev.target.value)} placeholder="Ví dụ: Ghi nhầm người" />
+          <Textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ví dụ: Ghi nhầm người" />
         </Field>
+        {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Đóng</Button>
-          <Button variant="destructive" disabled={!reason.trim()} onClick={save}>Hủy lượt trừ</Button>
+          <Button variant="outline" onClick={close}>Đóng</Button>
+          <Button variant="destructive" disabled={!reason.trim() || busy} onClick={save}>{busy && <Spinner />} Hủy lượt trừ</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   )
 }
 
-/** Quản lý trả lời phản hồi: giữ nguyên (kèm lý do) hoặc hủy lượt trừ */
-export function ReplyDialog({ d, onClose }: { d?: Deduction; onClose: () => void }) {
-  const [choice, setChoice] = useState<"keep" | "cancel">("keep")
-  const [reason, setReason] = useState("")
-  if (!d?.feedback) return null
-  const e = empOf(d.empId)!
-  const save = () => {
-    set((s) => ({
-      deductions: s.deductions.map((x) => x.id !== d.id ? x : {
-        ...x, feedback: { ...x.feedback!, reply: choice, replyReason: reason, repliedBy: "Trần Thị Hoa" },
-        ...(choice === "cancel" ? { status: "cancelled" as const, cancelReason: reason, cancelledBy: "Trần Thị Hoa" } : {}),
-      }),
-    }))
-    log("Trả lời phản hồi", `${e.id} – ${d.code}: ${choice === "keep" ? "Giữ nguyên" : "Hủy lượt trừ"}`)
-    toast.success(choice === "keep" ? "Đã trả lời: giữ nguyên" : `Đã hủy, ${e.name} được cộng lại ${fmt(d.points)} điểm`)
-    setReason(""); onClose()
-  }
-  return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Trả lời phản hồi</DialogTitle>
-          <DialogDescription>{e.name} · {d.code} · −{fmt(d.points)} điểm · ngày {d.date}</DialogDescription>
-        </DialogHeader>
-        <div className="bg-muted rounded-lg p-3 text-sm">
-          <div className="text-muted-foreground mb-1 text-xs">Nhân viên viết lúc {d.feedback.sentAt}</div>
-          {d.feedback.text}
-        </div>
-        <FieldGroup>
-          <RadioGroup value={choice} onValueChange={(v) => setChoice(v as "keep" | "cancel")}>
-            <label className="flex items-center gap-2"><RadioGroupItem value="keep" /> Giữ nguyên lượt trừ</label>
-            <label className="flex items-center gap-2"><RadioGroupItem value="cancel" /> Hủy lượt trừ, cộng lại {fmt(d.points)} điểm</label>
-          </RadioGroup>
-          <Field>
-            <FieldLabel>Lý do</FieldLabel>
-            <Textarea rows={2} value={reason} onChange={(ev) => setReason(ev.target.value)} />
-          </Field>
-        </FieldGroup>
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Đóng</Button>
-          <Button disabled={!reason.trim()} onClick={save}>Gửi trả lời</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-/** Nhân viên gửi phản hồi cho một lượt bị trừ */
-export function FeedbackDialog({ d, onClose }: { d?: Deduction; onClose: () => void }) {
-  const [text, setText] = useState("")
-  if (!d) return null
-  const save = () => {
-    set((s) => ({ deductions: s.deductions.map((x) => (x.id === d.id ? { ...x, feedback: { text, sentAt: `${TODAY} 10:00` } } : x)) }))
-    toast.success("Đã gửi phản hồi, quản lý sẽ trả lời")
-    setText(""); onClose()
-  }
-  return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Phản hồi lượt bị trừ</DialogTitle>
-          <DialogDescription>{d.code} · {d.content} · −{fmt(d.points)} điểm · ngày {d.date}</DialogDescription>
-        </DialogHeader>
-        <Field>
-          <FieldLabel>Nội dung phản hồi</FieldLabel>
-          <Textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder="Trình bày lý do, ví dụ: hôm đó em có giấy nghỉ phép" />
-          <FieldDescription>Mỗi lượt trừ chỉ gửi được một lần, trong tháng của lượt trừ.</FieldDescription>
-        </Field>
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Đóng</Button>
-          <Button disabled={!text.trim()} onClick={save}>Gửi phản hồi</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-/** Nhập Excel (minh họa): chọn file, xem kết quả ghi đè và dòng lỗi */
-export function ImportDialog({ open, onClose, title, cols, result, extra }: {
-  open: boolean; onClose: () => void; title: string; cols: string; result: string[]; extra?: ReactNode
+/** Nhập Excel: chọn file, gửi lên, hiện số dòng thêm/ghi đè và dòng lỗi */
+export function ImportDialog({ open, onClose, title, cols, template, upload, extra }: {
+  open: boolean; onClose: () => void; title: string; cols: string; template: string
+  upload: (f: File) => Promise<ImportResult>; extra?: ReactNode
 }) {
-  const [done, setDone] = useState(false)
-  const close = () => { setDone(false); onClose() }
+  const [res, setRes] = useState<ImportResult>()
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string>()
+  const ref = useRef<HTMLInputElement>(null)
+  const close = () => { setRes(undefined); setErr(undefined); onClose() }
+  const pick = async (f?: File) => {
+    if (!f) return
+    setBusy(true); setErr(undefined); setRes(undefined)
+    try { setRes(await upload(f)); refresh() } catch (x) { setErr((x as Error).message) } finally { setBusy(false); if (ref.current) ref.current.value = "" }
+  }
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>File Excel gồm các cột: {cols}. Dòng trùng mã sẽ được ghi đè bằng nội dung mới.</DialogDescription>
+          <DialogDescription>File Excel (.xlsx), dòng đầu là tiêu đề, gồm các cột: {cols}. Dòng trùng mã sẽ được ghi đè bằng nội dung mới; dòng lỗi được bỏ qua.</DialogDescription>
         </DialogHeader>
         {extra}
-        {!done ? (
-          <button type="button" onClick={() => setDone(true)}
-            className="hover:bg-muted flex flex-col items-center gap-2 rounded-lg border border-dashed p-8 text-sm">
-            <Upload className="text-muted-foreground size-6" />
-            Bấm để chọn file Excel (minh họa)
-          </button>
-        ) : (
+        <input ref={ref} type="file" accept=".xlsx" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+        <button type="button" disabled={busy} onClick={() => ref.current?.click()}
+          className="hover:bg-muted flex flex-col items-center gap-2 rounded-lg border border-dashed p-8 text-sm disabled:opacity-60">
+          {busy ? <Spinner className="size-6" /> : <Upload className="text-muted-foreground size-6" />}
+          {busy ? "Đang đọc file..." : res ? "Chọn file khác" : "Bấm để chọn file Excel"}
+        </button>
+        {res && (
           <Alert>
             <FileSpreadsheet />
-            <AlertTitle>{result[0]}</AlertTitle>
-            <AlertDescription><ul className="list-disc pl-4">{result.slice(1).map((r) => <li key={r}>{r}</li>)}</ul></AlertDescription>
+            <AlertTitle>Đã nhận {res.added + res.updated} dòng: thêm mới {res.added}, ghi đè {res.updated}</AlertTitle>
+            {res.errors.length > 0 && <AlertDescription><div>Bỏ qua {res.errors.length} dòng lỗi:</div><ul className="list-disc pl-4">{res.errors.map((r) => <li key={r}>{r}</li>)}</ul></AlertDescription>}
           </Alert>
         )}
+        {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
         <DialogFooter className="sm:justify-between">
-          <Button variant="ghost" onClick={() => toast.info("Đã tải file mẫu trống (minh họa)")}><Download /> Tải file mẫu</Button>
-          <Button onClick={close}>{done ? "Xong" : "Đóng"}</Button>
+          <Button variant="ghost" asChild><a href={template} download><Download /> Tải file mẫu</a></Button>
+          <Button onClick={close}>{res ? "Xong" : "Đóng"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   )
 }
 
-/** Nút xuất Excel: theo bộ lọc đang xem hoặc toàn bộ */
-export function ExportButton({ filterText }: { filterText: string }) {
-  const s = useStore()
-  const go = (what: string) => toast.success(`Đã tạo file Excel ${what} – 2 trang: Tổng hợp, Chi tiết (minh họa)`)
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild><Button variant="outline"><FileSpreadsheet /> Xuất Excel</Button></DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
-        <DropdownMenuLabel>Tháng {s.month}</DropdownMenuLabel>
-        <DropdownMenuItem onSelect={() => go(`theo bộ lọc (${filterText})`)}>Theo bộ lọc đang xem<span className="text-muted-foreground ml-auto text-xs">{filterText}</span></DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => go("toàn bộ công ty")}>Toàn bộ công ty</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
-
-/** Đổi mật khẩu: tối thiểu 8 ký tự, có cả chữ và số */
-export function PasswordDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [p1, setP1] = useState("")
-  const [p2, setP2] = useState("")
-  const weak = p1.length > 0 && (p1.length < 8 || !/[a-zA-Z]/.test(p1) || !/\d/.test(p1))
-  const diff = p2.length > 0 && p1 !== p2
-  return (
-    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="sm:max-w-sm">
-        <DialogHeader><DialogTitle>Đổi mật khẩu</DialogTitle></DialogHeader>
-        <PasswordFields p1={p1} p2={p2} setP1={setP1} setP2={setP2} weak={weak} diff={diff} withOld />
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Đóng</Button>
-          <Button disabled={!p1 || weak || diff || !p2} onClick={() => { toast.success("Đã đổi mật khẩu"); setP1(""); setP2(""); onClose() }}>Lưu</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-export function PasswordFields({ p1, p2, setP1, setP2, weak, diff, withOld }: {
-  p1: string; p2: string; setP1: (v: string) => void; setP2: (v: string) => void; weak: boolean; diff: boolean; withOld?: boolean
-}) {
-  return (
-    <FieldGroup>
-      {withOld && <Field><FieldLabel>Mật khẩu hiện tại</FieldLabel><Input type="password" /></Field>}
-      <Field data-invalid={weak || undefined}>
-        <FieldLabel>Mật khẩu mới</FieldLabel>
-        <Input type="password" value={p1} onChange={(e) => setP1(e.target.value)} />
-        {weak ? <FieldError>Cần ít nhất 8 ký tự, có cả chữ và số.</FieldError> : <FieldDescription>Ít nhất 8 ký tự, có cả chữ và số.</FieldDescription>}
-      </Field>
-      <Field data-invalid={diff || undefined}>
-        <FieldLabel>Nhập lại mật khẩu mới</FieldLabel>
-        <Input type="password" value={p2} onChange={(e) => setP2(e.target.value)} />
-        {diff && <FieldError>Hai lần nhập không khớp.</FieldError>}
-      </Field>
-    </FieldGroup>
-  )
-}
-
-/** Hộp thoại form đơn giản dùng cho thêm/sửa nhân viên, tiêu chí, tài khoản, nhóm */
+/** Hộp thoại form: onSave trả lỗi thì hiện lỗi, không đóng */
 export function FormDialog({ open, onClose, title, children, saveText = "Lưu", onSave }: {
-  open: boolean; onClose: () => void; title: string; children: ReactNode; saveText?: string; onSave?: () => void
+  open: boolean; onClose: () => void; title: string; children: ReactNode; saveText?: string; onSave: () => Promise<unknown>
 }) {
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string>()
+  const close = () => { setErr(undefined); onClose() }
+  const save = async () => {
+    setBusy(true); setErr(undefined)
+    try { await onSave(); toast.success("Đã lưu"); close(); refresh() } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
+  }
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+    <Dialog open={open} onOpenChange={(o) => !o && close()}>
       <DialogContent>
         <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
         <FieldGroup>{children}</FieldGroup>
+        {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Đóng</Button>
-          <Button onClick={() => { onSave?.(); toast.success("Đã lưu (minh họa)"); onClose() }}>{saveText}</Button>
+          <Button variant="outline" onClick={close}>Đóng</Button>
+          <Button disabled={busy} onClick={save}>{busy && <Spinner />} {saveText}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
-}
-
-export function DeptSelect({ value, onChange, all }: { value: string; onChange: (v: string) => void; all?: boolean }) {
-  return (
-    <NativeSelect value={value} onChange={(e) => onChange(e.target.value)}>
-      {all && <NativeSelectOption value="all">Tất cả phòng ban</NativeSelectOption>}
-      {depts.map((d) => <NativeSelectOption key={d.id} value={d.id}>{d.name}</NativeSelectOption>)}
-    </NativeSelect>
   )
 }

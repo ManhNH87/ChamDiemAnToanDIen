@@ -15,11 +15,15 @@ export type Screen = {
 }
 export type AppConfig = {
   name: string; subtitle?: string; icon: LucideIcon; logo?: string; screens: Screen[]; variants: Variant[]
-  /** Góc phải đầu trang (tài khoản đang đăng nhập) */
-  userMenu?: ComponentType
+  /** Góc phải đầu trang (tài khoản đang đăng nhập); nhận cách đổi bố cục */
+  userMenu?: ComponentType<UserMenuProps>
+  /** Bố cục mở lần đầu (ví dụ lựa chọn đã nhớ) */
+  initialVariant?: () => string | undefined
   /** Thành phần nổi dùng chung, ví dụ hộp thoại mở được từ nhiều màn hình */
   overlay?: ComponentType
 }
+
+export type UserMenuProps = { variants: Variant[]; variant: Variant; setVariant: (id: string) => void }
 
 /** Chuyển màn hình từ bất kỳ đâu */
 export const go = (screenId: string) => { location.hash = screenId }
