@@ -8,7 +8,7 @@ Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 
 
 ## Chức năng
 - F1. Quản lý phòng ban, phân xưởng: thêm, sửa tên (6 đơn vị ban đầu).
-- F2. Quản lý nhân sự: thêm, sửa, tìm theo mã hoặc tên, lọc theo phòng; nhập danh sách từ Excel; nhân viên nghỉ việc thì ẩn đi nhưng giữ lịch sử điểm.
+- F2. Quản lý nhân sự: thêm, sửa, tìm theo mã hoặc tên, lọc theo phòng; nhập danh sách từ Excel (trùng mã NV thì ghi đè, dòng lỗi thì bỏ qua và liệt kê); nhân viên nghỉ việc thì ẩn đi nhưng giữ lịch sử điểm.
 - F3. Quản lý tiêu chí trừ điểm theo từng phòng: thêm, sửa, ngưng dùng; tải lên từ Excel, tiêu chí trùng mã trong cùng phòng thì ghi đè bằng nội dung mới.
 - F4. Trừ điểm: chọn nhân viên, tiêu chí (số điểm lấy theo tiêu chí), ngày vi phạm, ghi chú, ảnh bằng chứng (không bắt buộc). Trừ là tính ngay, không cần duyệt.
 - F5. Bảng điểm tháng: điểm còn lại = 100 trừ tổng điểm các lượt trừ còn hiệu lực trong tháng; xếp loại Tốt / Khá / Cần nhắc nhở; lọc theo tháng, phòng, xếp loại; bấm vào số tổng hợp thì lọc đúng những người được đếm.
@@ -18,11 +18,11 @@ Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 
 - F9. Quản lý người dùng: sửa thông tin, đặt lại mật khẩu, khóa hoặc mở tài khoản, gán nhóm quyền và phòng phụ trách.
 - F10. Nhóm quyền: quản trị viên tạo nhóm và đánh dấu các chức năng nhóm được dùng. Ba nhóm có sẵn: Quản trị viên (tất cả), Quản lý phòng (trừ điểm, xem và trả lời phản hồi của phòng mình), Nhân viên (chỉ xem điểm của mình và gửi phản hồi).
 - F11. Phạm vi phòng: quản lý chỉ thấy và trừ điểm được nhân viên thuộc phòng mình phụ trách.
-- F12. Phản hồi: nhân viên gửi phản hồi cho một lượt bị trừ. Quản lý trả lời bằng "Giữ nguyên" (kèm lý do) hoặc "Hủy lượt trừ".
+- F12. Phản hồi: nhân viên gửi phản hồi cho một lượt bị trừ, mỗi lượt một lần, chỉ trong tháng của lượt trừ. Quản lý trả lời bằng "Giữ nguyên" (kèm lý do) hoặc "Hủy lượt trừ".
 - F13. Màn hình "Điểm của tôi" cho nhân viên: điểm tháng này, xếp loại, các lượt bị trừ, nút phản hồi, đổi mật khẩu.
-- F14. Bảo mật: mật khẩu lưu dạng mã hóa; nhập sai 5 lần liên tiếp thì khóa tài khoản 15 phút; tự đăng xuất sau 30 phút không thao tác.
+- F14. Bảo mật: mật khẩu lưu dạng mã hóa; nhập sai 5 lần liên tiếp thì khóa tài khoản 15 phút; tự đăng xuất sau 30 phút không thao tác (3 con số này sửa được trong Cài đặt).
 - F15. Nhật ký thao tác: ghi ai làm gì, lúc nào (trừ điểm, hủy, trả lời phản hồi, đổi quyền, đặt lại mật khẩu, tải tiêu chí). Không ai sửa hay xóa được nhật ký.
-- F16. Cài đặt điểm: điểm đầu tháng và ngưỡng xếp loại sửa được (mặc định 100; Tốt = 100; Khá từ 80 đến dưới 100; Cần nhắc nhở dưới 80).
+- F16. Cài đặt điểm: điểm đầu tháng và ngưỡng xếp loại sửa được (mặc định 100; Tốt = 100; Khá từ 80 đến dưới 100; Cần nhắc nhở dưới 80). Điểm được phép xuống dưới 0 để thấy đúng mức vi phạm (bị trừ 115 điểm thì còn −15).
 - F17. Xuất Excel: theo bộ lọc đang xem hoặc toàn bộ. Trang 1 "Tổng hợp": Mã NV, Họ tên, Phòng ban, Tháng, Số lần bị trừ, Tổng điểm bị trừ, Điểm còn lại, Xếp loại. Trang 2 "Chi tiết": Ngày, Mã NV, Họ tên, Phòng ban, Tiêu chí, Số điểm, Người trừ, Ghi chú, Tình trạng.
 - F18. Thống kê theo phòng trong tháng: số nhân viên, điểm trung bình, số người mỗi loại; 5 tiêu chí bị vi phạm nhiều nhất.
 - F19. Ba kiểu bố cục: A (bảng điểm, menu ngang), B (danh sách bên trái, chi tiết bên phải, menu dọc), C (thẻ phòng ban ở đầu trang). Mỗi người tự chọn trong menu tài khoản, ứng dụng nhớ lựa chọn cho lần sau; mặc định A. Giao diện theo phong cách EVN, logo EVNGENCO1 – Công ty Thủy điện Đồng Nai.
@@ -59,13 +59,6 @@ Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 
 - R6 (`tieu_chi_loi`). Dòng Excel tiêu chí thiếu mã, thiếu nội dung, hoặc điểm không phải số lớn hơn 0 thì bỏ qua dòng đó và liệt kê dòng lỗi sau khi tải.
 - R7 (`nhan_vien_nghi`). Nhân viên đã nghỉ thì không chọn được khi trừ điểm.
 - R8 (`mat_khau_yeu`). Mật khẩu mới dưới 8 ký tự, hoặc không có cả chữ và số, thì chặn.
-
-## Cần xác nhận
-- Dòng lỗi khi tải tiêu chí thì bỏ qua dòng đó, các dòng đúng vẫn được nhận (R6). Chủ ứng dụng xác nhận.
-- Nhập danh sách nhân sự từ Excel: trùng mã NV thì ghi đè, giống cách làm với tiêu chí. Chủ ứng dụng xác nhận.
-- Điểm có xuống dưới 0 không: tạm cho xuống dưới 0 để thấy đúng mức vi phạm (ví dụ bị trừ 115 điểm thì còn -15). Chủ ứng dụng xác nhận.
-- Nhân viên chỉ gửi phản hồi được trong tháng của lượt trừ, mỗi lượt một lần. Chủ ứng dụng xác nhận.
-- Ngưỡng khóa tài khoản (sai 5 lần, khóa 15 phút) và tự đăng xuất sau 30 phút: tạm theo đề xuất, sửa được trong Cài đặt. Bộ phận an toàn thông tin xác nhận.
 
 ## Dùng AI
 Không.
