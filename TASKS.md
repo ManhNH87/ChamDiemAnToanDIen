@@ -1,6 +1,6 @@
 # Danh sách việc
 
-## GĐ1. Nền tảng: nhân sự, tiêu chí, trừ điểm — đang làm
+## GĐ1. Nền tảng: nhân sự, tiêu chí, trừ điểm — xong
 - [x] Dựng khung máy chủ, cơ sở dữ liệu, migration
 - [x] Phòng ban, nhân sự, nhập Excel nhân sự, đánh dấu nghỉ việc (F1, F2)
 - [x] Tiêu chí theo phòng, tải Excel tiêu chí ghi đè theo mã, file mẫu (F3)
