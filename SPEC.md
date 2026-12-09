@@ -26,6 +26,8 @@ Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 
 - F17. Xuất Excel: theo bộ lọc đang xem hoặc toàn bộ. Trang 1 "Tổng hợp": Mã NV, Họ tên, Phòng ban, Tháng, Số lần bị trừ, Tổng điểm bị trừ, Điểm còn lại, Xếp loại. Trang 2 "Chi tiết": Ngày, Mã NV, Họ tên, Phòng ban, Tiêu chí, Số điểm, Người trừ, Ghi chú, Tình trạng.
 - F18. Thống kê theo phòng trong tháng: số nhân viên, điểm trung bình, số người mỗi loại; 5 tiêu chí bị vi phạm nhiều nhất.
 - F19. Ba kiểu bố cục: A (bảng điểm, menu ngang), B (danh sách bên trái, chi tiết bên phải, menu dọc), C (thẻ phòng ban ở đầu trang). Mỗi người tự chọn trong menu tài khoản, ứng dụng nhớ lựa chọn cho lần sau; mặc định A. Giao diện theo phong cách EVN, logo EVNGENCO1 – Công ty Thủy điện Đồng Nai.
+- F20. Khởi tạo lần đầu: khi chưa có tài khoản nào, mở ứng dụng sẽ hiện màn hình "Tạo tài khoản quản trị viên" gồm Mã NV, Họ tên, Chức vụ (điền sẵn "Chuyên viên IT"), Phòng ban (điền sẵn "Phòng Kỹ thuật – An toàn", chưa có thì tự thêm), mật khẩu. Ứng dụng tạo người đó trong danh sách nhân sự và tài khoản nhóm Quản trị viên. Đã có tài khoản thì màn hình này không hiện nữa.
+- F21. Tạo tài khoản hàng loạt: nút "Tạo tài khoản cho tất cả nhân viên chưa có" trong Quản trị → Người dùng; quản trị viên nhập một mật khẩu ban đầu dùng chung; mọi tài khoản tạo ra thuộc nhóm Nhân viên, bắt buộc đổi mật khẩu ở lần đăng nhập đầu. Nhân viên đã nghỉ việc không được tạo.
 
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
@@ -35,7 +37,7 @@ Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 
 | Tiêu chí | Phòng ban, Mã tiêu chí, Nội dung, Nhóm, Số điểm trừ, Đang dùng / Ngưng | Phòng, Mã, Nội dung, Điểm | Mã không trùng trong cùng phòng; điểm lớn hơn 0, có thể lẻ 0,5 |
 | Lượt trừ | Nhân viên, Tiêu chí, Số điểm (lưu tại lúc trừ), Ngày vi phạm, Ghi chú, Ảnh, Người trừ, Thời điểm ghi, Tình trạng (Hiệu lực / Đã hủy), Lý do hủy, Người hủy | Nhân viên, Tiêu chí, Ngày | Sửa tiêu chí sau này không làm đổi điểm các lượt đã trừ |
 | Phản hồi | Lượt trừ, Nội dung, Thời điểm gửi, Trả lời (Giữ nguyên / Hủy lượt trừ), Lý do, Người trả lời | Nội dung | Mỗi lượt trừ một phản hồi |
-| Tài khoản | Nhân viên, Nhóm quyền, Phòng phụ trách, Mật khẩu (mã hóa), Phải đổi mật khẩu, Khóa / Mở, Lần đăng nhập cuối | Có | |
+| Tài khoản | Nhân viên, Nhóm quyền, Phòng phụ trách, Mật khẩu (mã hóa), Phải đổi mật khẩu, Khóa / Mở, Lần đăng nhập cuối | Có | Mỗi tài khoản gắn với đúng một nhân viên trong danh sách, tên đăng nhập là Mã NV; kể cả quản trị viên và Ban giám đốc. Nhân viên nghỉ việc thì tài khoản bị khóa. |
 | Nhóm quyền | Tên, Danh sách chức năng được dùng | Có | |
 | Nhật ký | Thời điểm, Người làm, Việc làm, Đối tượng, Nội dung trước / sau | Có | Chỉ thêm, không sửa, không xóa |
 | Cài đặt | Điểm đầu tháng, Ngưỡng Tốt, Ngưỡng Khá | Có | |
@@ -88,6 +90,8 @@ Không.
 - [ ] C17. Lọc Phân xưởng Vận hành, tháng 12/2026, bấm "Xuất Excel theo bộ lọc": file có 2 trang Tổng hợp và Chi tiết, chỉ có nhân viên phòng đó, đúng các cột ở F17, điểm ghi kiểu 85 hoặc 92,5.
 - [ ] C18. Thẻ "Theo phòng" tháng 12/2026: mỗi phòng hiện số nhân viên, điểm trung bình, số người Tốt / Khá / Cần nhắc nhở, cộng lại bằng số ở bảng điểm.
 - [ ] C19. Chọn bố cục B trong menu tài khoản rồi đóng và mở lại ứng dụng: vẫn ở bố cục B, bảng điểm hiện danh sách bên trái và chi tiết bên phải, cùng số liệu như bố cục A.
+- [ ] C20. Mở ứng dụng lần đầu (chưa có tài khoản): hiện màn hình Tạo tài khoản quản trị viên với Chức vụ "Chuyên viên IT" và Phòng "Phòng Kỹ thuật – An toàn" điền sẵn. Nhập IT01, Trần Văn IT, mật khẩu Abc12345 rồi lưu: đăng nhập được bằng IT01, IT01 có trong Danh mục → Nhân sự thuộc Phòng Kỹ thuật – An toàn. Mở lại ứng dụng thì vào màn hình đăng nhập, không còn màn hình khởi tạo.
+- [ ] C21. Có 150 nhân viên, 5 người đã có tài khoản, 2 người khác đã nghỉ việc: bấm "Tạo tài khoản cho tất cả nhân viên chưa có" với mật khẩu Ndt2026a thì tạo đúng 143 tài khoản nhóm Nhân viên; NV002 đăng nhập bằng Ndt2026a bị bắt đổi mật khẩu.
 
 ## Giai đoạn
 ### GĐ1. Nền tảng: nhân sự, tiêu chí, trừ điểm
@@ -95,8 +99,8 @@ Không.
 - Hoàn thành khi: C1, C2, C3, C4, C5, C6, C7, C8, C19
 
 ### GĐ2. Đăng nhập, phân quyền, phản hồi
-- Chức năng: F8, F9, F10, F11, F12, F13, F14, F15
-- Hoàn thành khi: C9, C10, C11, C12, C13, C14, C15, C16
+- Chức năng: F8, F9, F10, F11, F12, F13, F14, F15, F20, F21
+- Hoàn thành khi: C9, C10, C11, C12, C13, C14, C15, C16, C20, C21
 
 ### GĐ3. Báo cáo
 - Chức năng: F17, F18
