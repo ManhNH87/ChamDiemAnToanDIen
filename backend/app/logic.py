@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Deduction, Employee, Setting
 
-DEFAULT_SETTINGS = {"start": 100.0, "good": 100.0, "fair": 80.0}
+DEFAULT_SETTINGS = {"start": 100.0, "good": 100.0, "fair": 80.0, "max_fail": 5.0, "lock_min": 15.0, "idle_min": 30.0}
 
 
 def today() -> date:

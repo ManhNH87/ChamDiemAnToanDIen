@@ -1,5 +1,5 @@
 from app import logic
-from tests.helpers import make_dept, make_emp, upload, xlsx
+from tests.helpers import board_rows, emps, make_dept, make_emp, upload, xlsx
 
 
 def test_dept_crud_and_unique(client):
@@ -15,7 +15,7 @@ def test_c1_new_employee_has_full_score(client):
     d = make_dept(client)
     make_emp(client, d)
     month = logic.month_of(logic.today())
-    rows = client.get(f"/api/board?month={month}").json()["rows"]
+    rows = board_rows(client, month)
     assert len(rows) == 1
     assert rows[0]["employee"]["code"] == "NV001"
     assert rows[0]["score"] == 100 and rows[0]["grade"] == "good"
@@ -34,16 +34,16 @@ def test_c8_leave_hides_but_keeps(client):
     d = make_dept(client)
     e = make_emp(client, d)
     client.post(f"/api/employees/{e}/leave")
-    assert client.get("/api/employees").json() == []
-    left = client.get("/api/employees?include_left=true").json()
+    assert emps(client) == []
+    left = emps(client, "?include_left=true")
     assert left[0]["active"] is False
     client.post(f"/api/employees/{e}/return")
-    assert len(client.get("/api/employees").json()) == 1
+    assert len(emps(client)) == 1
 
 
 def test_import_employees_overwrite_and_errors(client):
     d = make_dept(client)
-    make_dept(client, "Phòng Kỹ thuật – An toàn")
+    # Phòng Kỹ thuật – An toàn đã có sẵn từ lúc khởi tạo quản trị viên
     make_emp(client, d, "NV001", "Tên cũ")
     data = xlsx([
         ["Mã NV", "Họ tên", "Phòng ban", "Chức vụ", "Ngày vào làm"],

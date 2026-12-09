@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import pytest
 
 from app import logic
-from tests.helpers import make_crit, make_dept, make_emp
+from tests.helpers import board_rows, make_crit, make_dept, make_emp
 
 TODAY = logic.today()
 MONTH = logic.month_of(TODAY)
@@ -24,7 +24,7 @@ def deduct(client, e, c, day=None, **extra):
 
 
 def row(client, month=MONTH):
-    return client.get(f"/api/board?month={month}").json()["rows"][0]
+    return board_rows(client, month)[0]
 
 
 def test_c4_to_c6_scores_and_grades(setup):
@@ -83,14 +83,14 @@ def test_c8_r7_left_employee_cannot_be_deducted_but_history_stays(setup):
     client.post(f"/api/employees/{e}/leave")
     r = deduct(client, e, c1, confirm_duplicate="true")
     assert r.status_code == 400 and "nghỉ việc" in r.json()["detail"]
-    rows = client.get(f"/api/board?month={MONTH}").json()["rows"]
+    rows = board_rows(client, MONTH)
     assert len(rows) == 1 and rows[0]["employee"]["active"] is False and rows[0]["score"] == 90
 
 
 def test_left_employee_without_deductions_not_on_board(setup):
     client, d, e, *_ = setup
     client.post(f"/api/employees/{e}/leave")
-    assert client.get(f"/api/board?month={MONTH}").json()["rows"] == []
+    assert board_rows(client, MONTH) == []
 
 
 def test_criterion_must_match_employee_dept(setup):
