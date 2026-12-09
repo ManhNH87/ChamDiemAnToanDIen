@@ -7,7 +7,7 @@
 - [x] Trừ điểm kèm ảnh, kiểm tra ngày và trùng lượt, hủy lượt trừ (F4, F7)
 - [x] Bảng điểm tháng, xếp loại, chi tiết nhân viên 6 tháng, cài đặt điểm (F5, F6, F16)
 - [x] Nối giao diện với máy chủ, 3 bố cục nhớ lựa chọn (F19)
-- [ ] Build và chạy thử cả ứng dụng
+- [x] Build và chạy thử cả ứng dụng
 
 ## GĐ2. Đăng nhập, phân quyền, phản hồi — chưa làm
 
