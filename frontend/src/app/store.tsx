@@ -69,7 +69,9 @@ export function GradeBadge({ grade }: { grade: Grade }) {
   return <Badge className={grade === "good" ? tone.ok : grade === "fair" ? tone.warn : tone.bad}>{gradeLabel[grade]}</Badge>
 }
 export function StateBadge({ d }: { d: Deduction }) {
-  return d.status === "cancelled" ? <Badge variant="outline">Đã hủy</Badge> : <Badge className={tone.ok}>Hiệu lực</Badge>
+  if (d.status === "cancelled") return <Badge variant="outline">Đã hủy</Badge>
+  if (d.feedback && !d.feedback.reply) return <Badge className={tone.warn}>Chờ trả lời</Badge>
+  return <Badge className={tone.ok}>Hiệu lực</Badge>
 }
 
 // ---- Ngày hôm nay, tháng hiện tại, danh sách tháng (lấy từ máy chủ một lần) ----

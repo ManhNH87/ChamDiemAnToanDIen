@@ -11,6 +11,7 @@ import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/compon
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { api, ApiError, type Criterion, type Deduction, type Dept, type Employee, type ImportResult } from "./api"
+import { PasswordFields, passwordOk } from "./session"
 import { dmy, fmt, refresh, set, useApi, useStore } from "./store"
 
 export function useDepts() {
@@ -270,6 +271,115 @@ export function FormDialog({ open, onClose, title, children, saveText = "Lưu", 
         <DialogFooter>
           <Button variant="outline" onClick={close}>Đóng</Button>
           <Button disabled={busy} onClick={save}>{busy && <Spinner />} {saveText}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** Nhân viên gửi phản hồi cho một lượt bị trừ (mỗi lượt một lần) */
+export function FeedbackDialog({ d, onClose }: { d?: Deduction; onClose: () => void }) {
+  const [text, setText] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string>()
+  if (!d) return null
+  const close = () => { setText(""); setErr(undefined); onClose() }
+  const save = async () => {
+    setBusy(true); setErr(undefined)
+    try { await api.feedback(d.id, text); toast.success("Đã gửi phản hồi, quản lý sẽ trả lời"); close(); refresh() } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
+  }
+  return (
+    <Dialog open onOpenChange={(o) => !o && close()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Phản hồi lượt bị trừ</DialogTitle>
+          <DialogDescription>{d.code} · {d.content} · −{fmt(d.points)} điểm · ngày {dmy(d.date)}</DialogDescription>
+        </DialogHeader>
+        <Field>
+          <FieldLabel>Nội dung phản hồi</FieldLabel>
+          <Textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Ví dụ: Hôm đó tôi có đeo găng, xin xem lại" />
+          <FieldDescription>Mỗi lượt chỉ gửi được một lần, trong tháng của lượt trừ.</FieldDescription>
+        </Field>
+        {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
+        <DialogFooter>
+          <Button variant="outline" onClick={close}>Đóng</Button>
+          <Button disabled={!text.trim() || busy} onClick={save}>{busy && <Spinner />} Gửi phản hồi</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** Quản lý trả lời phản hồi: Giữ nguyên (kèm lý do) hoặc Hủy lượt trừ */
+export function ReplyDialog({ d, onClose }: { d?: Deduction; onClose: () => void }) {
+  const [choice, setChoice] = useState<"keep" | "cancel">("keep")
+  const [reason, setReason] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string>()
+  if (!d || !d.feedback) return null
+  const close = () => { setChoice("keep"); setReason(""); setErr(undefined); onClose() }
+  const save = async () => {
+    setBusy(true); setErr(undefined)
+    try {
+      await api.reply(d.id, choice, reason)
+      toast.success(choice === "cancel" ? `Đã hủy lượt trừ, ${d.employee_name} được cộng lại ${fmt(d.points)} điểm` : "Đã trả lời: giữ nguyên lượt trừ")
+      close(); refresh()
+    } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
+  }
+  return (
+    <Dialog open onOpenChange={(o) => !o && close()}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Trả lời phản hồi</DialogTitle>
+          <DialogDescription>{d.employee_name} · {d.code} · −{fmt(d.points)} điểm · ngày {dmy(d.date)}</DialogDescription>
+        </DialogHeader>
+        <div className="bg-muted rounded-md p-3 text-sm">“{d.feedback.text}”</div>
+        <div className="grid grid-cols-2 gap-2">
+          {(["keep", "cancel"] as const).map((c) => (
+            <Button key={c} type="button" variant={choice === c ? (c === "cancel" ? "destructive" : "default") : "outline"} onClick={() => setChoice(c)}>
+              {c === "keep" ? "Giữ nguyên" : "Hủy lượt trừ"}
+            </Button>
+          ))}
+        </div>
+        <Field>
+          <FieldLabel>Lý do</FieldLabel>
+          <Textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={choice === "keep" ? "Ví dụ: Có ảnh chụp vi phạm" : "Ví dụ: Xem lại camera, có đeo găng"} />
+          <FieldDescription>Nhân viên sẽ thấy lý do này.{choice === "cancel" && ` Điểm được cộng lại ${fmt(d.points)}.`}</FieldDescription>
+        </Field>
+        {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
+        <DialogFooter>
+          <Button variant="outline" onClick={close}>Đóng</Button>
+          <Button disabled={!reason.trim() || busy} onClick={save}>{busy && <Spinner />} Gửi trả lời</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** Đổi mật khẩu khi đang dùng: phải nhập mật khẩu hiện tại */
+export function PasswordDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [old, setOld] = useState("")
+  const [p1, setP1] = useState("")
+  const [p2, setP2] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string>()
+  const close = () => { setOld(""); setP1(""); setP2(""); setErr(undefined); onClose() }
+  const save = async () => {
+    setBusy(true); setErr(undefined)
+    try { await api.changePassword(old, p1); toast.success("Đã đổi mật khẩu"); close() } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
+  }
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && close()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader><DialogTitle>Đổi mật khẩu</DialogTitle></DialogHeader>
+        <FieldGroup>
+          <Field><FieldLabel>Mật khẩu hiện tại</FieldLabel><Input type="password" autoComplete="current-password" value={old} onChange={(e) => setOld(e.target.value)} /></Field>
+          <PasswordFields p1={p1} p2={p2} setP1={setP1} setP2={setP2} />
+        </FieldGroup>
+        {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
+        <DialogFooter>
+          <Button variant="outline" onClick={close}>Đóng</Button>
+          <Button disabled={!old || !passwordOk(p1, p2) || busy} onClick={save}>{busy && <Spinner />} Đổi mật khẩu</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

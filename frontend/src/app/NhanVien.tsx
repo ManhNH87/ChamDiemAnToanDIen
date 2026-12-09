@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ArrowLeft, Camera, MoreHorizontal, Plus } from "lucide-react"
+import { ArrowLeft, Camera, MessageSquare, MoreHorizontal, Plus } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -8,18 +8,21 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/u
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { go, type ScreenProps } from "@/shell/types"
 import { api, type Deduction } from "./api"
-import { CancelDialog } from "./dialogs"
+import { CancelDialog, ReplyDialog } from "./dialogs"
+import { useCan } from "./session"
 import { dmy, fmt, GradeBadge, Loadable, set, StateBadge, useApi, useMeta, useStore } from "./store"
 
-export function DeductionActions({ d, onCancel, showEmployee }: { d: Deduction; onCancel: (d: Deduction) => void; showEmployee?: boolean }) {
-  if (d.status !== "active" && !d.photo && !showEmployee) return null
+export function DeductionActions({ d, onCancel, onReply, showEmployee }: { d: Deduction; onCancel: (d: Deduction) => void; onReply?: (d: Deduction) => void; showEmployee?: boolean }) {
+  const reply = d.can_reply && onReply
+  if (!d.can_cancel && !d.photo && !showEmployee && !reply) return null
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild><Button size="icon" variant="ghost" aria-label="Thao tác"><MoreHorizontal /></Button></DropdownMenuTrigger>
       <DropdownMenuContent align="end">
+        {reply && <DropdownMenuItem onSelect={() => onReply(d)}><MessageSquare /> Trả lời phản hồi</DropdownMenuItem>}
         {showEmployee && <DropdownMenuItem onSelect={() => { set({ empId: d.employee_id }); go("chi-tiet") }}>Xem nhân viên</DropdownMenuItem>}
         {d.photo && <DropdownMenuItem onSelect={() => window.open(api.photoUrl(d.id), "_blank")}>Xem ảnh bằng chứng</DropdownMenuItem>}
-        {d.status === "active" && <DropdownMenuItem variant="destructive" onSelect={() => onCancel(d)}>Hủy lượt trừ{d.locked && " (tháng đã khóa)"}</DropdownMenuItem>}
+        {d.can_cancel && <DropdownMenuItem variant="destructive" onSelect={() => onCancel(d)}>Hủy lượt trừ{d.locked && " (tháng đã khóa)"}</DropdownMenuItem>}
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -30,14 +33,29 @@ export function CritCell({ d }: { d: Deduction }) {
     <>
       <div><span className="font-medium">{d.code}</span> · {d.content}</div>
       {(d.note || d.photo) && <div className="text-muted-foreground flex items-center gap-1 text-xs">{d.photo && <Camera className="size-3" />}{d.note}</div>}
-      {d.status === "cancelled" && <div className="text-muted-foreground text-xs">Hủy bởi {d.cancelled_by}: {d.cancel_reason}</div>}
+      {d.status === "cancelled" && !(d.feedback?.reply === "cancel") && <div className="text-muted-foreground text-xs">Hủy bởi {d.cancelled_by}: {d.cancel_reason}</div>}
+      {d.feedback && <FeedbackNote d={d} />}
     </>
+  )
+}
+
+/** Phản hồi của nhân viên và câu trả lời của quản lý */
+export function FeedbackNote({ d, mine }: { d: Deduction; mine?: boolean }) {
+  const f = d.feedback!
+  return (
+    <div className="mt-1 flex flex-col gap-0.5 text-xs">
+      <div className="text-muted-foreground flex gap-1"><MessageSquare className="mt-0.5 size-3 shrink-0" />{mine ? "Bạn" : "Phản hồi"}: “{f.text}”</div>
+      {f.reply
+        ? <div className={f.reply === "cancel" ? "text-green-700" : "text-muted-foreground"}>↳ {f.replied_by}: {f.reply === "cancel" ? "Hủy lượt trừ" : "Giữ nguyên"} – {f.reply_reason}</div>
+        : <div className="text-amber-700">↳ Chờ quản lý trả lời</div>}
+    </div>
   )
 }
 
 /** Lượt trừ của một người trong một tháng */
 export function DeductionList({ list, compact }: { list: Deduction[]; compact?: boolean }) {
   const [cancel, setCancel] = useState<Deduction>()
+  const [reply, setReply] = useState<Deduction>()
   if (!list.length) return (
     <Empty className="border py-8"><EmptyHeader><EmptyTitle>Không bị trừ điểm</EmptyTitle><EmptyDescription>Tháng này chưa có lượt trừ nào.</EmptyDescription></EmptyHeader></Empty>
   )
@@ -56,12 +74,13 @@ export function DeductionList({ list, compact }: { list: Deduction[]; compact?: 
               <TableCell className="text-right tabular-nums">−{fmt(d.points)}</TableCell>
               {!compact && <TableCell>{d.by}</TableCell>}
               <TableCell><StateBadge d={d} /></TableCell>
-              <TableCell className="text-right"><DeductionActions d={d} onCancel={setCancel} /></TableCell>
+              <TableCell className="text-right"><DeductionActions d={d} onCancel={setCancel} onReply={setReply} /></TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
       <CancelDialog d={cancel} onClose={() => setCancel(undefined)} />
+      <ReplyDialog d={reply} onClose={() => setReply(undefined)} />
     </>
   )
 }
@@ -70,6 +89,7 @@ export function DeductionList({ list, compact }: { list: Deduction[]; compact?: 
 export function EmployeeDetail({ empId, compact }: { empId: number; compact?: boolean }) {
   const { month } = useMeta()
   const q = useApi(() => (month ? api.summary(empId, month) : new Promise<never>(() => {})), [empId, month])
+  const canDeduct = useCan("deduct")
   return (
     <Loadable q={q} rows={4}>
       {(s) => (
@@ -78,7 +98,7 @@ export function EmployeeDetail({ empId, compact }: { empId: number; compact?: bo
             <CardHeader>
               <CardTitle className="text-lg">{s.employee.name} {!s.employee.active && <Badge variant="outline">Đã nghỉ việc</Badge>}</CardTitle>
               <CardDescription>{[s.employee.code, s.employee.title, s.employee.dept_name, s.employee.joined && `vào làm ${dmy(s.employee.joined)}`].filter(Boolean).join(" · ")}</CardDescription>
-              <CardAction>{s.employee.active && <Button onClick={() => set({ tru: { empId: s.employee.id } })}><Plus /> Trừ điểm</Button>}</CardAction>
+              <CardAction>{canDeduct && s.employee.active && <Button onClick={() => set({ tru: { empId: s.employee.id } })}><Plus /> Trừ điểm</Button>}</CardAction>
             </CardHeader>
             <CardContent className="flex flex-wrap items-end gap-6">
               <div>

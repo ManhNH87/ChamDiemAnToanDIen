@@ -11,6 +11,7 @@ import { api, type Board, type Dept, type Grade, type ScoreRow, type Settings } 
 import { DeptSelect, useDepts } from "./dialogs"
 import { EmployeeDetail } from "./NhanVien"
 import { fmt, gradeLabel, GradeBadge, Loadable, set, useApi, useMeta, useStore } from "./store"
+import { can } from "./session"
 
 const open = (id: number) => { set({ empId: id }); go("chi-tiet") }
 
@@ -33,7 +34,7 @@ function Header({ locked, settings }: { locked?: boolean; settings?: Settings })
         <h2 className="font-heading text-primary text-xl font-bold">Bảng điểm an toàn tháng {month}</h2>
         <p className="text-muted-foreground text-sm">Mỗi người bắt đầu tháng với {fmt(settings?.start ?? 100)} điểm.{locked && " Tháng này đã khóa."}</p>
       </div>
-      <Button onClick={() => set({ tru: {} })}><Plus /> Trừ điểm</Button>
+      {can("deduct") && <Button onClick={() => set({ tru: {} })}><Plus /> Trừ điểm</Button>}
     </div>
   )
 }
@@ -104,7 +105,7 @@ function EmpTable({ rows, showDept = true }: { rows: ScoreRow[]; showDept?: bool
               <TableCell className="text-right text-base font-semibold tabular-nums">{fmt(r.score)}</TableCell>
               <TableCell><GradeBadge grade={r.grade} /></TableCell>
               <TableCell className="text-right">
-                {r.employee.active && <Button size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); set({ tru: { empId: r.employee.id } }) }}>Trừ điểm</Button>}
+                {r.employee.active && can("deduct") && <Button size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); set({ tru: { empId: r.employee.id } }) }}>Trừ điểm</Button>}
               </TableCell>
             </TableRow>
           ))}

@@ -15,7 +15,7 @@
 - [x] Phân quyền từng chức năng, quản lý chỉ thấy phòng mình, khóa tháng cũ (F11, R1, R2, R8)
 - [x] Phản hồi lượt bị trừ và trả lời, Điểm của tôi (F12, F13)
 - [x] Nhật ký thao tác (F15)
-- [ ] Giao diện: khởi tạo, đăng nhập, đổi mật khẩu, quản trị, phản hồi, menu theo quyền
+- [x] Giao diện: khởi tạo, đăng nhập, đổi mật khẩu, quản trị, phản hồi, menu theo quyền
 - [ ] Build và chạy thử cả ứng dụng
 
 ## GĐ3. Báo cáo — chưa làm

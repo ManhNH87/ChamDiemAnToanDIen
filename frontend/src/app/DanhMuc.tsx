@@ -15,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea"
 import type { ScreenProps } from "@/shell/types"
 import { api, type Criterion, type Dept, type Employee } from "./api"
 import { DeptSelect, FormDialog, ImportDialog, useDepts } from "./dialogs"
+import { useCan } from "./session"
 import { dmy, fmt, Loadable, refresh, useApi } from "./store"
 
 const ok = "bg-green-100 text-green-800"
@@ -231,14 +232,20 @@ function PhongBan() {
 }
 
 export function DanhMuc(_: ScreenProps) {
+  const staff = useCan("staff")
+  const crit = useCan("criteria")
   return (
     <>
       <h2 className="font-heading text-primary text-xl font-bold">Danh mục</h2>
-      <Tabs defaultValue="ns">
-        <TabsList><TabsTrigger value="ns">Nhân sự</TabsTrigger><TabsTrigger value="tc">Tiêu chí trừ điểm</TabsTrigger><TabsTrigger value="pb">Phòng ban</TabsTrigger></TabsList>
-        <TabsContent value="ns"><NhanSu /></TabsContent>
-        <TabsContent value="tc"><TieuChi /></TabsContent>
-        <TabsContent value="pb"><PhongBan /></TabsContent>
+      <Tabs defaultValue={staff ? "ns" : "tc"}>
+        <TabsList>
+          {staff && <TabsTrigger value="ns">Nhân sự</TabsTrigger>}
+          {crit && <TabsTrigger value="tc">Tiêu chí trừ điểm</TabsTrigger>}
+          {staff && <TabsTrigger value="pb">Phòng ban</TabsTrigger>}
+        </TabsList>
+        {staff && <TabsContent value="ns"><NhanSu /></TabsContent>}
+        {crit && <TabsContent value="tc"><TieuChi /></TabsContent>}
+        {staff && <TabsContent value="pb"><PhongBan /></TabsContent>}
       </Tabs>
     </>
   )
