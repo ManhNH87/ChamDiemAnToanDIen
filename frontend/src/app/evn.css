@@ -1,0 +1,36 @@
+/* Màu theo phong cách EVN (người dùng yêu cầu), đè lên theme.css cho cả 3 phương án.
+   Xanh và đỏ lấy từ logo EVNGENCO1 – Công ty Thủy điện Đồng Nai (xanh #013BCD, đỏ #FF0B15; đỏ giao diện dịu hơn một chút). */
+body[data-style][data-style] {
+  --evn-blue: #013BCD;
+  --evn-navy: #002C96;
+  --evn-red: #E8101A;
+  --background: #F3F6FA;
+  --foreground: #1A2B44;
+  --card: #FFFFFF;
+  --card-foreground: #1A2B44;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A2B44;
+  --primary: var(--evn-blue);
+  --primary-foreground: #FFFFFF;
+  --secondary: #E7EEF7;
+  --secondary-foreground: #00309F;
+  --muted: #EEF2F7;
+  --muted-foreground: #5A6B82;
+  --accent: #E7EEF7;
+  --accent-foreground: #00309F;
+  --border: #D5DEEA;
+  --input: #C9D4E3;
+  --ring: var(--evn-blue);
+  --destructive: #D92D20;
+  --sidebar: var(--evn-navy);
+  --sidebar-foreground: #E6EEF9;
+  --sidebar-primary: var(--evn-red);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #0A3FB8;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #0A3FB8;
+  --sidebar-ring: var(--evn-red);
+  --radius: 0.375rem;
+  --app-font: "Noto Sans Variable", system-ui, sans-serif;
+  --app-font-heading: "Be Vietnam Pro", system-ui, sans-serif;
+}
