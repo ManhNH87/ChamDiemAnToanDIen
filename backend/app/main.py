@@ -3,14 +3,14 @@ import uuid
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app import logic
+from app import catalog, logic
 from app.auth import (COOKIE, PERMS, PERM_IDS, User, check_password, current_user, current_user_any, ensure_groups,
                       hash_password, need, new_session, perms_of, weak_reason, write_log)
 from app.database import ROOT, get_db
@@ -202,7 +202,9 @@ class DeptIn(BaseModel):
 
 def dept_out(d: Dept, db: Session):
     n = db.scalar(select(func.count()).select_from(Employee).where(Employee.dept_id == d.id, Employee.active))
-    return {"id": d.id, "name": d.name, "active_count": n}
+    head = db.get(Employee, d.head_id) if d.head_id else None
+    return {"id": d.id, "name": d.name, "active_count": n, "head_id": d.head_id,
+            "head_code": head.code if head else None, "head_name": head.name if head else None}
 
 
 @app.get("/api/depts")
@@ -237,6 +239,29 @@ def create_dept(body: DeptIn, user: User = Depends(need("staff")), db: Session =
 def update_dept(dept_id: int, body: DeptIn, user: User = Depends(need("staff")), db: Session = Depends(get_db)):
     d = db.get(Dept, dept_id) or bad("Không tìm thấy phòng ban.", 404)
     return _save_dept(d, body, db)
+
+
+class HeadIn(BaseModel):
+    head_id: int | None = None
+
+
+@app.put("/api/depts/{dept_id}/head")
+def set_dept_head(dept_id: int, body: HeadIn, user: User = Depends(need("staff")), db: Session = Depends(get_db)):
+    """Chọn Trưởng đơn vị (người nhận liên đới), bỏ trống để bỏ chọn"""
+    d = db.get(Dept, dept_id) or bad("Không tìm thấy phòng ban.", 404)
+    old = db.get(Employee, d.head_id) if d.head_id else None
+    e = None
+    if body.head_id:
+        e = db.get(Employee, body.head_id) or bad("Không tìm thấy nhân viên.", 404)
+        if e.dept_id != d.id:
+            bad("Trưởng đơn vị phải là nhân viên của phòng này.")
+        if not e.active:
+            bad("Nhân viên đã nghỉ việc.")
+    d.head_id = e.id if e else None
+    write_log(db, user.name, "Đổi Trưởng đơn vị",
+              f"{d.name}: {old.code + ' – ' + old.name if old else '(chưa chọn)'} → {e.code + ' – ' + e.name if e else '(chưa chọn)'}")
+    db.commit()
+    return dept_out(d, db)
 
 
 # ================= Nhân sự =================
@@ -379,16 +404,32 @@ async def import_employees(file: UploadFile = File(...), user: User = Depends(ne
 
 # ================= Tiêu chí =================
 class CriterionIn(BaseModel):
+    """Tiêu chí riêng của phòng. points = điểm trừ ATĐ, htnv = điểm trừ HTNV"""
     dept_id: int
     code: str = Field(min_length=1, max_length=50)
     content: str = Field(min_length=1)
     group: str = ""
     points: float
+    htnv: float = 0
 
 
 def crit_out(c: Criterion):
-    return {"id": c.id, "dept_id": c.dept_id, "code": c.code, "content": c.content, "group": c.group,
-            "points": c.points, "active": c.active}
+    return {"id": c.id, "dept_id": c.dept_id, "common": c.dept_id is None, "code": c.code, "content": c.content,
+            "group": c.group, "points": c.points, "atd": c.points, "htnv": c.htnv, "active": c.active,
+            "origin_code": c.origin_code, "business": c.business, "scopes": [x for x in c.scopes.split(",") if x],
+            "target": c.target, "unit": c.unit, "ld_mode": c.ld_mode, "ld_desc": c.ld_desc, "rule": c.rule,
+            "rule_desc": c.rule_desc, "tech_note": c.tech_note,
+            "lead_allowed": lead_allowed(c), "unit_only": unit_only(c), "kpi": "CONG_TY" in c.scopes.split(",")}
+
+
+def unit_only(c: Criterion) -> bool:
+    """Tiêu chí chỉ áp dụng cho Đơn vị (B.V.06): chọn phòng, trừ thẳng Trưởng đơn vị"""
+    return c.scopes == "DON_VI"
+
+
+def lead_allowed(c: Criterion) -> bool:
+    """Có liên đới Trưởng đơn vị không; mô tả chỉ nói Tập thể ("Ghi nhận điểm thi đua Tập thể…") thì không"""
+    return c.ld_mode != "NONE" and not unit_only(c) and not logic.norm(c.ld_desc).startswith("ghinhandiemthidua")
 
 
 @app.get("/api/criteria")
@@ -398,17 +439,76 @@ def list_criteria(dept_id: int, user: User = Depends(need("criteria", "deduct"))
     return [crit_out(c) for c in db.scalars(select(Criterion).where(Criterion.dept_id == dept_id).order_by(Criterion.code))]
 
 
+@app.get("/api/criteria/common")
+def list_common_criteria(user: User = Depends(need("criteria", "deduct")), db: Session = Depends(get_db)):
+    """Bộ tiêu chí chung Công ty, theo thứ tự đã nhập"""
+    return [crit_out(c) for c in db.scalars(select(Criterion).where(Criterion.dept_id.is_(None)).order_by(Criterion.id))]
+
+
+@app.get("/api/criteria/for-deduct")
+def criteria_for_deduct(dept_id: int, user: User = Depends(need("deduct")), db: Session = Depends(get_db)):
+    """Tiêu chí dùng được khi trừ điểm nhân viên phòng này: bộ chung và tiêu chí riêng của phòng, đang dùng"""
+    if not user.sees_dept(dept_id):
+        bad("Bạn không phụ trách phòng này.", 403)
+    q = select(Criterion).where(Criterion.active, or_(Criterion.dept_id.is_(None), Criterion.dept_id == dept_id))
+    rows = list(db.scalars(q.order_by(Criterion.dept_id.is_(None).desc(), Criterion.id)))
+    return [crit_out(c) for c in rows]
+
+
+@app.get("/api/criteria/common/template")
+def common_template(user: User = Depends(need("criteria"))):
+    data = logic.template(catalog.TEMPLATE_HEADERS, [
+        "A.I.01", "A.I.1", "A - Nội quy, thời gian làm việc, VHDN", "I - Vi phạm nội quy lao động, kỷ luật lao động",
+        "CA_NHAN", "Toàn Công ty", "Trang phục khi tham gia hội họp/đào tạo… sai quy định", "Lần/Tháng", 10, 10,
+        "NONE", "Không liên đới (Chỉ trừ cá nhân)", "STANDARD", "Không", ""])
+    return Response(data, media_type=XLSX, headers={"Content-Disposition": 'attachment; filename="mau-tieu-chi-chung.xlsx"'})
+
+
+@app.post("/api/criteria/common/import")
+async def import_common(file: UploadFile = File(...), user: User = Depends(need("criteria")), db: Session = Depends(get_db)):
+    """Nhập bộ tiêu chí chung từ JSON chuẩn hóa hoặc Excel; trùng mã thì ghi đè, dòng lỗi bỏ qua và liệt kê (R13)"""
+    try:
+        rows = catalog.read(await file.read(), file.filename or "")
+    except catalog.CatalogError as exc:
+        bad(str(exc))
+    added = updated = 0
+    errors: list[str] = []
+    seen: set[str] = set()
+    for line, raw in rows:
+        v, err = catalog.check(line, raw)
+        if err:
+            errors.append(err)
+            continue
+        c = db.scalar(select(Criterion).where(Criterion.dept_id.is_(None), Criterion.code == v["code"]))
+        if c:
+            if v["code"] not in seen:
+                updated += 1
+        else:
+            c = Criterion(dept_id=None, code=v["code"], active=True)
+            db.add(c)
+            added += 1
+        seen.add(v["code"])
+        for k, val in v.items():
+            setattr(c, k, val)
+        db.flush()
+    total = db.scalar(select(func.count()).select_from(Criterion).where(Criterion.dept_id.is_(None)))
+    write_log(db, user.name, "Tải tiêu chí", f"Bộ tiêu chí chung: thêm {added}, ghi đè {updated}, bỏ qua {len(errors)} dòng lỗi")
+    db.commit()
+    return {"added": added, "updated": updated, "errors": errors, "total": total}
+
+
 def _save_crit(c: Criterion, body: CriterionIn, db: Session):
     code, content = body.code.strip(), body.content.strip()
     if not code or not content:
         bad("Mã và nội dung tiêu chí không được để trống.")
-    if body.points <= 0:
-        bad("Số điểm trừ phải lớn hơn 0.")
+    if body.points < 0 or body.htnv < 0 or body.points + body.htnv <= 0:
+        bad("Điểm trừ không được âm và ít nhất một điểm (ATĐ hoặc HTNV) phải lớn hơn 0.")
     if not db.get(Dept, body.dept_id):
         bad("Phòng ban không tồn tại.")
     if db.scalar(select(Criterion).where(Criterion.dept_id == body.dept_id, Criterion.code == code, Criterion.id != (c.id or 0))):
         bad(f"Phòng này đã có tiêu chí mã {code}.")
-    c.dept_id, c.code, c.content, c.group, c.points = body.dept_id, code, content, body.group.strip(), logic.r1(body.points)
+    c.dept_id, c.code, c.content, c.group = body.dept_id, code, content, body.group.strip()
+    c.points, c.htnv = logic.r1(body.points), logic.r1(body.htnv)
     db.add(c)
     db.commit()
     db.refresh(c)
@@ -423,6 +523,8 @@ def create_criterion(body: CriterionIn, user: User = Depends(need("criteria")), 
 @app.put("/api/criteria/{crit_id}")
 def update_criterion(crit_id: int, body: CriterionIn, user: User = Depends(need("criteria")), db: Session = Depends(get_db)):
     c = db.get(Criterion, crit_id) or bad("Không tìm thấy tiêu chí.", 404)
+    if c.dept_id is None:
+        bad("Tiêu chí chung chỉ sửa bằng cách nhập lại file bộ tiêu chí.")
     return _save_crit(c, body, db)
 
 
@@ -434,13 +536,14 @@ def set_criterion_active(crit_id: int, active: bool, user: User = Depends(need("
     return crit_out(c)
 
 
-CRIT_COLS = {"code": ["Mã tiêu chí", "Mã"], "content": ["Nội dung"], "group": ["Nhóm"], "points": ["Số điểm trừ", "Điểm trừ", "Số điểm"]}
+CRIT_COLS = {"code": ["Mã tiêu chí", "Mã"], "content": ["Nội dung"], "group": ["Nhóm"],
+             "points": ["Số điểm trừ", "Điểm trừ ATĐ", "Điểm trừ", "Số điểm"], "htnv": ["Điểm trừ HTNV"]}
 
 
 @app.get("/api/criteria/template")
 def criteria_template(user: User = Depends(need("criteria"))):
-    data = logic.template(["Mã tiêu chí", "Nội dung", "Nhóm", "Số điểm trừ"],
-                          ["VH-01", "Không đeo găng, ủng cách điện khi thao tác thiết bị điện", "Trang bị bảo hộ", 10])
+    data = logic.template(["Mã tiêu chí", "Nội dung", "Nhóm", "Điểm trừ ATĐ", "Điểm trừ HTNV"],
+                          ["VH-01", "Không đeo găng, ủng cách điện khi thao tác thiết bị điện", "Trang bị bảo hộ", 10, 0])
     return Response(data, media_type=XLSX, headers={"Content-Disposition": 'attachment; filename="mau-tieu-chi.xlsx"'})
 
 
@@ -449,7 +552,7 @@ async def import_criteria(dept_id: int = Form(...), file: UploadFile = File(...)
                           db: Session = Depends(get_db)):
     dept = db.get(Dept, dept_id) or bad("Phòng ban không tồn tại.")
     try:
-        rows = logic.read_rows(await file.read(), CRIT_COLS)
+        rows = logic.read_rows(await file.read(), CRIT_COLS, optional=("group", "htnv"))
     except logic.ExcelError as exc:
         bad(str(exc))
     added = updated = 0
@@ -458,14 +561,18 @@ async def import_criteria(dept_id: int = Form(...), file: UploadFile = File(...)
         code = str(v["code"] or "").strip()
         content = str(v["content"] or "").strip()
         pts = logic.parse_number(v["points"])
+        htnv = logic.parse_number(v["htnv"]) if v["htnv"] not in (None, "") else 0.0
         if not code:
             errors.append(f"Dòng {line}: thiếu mã tiêu chí")
             continue
         if not content:
             errors.append(f"Dòng {line}: thiếu nội dung")
             continue
-        if pts is None or pts <= 0:
+        if pts is None or pts < 0 or (pts == 0 and not htnv):
             errors.append(f"Dòng {line}: số điểm trừ “{v['points'] if v['points'] is not None else ''}” phải là số lớn hơn 0")
+            continue
+        if htnv is None or htnv < 0:
+            errors.append(f"Dòng {line}: điểm trừ HTNV “{v['htnv']}” phải là số không âm")
             continue
         c = db.scalar(select(Criterion).where(Criterion.dept_id == dept_id, Criterion.code == code))
         if c:
@@ -474,7 +581,7 @@ async def import_criteria(dept_id: int = Form(...), file: UploadFile = File(...)
             c = Criterion(dept_id=dept_id, code=code, active=True)
             db.add(c)
             added += 1
-        c.content, c.group, c.points = content, str(v.get("group") or "").strip(), logic.r1(pts)
+        c.content, c.group, c.points, c.htnv = content, str(v.get("group") or "").strip(), logic.r1(pts), logic.r1(htnv)
         db.flush()
     write_log(db, user.name, "Tải tiêu chí", f"{dept.name}: thêm {added}, ghi đè {updated}, bỏ qua {len(errors)} dòng lỗi")
     db.commit()
@@ -504,9 +611,20 @@ def can_feedback(d: Deduction, user: User) -> bool:
             and not logic.is_locked(logic.month_of(d.date)))
 
 
+KIND_LABEL = {"personal": "Cá nhân", "lead": "Liên đới Trưởng đơn vị", "collective": "Liên đới Tập thể"}
+
+
 def ded_out(d: Deduction, user: User):
-    return {"id": d.id, "employee_id": d.employee_id, "employee_code": d.employee.code, "employee_name": d.employee.name,
-            "dept_id": d.dept_id, "code": d.code, "content": d.content, "points": d.points, "date": d.date.isoformat(),
+    parent = d.parent if d.parent_id else None
+    src = parent.employee if parent else None
+    e = d.employee
+    return {"id": d.id, "kind": d.kind, "kind_label": KIND_LABEL.get(d.kind, d.kind), "parent_id": d.parent_id,
+            "of_code": src.code if src else None, "of_name": src.name if src else None,
+            "employee_id": d.employee_id, "employee_code": e.code if e else None,
+            "employee_name": e.name if e else f"Tập thể {d.dept.name}",
+            "dept_id": d.dept_id, "dept_name": d.dept.name, "code": d.code, "content": d.content, "points": d.points,
+            "atd": d.points, "htnv": d.htnv, "kpi": d.kpi, "bb_no": d.bb_no, "bb_text": d.bb_text,
+            "cut_months": d.cut_months, "date": d.date.isoformat(),
             "note": d.note, "photo": bool(d.photo), "by": d.by_name, "status": d.status,
             "cancel_reason": d.cancel_reason, "cancelled_by": d.cancelled_by, "locked": logic.is_locked(logic.month_of(d.date)),
             "feedback": None if not d.fb_text else {
@@ -541,28 +659,106 @@ def list_deductions(month: str, dept_id: int | None = None, pending: bool = Fals
     return [ded_out(d, user) for d in rows]
 
 
+def _group_key(code: str) -> str:
+    """Nhóm lũy tiến: mã bỏ phần cuối (A.II.03.1 → A.II.03)"""
+    return code.rsplit(".", 1)[0]
+
+
+def _step(c: Criterion) -> int:
+    return int(c.rule[-1]) if c.rule.startswith("PROGRESSIVE_STEP_") else 0
+
+
+def progressive_hint(db: Session, c: Criterion, employee_id: int | None, day: date) -> dict | None:
+    """R9: người này đã có lượt lần N (cùng nhóm lỗi, còn hiệu lực, trong tháng) mà lại chọn lần ≤ N
+    thì gợi ý lần N+1; bộ tiêu chí không có lần N+1 thì gợi ý lần cao nhất"""
+    if not employee_id or not _step(c):
+        return None
+    start, end = logic.month_range(logic.month_of(day))
+    q = select(Deduction).where(Deduction.employee_id == employee_id, Deduction.kind == "personal",
+                                Deduction.status == "active", Deduction.date >= start, Deduction.date < end)
+    steps = [x for x in db.scalars(select(Criterion).where(
+        Criterion.active, Criterion.dept_id.is_(None) if c.dept_id is None else Criterion.dept_id == c.dept_id))
+        if _step(x) and _group_key(x.code) == _group_key(c.code)]
+    codes = {x.code: _step(x) for x in steps}
+    done = [codes[d.code] for d in db.scalars(q) if d.code in codes]
+    if not done or _step(c) > max(done):
+        return None
+    top = max(done)
+    nxt = next((x for x in steps if _step(x) == top + 1), None) or next((x for x in steps if _step(x) == top), None)
+    if not nxt or nxt.id == c.id:
+        return None
+    msg = (f"Tái phạm trong tháng (đã có lần {top}), chuyển sang lần {_step(nxt)}: {nxt.code}." if _step(nxt) > top
+           else f"Tái phạm trong tháng, đã ở lần cao nhất: {nxt.code}.")
+    return {"criterion": crit_out(nxt), "message": msg}
+
+
+@app.get("/api/deductions/preview")
+def deduction_preview(criterion_id: int, date_: date = Query(..., alias="date"), employee_id: int | None = None,
+                      dept_id: int | None = None, user: User = Depends(need("deduct")), db: Session = Depends(get_db)):
+    """Thông tin cho hộp thoại Trừ điểm: gợi ý lũy tiến, Trưởng đơn vị và Tập thể sẽ bị trừ bao nhiêu"""
+    c = db.get(Criterion, criterion_id) or bad("Không tìm thấy tiêu chí.", 404)
+    e = db.get(Employee, employee_id) if employee_id else None
+    dept = db.get(Dept, e.dept_id if e else dept_id or 0) or bad("Chọn nhân viên hoặc phòng.")
+    if not user.sees_dept(dept.id):
+        bad("Bạn không phụ trách phòng này.", 403)
+    head = db.get(Employee, dept.head_id) if dept.head_id else None
+    warnings = []
+    if (lead_allowed(c) or unit_only(c)) and not head:
+        warnings.append(f"{dept.name} chưa có Trưởng đơn vị" + ("." if unit_only(c) else ": chỉ trừ cá nhân và Tập thể."))
+    if lead_allowed(c) and head and e and head.id == e.id:
+        warnings.append("Người vi phạm là Trưởng đơn vị: không trừ liên đới Trưởng đơn vị thêm lần nữa.")
+    return {"criterion": crit_out(c), "dept_id": dept.id, "dept_name": dept.name,
+            "head": {"id": head.id, "code": head.code, "name": head.name} if head else None,
+            "rate": logic.get_settings(db)["lien_doi"], "progressive": progressive_hint(db, c, e.id if e else None, date_),
+            "warnings": warnings}
+
+
 @app.post("/api/deductions")
 async def create_deduction(
-    employee_id: int = Form(...), criterion_id: int = Form(...), date_: date = Form(..., alias="date"),
-    note: str = Form(""), confirm_duplicate: bool = Form(False), photo: UploadFile | None = File(None),
-    user: User = Depends(need("deduct")), db: Session = Depends(get_db),
+    criterion_id: int = Form(...), date_: date = Form(..., alias="date"), employee_id: int | None = Form(None),
+    dept_id: int | None = Form(None), note: str = Form(""), confirm_duplicate: bool = Form(False),
+    lead: bool = Form(False), collective: bool = Form(False), custom_points: float | None = Form(None),
+    bb_no: str = Form(""), bb_text: str = Form(""), cut_months: int | None = Form(None),
+    photo: UploadFile | None = File(None), user: User = Depends(need("deduct")), db: Session = Depends(get_db),
 ):
-    e = db.get(Employee, employee_id) or bad("Không tìm thấy nhân viên.", 404)
-    if not user.sees_dept(e.dept_id):
-        bad("Bạn chỉ trừ điểm được nhân viên thuộc phòng mình phụ trách.", 403)
-    if not e.active:
-        bad("Nhân viên đã nghỉ việc, không trừ điểm được.")
     c = db.get(Criterion, criterion_id) or bad("Không tìm thấy tiêu chí.", 404)
-    if c.dept_id != e.dept_id:
-        bad("Tiêu chí không thuộc phòng của nhân viên.")
     if not c.active:
         bad("Tiêu chí đã ngưng dùng.")
+    if unit_only(c):
+        # B.V.06: chọn phòng, trừ thẳng Trưởng đơn vị 100% điểm của lỗi
+        dept = db.get(Dept, dept_id or 0) or bad("Tiêu chí này áp dụng cho Đơn vị: hãy chọn phòng.")
+        if not user.sees_dept(dept.id):
+            bad("Bạn chỉ trừ điểm được phòng mình phụ trách.", 403)
+        if not dept.head_id:
+            bad(f"{dept.name} chưa có Trưởng đơn vị, chưa trừ được. Chọn Trưởng đơn vị ở Danh mục → Phòng ban.")
+        e = db.get(Employee, dept.head_id)
+    else:
+        e = db.get(Employee, employee_id or 0) or bad("Không tìm thấy nhân viên.", 404)
+        if not user.sees_dept(e.dept_id):
+            bad("Bạn chỉ trừ điểm được nhân viên thuộc phòng mình phụ trách.", 403)
+        dept = db.get(Dept, e.dept_id)
+    if not e.active:
+        bad("Nhân viên đã nghỉ việc, không trừ điểm được.")
+    if c.dept_id is not None and c.dept_id != e.dept_id:
+        bad("Tiêu chí không thuộc phòng của nhân viên.")
     if date_ > logic.today():
         bad("Ngày vi phạm không được sau hôm nay.")
     if logic.is_locked(logic.month_of(date_)) and not user.can("edit-locked"):
         bad(f"Tháng {logic.month_of(date_)} đã khóa, không trừ điểm vào tháng này được.")
+    atd, htnv = c.points, c.htnv
+    if c.rule == "CUSTOM_SCORE_10_100":  # R10
+        if custom_points is None or not 10 <= custom_points <= 100:
+            bad("Điểm từ 10 đến 100.")
+        if not bb_no.strip() or not bb_text.strip():
+            bad("Phải ghi số biên bản và nội dung biên bản của Hội đồng.")
+        atd = htnv = logic.r1(custom_points)
+    months = None
+    if c.rule == "SUSPEND_HTNV_3_6_MONTHS":  # R11
+        if cut_months is None or not 3 <= cut_months <= 6:
+            bad("Số tháng cắt HTNV phải từ 3 đến 6.")
+        months = cut_months
     dup = db.scalar(select(Deduction).where(Deduction.employee_id == e.id, Deduction.criterion_id == c.id,
-                                            Deduction.date == date_, Deduction.status == "active"))
+                                            Deduction.kind == "personal", Deduction.date == date_, Deduction.status == "active"))
     if dup and not confirm_duplicate:
         bad("Nhân viên này đã bị trừ cùng tiêu chí trong cùng ngày.", 409)
     photo_name = None
@@ -576,14 +772,38 @@ async def create_deduction(
         PHOTO_DIR.mkdir(parents=True, exist_ok=True)
         photo_name = uuid.uuid4().hex + ext
         (PHOTO_DIR / photo_name).write_bytes(data)
-    d = Deduction(employee_id=e.id, dept_id=e.dept_id, criterion_id=c.id, code=c.code, content=c.content,
-                  points=c.points, date=date_, note=note.strip(), photo=photo_name, by_name=user.name,
-                  by_account_id=user.account.id, status="active")
+    base = dict(dept_id=dept.id, criterion_id=c.id, code=c.code, content=c.content, date=date_, by_name=user.name,
+                by_account_id=user.account.id, status="active")
+    d = Deduction(kind="personal", employee_id=e.id, points=atd, htnv=htnv, note=note.strip(), photo=photo_name,
+                  bb_no=bb_no.strip() or None, bb_text=bb_text.strip() or None, cut_months=months,
+                  kpi="CONG_TY" in c.scopes.split(","), **base)
     db.add(d)
-    write_log(db, user.name, "Trừ điểm", f"{e.code} – {e.name} – {c.code} – {fmt(c.points)} điểm – ngày {date_:%d/%m/%Y}")
+    db.flush()
+    # Liên đới (F24): Bắt buộc thì tự trừ; Gợi ý thì theo ô người trừ đánh dấu
+    warnings, extra = [], []
+    if c.ld_mode != "NONE" and not unit_only(c):
+        rate = logic.get_settings(db)["lien_doi"] / 100
+        want_lead = lead_allowed(c) and (c.ld_mode == "MANDATORY" or lead)
+        want_col = c.ld_mode == "MANDATORY" or collective
+        part = dict(points=logic.r1(atd * rate), htnv=logic.r1(htnv * rate), parent_id=d.id, **base)
+        if want_lead:
+            if not dept.head_id:
+                warnings.append(f"{dept.name} chưa có Trưởng đơn vị: chỉ trừ cá nhân và Tập thể.")  # R12
+            elif dept.head_id != e.id:
+                db.add(Deduction(kind="lead", employee_id=dept.head_id, **part))
+                extra.append("Trưởng đơn vị")
+        if want_col:
+            db.add(Deduction(kind="collective", employee_id=None, **part))
+            extra.append("Tập thể")
+    detail = f"{e.code} – {e.name} – {c.code} – ATĐ {fmt(atd)}, HTNV {fmt(htnv)} – ngày {date_:%d/%m/%Y}"
+    if months:
+        detail += f" – cắt HTNV {months} tháng"
+    if extra:
+        detail += " – liên đới " + ", ".join(extra)
+    write_log(db, user.name, "Trừ điểm", detail)
     db.commit()
     db.refresh(d)
-    return ded_out(d, user)
+    return {**ded_out(d, user), "warnings": warnings}
 
 
 def _visible_deduction(db: Session, ded_id: int, user: User) -> Deduction:
@@ -605,8 +825,12 @@ class CancelIn(BaseModel):
     reason: str
 
 
-def _cancel(d: Deduction, reason: str, user: User):
-    d.status, d.cancel_reason, d.cancelled_by, d.cancelled_at = "cancelled", reason, user.name, datetime.now()
+def _cancel(d: Deduction, reason: str, user: User, db: Session):
+    """Hủy lượt trừ; lượt cá nhân thì các lượt liên đới đi kèm cũng hủy theo"""
+    now = datetime.now()
+    rows = [d] + list(db.scalars(select(Deduction).where(Deduction.parent_id == d.id, Deduction.status == "active")))
+    for x in rows:
+        x.status, x.cancel_reason, x.cancelled_by, x.cancelled_at = "cancelled", reason, user.name, now
 
 
 @app.post("/api/deductions/{ded_id}/cancel")
@@ -620,10 +844,14 @@ def cancel_deduction(ded_id: int, body: CancelIn, user: User = Depends(need("can
         if logic.is_locked(logic.month_of(d.date)):
             bad("Tháng đã khóa. Chỉ quản trị viên hủy được.", 403)
         bad("Bạn chỉ hủy được lượt trừ do chính mình ghi.", 403)
-    _cancel(d, body.reason.strip(), user)
-    write_log(db, user.name, "Hủy lượt trừ", f"{d.employee.code} – {d.code} – {fmt(d.points)} điểm – ngày {d.date:%d/%m/%Y}: {body.reason.strip()}")
+    _cancel(d, body.reason.strip(), user, db)
+    write_log(db, user.name, "Hủy lượt trừ", f"{_who(d)} – {d.code} – ATĐ {fmt(d.points)}, HTNV {fmt(d.htnv)} – ngày {d.date:%d/%m/%Y}: {body.reason.strip()}")
     db.commit()
     return ded_out(d, user)
+
+
+def _who(d: Deduction) -> str:
+    return d.employee.code if d.employee else f"Tập thể {d.dept.name}"
 
 
 class FeedbackIn(BaseModel):
@@ -671,15 +899,18 @@ def reply_feedback(ded_id: int, body: ReplyIn, user: User = Depends(need("reply"
         bad("Bạn không phụ trách phòng này.", 403)
     d.reply, d.reply_reason, d.replied_by, d.replied_at = body.choice, body.reason.strip(), user.name, datetime.now()
     if body.choice == "cancel":
-        _cancel(d, body.reason.strip(), user)
-    write_log(db, user.name, "Trả lời phản hồi", f"{d.employee.code} – {d.code}: {'Giữ nguyên' if body.choice == 'keep' else 'Hủy lượt trừ'} – {body.reason.strip()}")
+        _cancel(d, body.reason.strip(), user, db)
+    write_log(db, user.name, "Trả lời phản hồi", f"{_who(d)} – {d.code}: {'Giữ nguyên' if body.choice == 'keep' else 'Hủy lượt trừ'} – {body.reason.strip()}")
     db.commit()
     return ded_out(d, user)
 
 
 # ================= Bảng điểm =================
+SCORE_KEYS = ("count", "lost", "score", "grade", "atd", "lost_atd", "grade_atd", "htnv", "lost_htnv", "grade_htnv", "cut")
+
+
 def _row_out(r: dict):
-    return {"employee": emp_out(r["employee"]), "count": r["count"], "lost": r["lost"], "score": r["score"], "grade": r["grade"]}
+    return {"employee": emp_out(r["employee"]), **{k: r[k] for k in SCORE_KEYS}}
 
 
 @app.get("/api/board")
@@ -688,13 +919,15 @@ def board(month: str, user: User = Depends(need("view-all", "view-dept")), db: S
     if not logic.valid_month(month):
         bad("Tháng không hợp lệ.")
     start, end = logic.month_range(month)
-    had = select(Deduction.employee_id).where(Deduction.date >= start, Deduction.date < end)
+    had = select(Deduction.employee_id).where(Deduction.date >= start, Deduction.date < end, Deduction.employee_id.is_not(None))
     q = select(Employee).where(or_(Employee.active, Employee.id.in_(had))).order_by(Employee.code)
     if not user.can("view-all"):
         q = q.where(Employee.dept_id.in_(user.dept_ids))
     emps = list(db.scalars(q))
+    depts = [d for d in db.scalars(select(Dept).order_by(Dept.id)) if user.sees_dept(d.id)]
     return {"month": month, "locked": logic.is_locked(month), "settings": logic.get_settings(db),
-            "rows": [_row_out(r) for r in logic.score_rows(db, month, emps)]}
+            "rows": [_row_out(r) for r in logic.score_rows(db, month, emps)],
+            "collective": logic.collective_rows(db, month, depts)}
 
 
 def _summary(db: Session, e: Employee, month: str, user: User):
@@ -726,6 +959,7 @@ class SettingsIn(BaseModel):
     start: float
     good: float
     fair: float
+    lien_doi: float = 50
     max_fail: float = 5
     lock_min: float = 15
     idle_min: float = 30
@@ -742,6 +976,8 @@ def save_settings(body: SettingsIn, user: User = Depends(need("users")), db: Ses
         bad("Điểm đầu tháng phải lớn hơn 0.")
     if not (body.fair < body.good <= body.start):
         bad("Cần: ngưỡng Khá < ngưỡng Tốt ≤ điểm đầu tháng.")
+    if not 0 <= body.lien_doi <= 100:
+        bad("Tỷ lệ liên đới phải từ 0 đến 100%.")
     if body.max_fail < 1 or body.lock_min < 1 or body.idle_min < 1:
         bad("Số lần sai, thời gian khóa và thời gian tự đăng xuất phải từ 1 trở lên.")
     old = logic.get_settings(db)

@@ -11,6 +11,8 @@ class Dept(Base):
     __tablename__ = "depts"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(200), unique=True)
+    # Trưởng đơn vị: nhận lượt liên đới khi nhân viên trong phòng vi phạm
+    head_id: Mapped[int | None] = mapped_column(ForeignKey("employees.id", use_alter=True, name="fk_depts_head_id"), nullable=True)
 
 
 class Employee(Base):
@@ -22,32 +24,52 @@ class Employee(Base):
     title: Mapped[str] = mapped_column(String(200), default="")
     joined: Mapped[date | None] = mapped_column(Date, nullable=True)
     active: Mapped[bool] = mapped_column(Boolean, default=True)  # False = đã nghỉ việc, vẫn giữ lịch sử
-    dept: Mapped[Dept] = relationship()
+    dept: Mapped[Dept] = relationship(foreign_keys=[dept_id])
 
 
 class Criterion(Base):
-    """Tiêu chí trừ điểm, riêng từng phòng; mã không trùng trong cùng phòng"""
+    """Tiêu chí trừ điểm. dept_id trống = bộ chung Công ty (Phụ lục VI), có = tiêu chí riêng của phòng.
+    Mã không trùng trong bộ chung, không trùng trong cùng phòng. `points` là điểm trừ ATĐ."""
     __tablename__ = "criteria"
     __table_args__ = (UniqueConstraint("dept_id", "code"),)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    dept_id: Mapped[int] = mapped_column(ForeignKey("depts.id"))
+    dept_id: Mapped[int | None] = mapped_column(ForeignKey("depts.id"), nullable=True)
     code: Mapped[str] = mapped_column(String(50))
-    content: Mapped[str] = mapped_column(Text)
-    group: Mapped[str] = mapped_column(String(200), default="")
-    points: Mapped[float] = mapped_column(Float)
+    content: Mapped[str] = mapped_column(Text)  # hành vi vi phạm
+    group: Mapped[str] = mapped_column(String(200), default="")  # lĩnh vực (bộ chung) hoặc nhóm (tiêu chí riêng)
+    points: Mapped[float] = mapped_column(Float)  # điểm trừ ATĐ
+    htnv: Mapped[float] = mapped_column(Float, default=0)  # điểm trừ HTNV
+    origin_code: Mapped[str] = mapped_column(String(50), default="")  # mã phụ lục gốc
+    business: Mapped[str] = mapped_column(String(300), default="")  # nghiệp vụ
+    scopes: Mapped[str] = mapped_column(String(50), default="CA_NHAN")  # CA_NHAN,DON_VI,CONG_TY
+    target: Mapped[str] = mapped_column(String(200), default="")  # đối tượng áp dụng
+    unit: Mapped[str] = mapped_column(String(100), default="")  # đơn vị tính
+    ld_mode: Mapped[str] = mapped_column(String(20), default="NONE")  # MANDATORY | OPTIONAL | NONE
+    ld_desc: Mapped[str] = mapped_column(Text, default="")
+    rule: Mapped[str] = mapped_column(String(40), default="STANDARD")
+    rule_desc: Mapped[str] = mapped_column(Text, default="")
+    tech_note: Mapped[str] = mapped_column(Text, default="")
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
 class Deduction(Base):
-    """Lượt trừ điểm. Mã, nội dung, số điểm chép lại lúc trừ để sửa tiêu chí sau này không đổi lịch sử."""
+    """Lượt trừ điểm. Mã, nội dung, số điểm chép lại lúc trừ để sửa tiêu chí sau này không đổi lịch sử.
+    `points` là điểm ATĐ, `htnv` là điểm HTNV. Lượt Tập thể không có nhân viên."""
     __tablename__ = "deductions"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    employee_id: Mapped[int] = mapped_column(ForeignKey("employees.id"))
+    kind: Mapped[str] = mapped_column(String(20), default="personal")  # personal | lead (liên đới Trưởng đơn vị) | collective
+    parent_id: Mapped[int | None] = mapped_column(ForeignKey("deductions.id", name="fk_deductions_parent_id"), nullable=True)
+    employee_id: Mapped[int | None] = mapped_column(ForeignKey("employees.id"), nullable=True)
     dept_id: Mapped[int] = mapped_column(ForeignKey("depts.id"))
     criterion_id: Mapped[int | None] = mapped_column(ForeignKey("criteria.id"), nullable=True)
     code: Mapped[str] = mapped_column(String(50))
     content: Mapped[str] = mapped_column(Text)
     points: Mapped[float] = mapped_column(Float)
+    htnv: Mapped[float] = mapped_column(Float, default=0)
+    bb_no: Mapped[str | None] = mapped_column(String(100), nullable=True)  # số biên bản (điểm tùy chỉnh)
+    bb_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    cut_months: Mapped[int | None] = mapped_column(Integer, nullable=True)  # số tháng cắt HTNV sau tháng này
+    kpi: Mapped[bool] = mapped_column(Boolean, default=False)  # Ghi nhận KPI Công ty
     date: Mapped[date] = mapped_column(Date)
     note: Mapped[str] = mapped_column(Text, default="")
     photo: Mapped[str | None] = mapped_column(String(300), nullable=True)
@@ -65,7 +87,9 @@ class Deduction(Base):
     reply_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     replied_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
     replied_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
-    employee: Mapped[Employee] = relationship()
+    employee: Mapped[Employee | None] = relationship()
+    dept: Mapped[Dept] = relationship()
+    parent: Mapped["Deduction | None"] = relationship(remote_side=[id])
 
 
 class Setting(Base):

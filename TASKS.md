@@ -18,4 +18,16 @@
 - [x] Giao diện: khởi tạo, đăng nhập, đổi mật khẩu, quản trị, phản hồi, menu theo quyền
 - [x] Build và chạy thử cả ứng dụng
 
-## GĐ3. Báo cáo — chưa làm
+## GĐ3. Bộ tiêu chí Phụ lục VI, hai loại điểm, liên đới — đang làm
+- [x] Cơ sở dữ liệu: tiêu chí đủ cột, lượt trừ ATĐ/HTNV, liên đới, Trưởng đơn vị, tỷ lệ liên đới; migration giữ dữ liệu cũ (F22, F23, F24)
+- [x] Nhập bộ tiêu chí chung JSON/Excel ghi đè theo mã, dòng lỗi liệt kê; xem, lọc, ngưng dùng (F22, R13)
+- [x] Hai loại điểm trong bảng điểm, chi tiết, Điểm của tôi (F23)
+- [x] Liên đới Trưởng đơn vị và Tập thể, điểm Tập thể, hủy kèm theo, B.V.06 (F24, R12)
+- [x] Xử lý đặc biệt: lũy tiến, cắt HTNV, điểm tùy chỉnh; ghi nhận KPI Công ty (F25, F26, R9, R10, R11)
+- [ ] Giao diện: Danh mục tiêu chí chung, Phòng ban có Trưởng đơn vị, hộp thoại Trừ điểm mới, hai cột điểm, điểm Tập thể
+- [ ] Build và chạy thử cả ứng dụng
+
+## GĐ4. Tổng quan và báo cáo — chưa làm
+- [ ] Tổng quan 3 mức Cá nhân / Phòng / Công ty theo quyền (F27)
+- [ ] Xuất Excel 3 trang (F17)
+- [ ] Build và chạy thử cả ứng dụng
