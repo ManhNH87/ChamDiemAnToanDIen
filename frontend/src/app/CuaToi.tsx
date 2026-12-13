@@ -3,13 +3,12 @@ import { KeyRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
-import { Progress } from "@/components/ui/progress"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import type { ScreenProps } from "@/shell/types"
 import { api, type Deduction } from "./api"
 import { FeedbackDialog, PasswordDialog } from "./dialogs"
-import { FeedbackNote } from "./NhanVien"
-import { dmy, fmt, GradeBadge, Loadable, set, StateBadge, useApi, useMeta } from "./store"
+import { FeedbackNote, ScorePair } from "./NhanVien"
+import { dmy, fmt, KindNote, Loadable, neg, set, StateBadge, useApi, useMeta } from "./store"
 
 /** Màn hình của nhân viên: chỉ thấy điểm của chính mình, gửi phản hồi lượt bị trừ */
 export function CuaToi(_: ScreenProps) {
@@ -27,16 +26,14 @@ export function CuaToi(_: ScreenProps) {
               <CardDescription>{s.employee.name} · {s.employee.code} · {s.employee.dept_name}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
-              <div className="text-muted-foreground text-xs">Tháng {s.month}{s.locked && " · đã khóa"}</div>
-              <div className="flex items-center gap-3"><span className="text-primary text-5xl font-bold tabular-nums">{fmt(s.score)}</span><GradeBadge grade={s.grade} /></div>
-              <Progress value={Math.max(0, Math.min(100, s.score))} />
-              <div className="text-muted-foreground text-sm">{s.count ? `${s.count} lần bị trừ, tổng −${fmt(s.lost)} điểm` : "Không bị trừ điểm"}</div>
+              <ScorePair s={s} />
               <div className="grid grid-cols-3 gap-2">
                 {s.history.slice(0, 6).map((h) => (
                   <button key={h.month} type="button" onClick={() => set({ month: h.month })}
                     className={`rounded-lg border p-2 text-left text-xs ${h.month === s.month ? "border-primary ring-primary/30 ring-2" : "hover:bg-muted"}`}>
                     <div className="text-muted-foreground">{h.month}</div>
-                    <div className="text-base font-semibold tabular-nums">{fmt(h.score)}</div>
+                    <div className="tabular-nums">ATĐ <b className="text-sm">{fmt(h.atd)}</b></div>
+                    <div className="tabular-nums">HTNV <b className="text-sm">{fmt(h.htnv)}</b></div>
                   </button>
                 ))}
               </div>
@@ -56,18 +53,20 @@ export function CuaToi(_: ScreenProps) {
                 <Empty className="border py-8"><EmptyHeader><EmptyTitle>Tháng này bạn không bị trừ điểm</EmptyTitle><EmptyDescription>Giữ vững nhé!</EmptyDescription></EmptyHeader></Empty>
               ) : (
                 <Table>
-                  <TableHeader><TableRow><TableHead className="w-24">Ngày</TableHead><TableHead>Lỗi vi phạm</TableHead><TableHead className="text-right">Điểm</TableHead><TableHead>Tình trạng</TableHead><TableHead className="w-28" /></TableRow></TableHeader>
+                  <TableHeader><TableRow><TableHead className="w-24">Ngày</TableHead><TableHead>Lỗi vi phạm</TableHead><TableHead className="text-right">ATĐ</TableHead><TableHead className="text-right">HTNV</TableHead><TableHead>Tình trạng</TableHead><TableHead className="w-28" /></TableRow></TableHeader>
                   <TableBody>
                     {s.deductions.map((d) => (
                       <TableRow key={d.id} className={d.status === "cancelled" ? "text-muted-foreground" : ""}>
                         <TableCell>{dmy(d.date)}</TableCell>
                         <TableCell className="whitespace-normal">
-                          <div>{d.content}</div>
+                          <div><span className="font-medium">{d.code}</span> · {d.content}</div>
+                          <KindNote d={d} />
                           <div className="text-muted-foreground text-xs">Người trừ: {d.by}{d.note && ` · ${d.note}`}</div>
                           {d.status === "cancelled" && !d.feedback && <div className="text-muted-foreground text-xs">Đã hủy: {d.cancel_reason}</div>}
                           {d.feedback && <FeedbackNote d={d} mine />}
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">−{fmt(d.points)}</TableCell>
+                        <TableCell className="text-right tabular-nums">{neg(d.atd)}</TableCell>
+                        <TableCell className="text-right tabular-nums">{neg(d.htnv)}</TableCell>
                         <TableCell><StateBadge d={d} /></TableCell>
                         <TableCell className="text-right">{d.can_feedback && <Button size="sm" variant="outline" onClick={() => setFb(d)}>Phản hồi</Button>}</TableCell>
                       </TableRow>

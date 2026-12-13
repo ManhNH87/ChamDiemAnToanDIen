@@ -12,7 +12,7 @@ import { api, type Deduction, type Dept } from "./api"
 import { CancelDialog, DeptSelect, ReplyDialog, useDepts } from "./dialogs"
 import { can } from "./session"
 import { CritCell, DeductionActions } from "./NhanVien"
-import { dmy, fmt, Loadable, set, StateBadge, useApi, useMeta, useStore } from "./store"
+import { dmy, Loadable, neg, set, StateBadge, useApi, useMeta, useStore } from "./store"
 
 type Tab = "all" | "pending" | "active" | "cancelled"
 
@@ -39,7 +39,7 @@ export function LuotTru({ variant }: ScreenProps) {
       <Loadable q={data}>
         {(all) => {
           const k = q.trim().toLowerCase()
-          const base = all.filter((d) => !k || d.employee_name.toLowerCase().includes(k) || d.employee_code.toLowerCase().includes(k) || d.code.toLowerCase().includes(k))
+          const base = all.filter((d) => !k || d.employee_name.toLowerCase().includes(k) || (d.employee_code ?? "").toLowerCase().includes(k) || d.code.toLowerCase().includes(k))
           const active = base.filter((d) => d.status === "active")
           const cancelled = base.filter((d) => d.status === "cancelled")
           const pending = active.filter((d) => d.feedback && !d.feedback.reply)
@@ -73,7 +73,7 @@ export function LuotTru({ variant }: ScreenProps) {
 
 const deptOf = (depts: Dept[], id: number) => depts.find((d) => d.id === id)?.name ?? ""
 function EmpCell({ d, depts }: { d: Deduction; depts: Dept[] }) {
-  return <><div className="font-medium">{d.employee_name}</div><div className="text-muted-foreground text-xs">{d.employee_code} · {deptOf(depts, d.dept_id)}</div></>
+  return <><div className="font-medium">{d.employee_name}</div><div className="text-muted-foreground text-xs">{[d.employee_code, deptOf(depts, d.dept_id)].filter(Boolean).join(" · ")}</div></>
 }
 
 type ListProps = { list: Deduction[]; depts: Dept[]; onCancel: (d: Deduction) => void; onReply: (d: Deduction) => void }
@@ -83,7 +83,7 @@ function DedTable({ list, depts, onCancel, onReply }: ListProps) {
       <Table>
         <TableHeader className="bg-secondary"><TableRow>
           <TableHead className="w-24">Ngày</TableHead><TableHead>Nhân viên</TableHead><TableHead>Tiêu chí</TableHead>
-          <TableHead className="text-right">Điểm</TableHead><TableHead>Người trừ</TableHead><TableHead>Tình trạng</TableHead><TableHead className="w-24" />
+          <TableHead className="text-right">ATĐ</TableHead><TableHead className="text-right">HTNV</TableHead><TableHead>Người trừ</TableHead><TableHead>Tình trạng</TableHead><TableHead className="w-24" />
         </TableRow></TableHeader>
         <TableBody>
           {list.map((d) => (
@@ -91,7 +91,8 @@ function DedTable({ list, depts, onCancel, onReply }: ListProps) {
               <TableCell>{dmy(d.date)}</TableCell>
               <TableCell><EmpCell d={d} depts={depts} /></TableCell>
               <TableCell className="max-w-md whitespace-normal"><CritCell d={d} /></TableCell>
-              <TableCell className="text-right tabular-nums">−{fmt(d.points)}</TableCell>
+              <TableCell className="text-right tabular-nums">{neg(d.atd)}</TableCell>
+              <TableCell className="text-right tabular-nums">{neg(d.htnv)}</TableCell>
               <TableCell className="text-sm">{d.by}</TableCell>
               <TableCell><StateBadge d={d} /></TableCell>
               <TableCell className="text-right whitespace-nowrap">{d.can_reply && <Button size="sm" variant="outline" onClick={() => onReply(d)}>Trả lời</Button>}<DeductionActions d={d} onCancel={onCancel} onReply={onReply} showEmployee /></TableCell>
@@ -116,7 +117,7 @@ function ByDate({ list, depts, onCancel, onReply }: ListProps) {
               <div key={d.id} className={`flex items-start gap-4 p-3 ${d.status === "cancelled" ? "text-muted-foreground" : ""}`}>
                 <div className="w-48 shrink-0"><EmpCell d={d} depts={depts} /></div>
                 <div className="min-w-0 flex-1 text-sm"><CritCell d={d} /><div className="text-muted-foreground text-xs">Người trừ: {d.by}</div></div>
-                <div className="w-14 text-right font-semibold tabular-nums">−{fmt(d.points)}</div>
+                <div className="w-24 text-right text-xs tabular-nums"><div>ATĐ <b>{neg(d.atd)}</b></div><div>HTNV <b>{neg(d.htnv)}</b></div></div>
                 <div className="w-24"><StateBadge d={d} /></div>
                 <div className="flex min-w-10 justify-end">{d.can_reply && <Button size="sm" variant="outline" onClick={() => onReply(d)}>Trả lời</Button>}<DeductionActions d={d} onCancel={onCancel} onReply={onReply} showEmployee /></div>
               </div>

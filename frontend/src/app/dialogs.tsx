@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { toast } from "sonner"
-import { AlertTriangle, Camera, Download, FileSpreadsheet, Upload, X } from "lucide-react"
+import { AlertTriangle, Camera, Download, FileSpreadsheet, Info, Search, Upload, X } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -9,10 +10,11 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/c
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Textarea } from "@/components/ui/textarea"
-import { api, ApiError, type Criterion, type Deduction, type Dept, type Employee, type ImportResult } from "./api"
+import { api, ApiError, type Criterion, type Deduction, type Dept, type Employee, type ImportResult, type Preview } from "./api"
 import { PasswordFields, passwordOk } from "./session"
-import { dmy, fmt, refresh, set, useApi, useStore } from "./store"
+import { dmy, fmt, LD_LABEL, neg, pts, refresh, RULE_LABEL, SCOPE_LABEL, set, useApi, useStore } from "./store"
 
 export function useDepts() {
   return useApi<Dept[]>(() => api.depts(), [])
@@ -40,20 +42,32 @@ export function TruDiemDialog() {
   const [crits, setCrits] = useState<Criterion[]>([])
   const [deptId, setDeptId] = useState<number>()
   const [empId, setEmpId] = useState<number>()
-  const [critId, setCritId] = useState<number>()
+  const [pickedId, setPickedId] = useState<number>()
+  const [kept, setKept] = useState(false) // người trừ đổi lại lần lũy tiến đã chọn
+  const [search, setSearch] = useState("")
+  const [pv, setPv] = useState<Preview>()
   const [date, setDate] = useState("")
   const [note, setNote] = useState("")
   const [photo, setPhoto] = useState<File | null>(null)
+  const [lead, setLead] = useState(false)
+  const [col, setCol] = useState(false)
+  const [custom, setCustom] = useState("")
+  const [bbNo, setBbNo] = useState("")
+  const [bbText, setBbText] = useState("")
+  const [months, setMonths] = useState(3)
   const [dup, setDup] = useState(false)
   const [confirmDup, setConfirmDup] = useState(false)
+  const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string>()
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const resetCrit = () => { setKept(false); setLead(false); setCol(false); setCustom(""); setBbNo(""); setBbText(""); setMonths(3); setDup(false); setTried(false) }
+
   // Mở hộp thoại: tải phòng, nhân viên đang làm, đặt lại form
   useEffect(() => {
     if (!open) return
-    setErr(undefined); setCritId(undefined); setNote(""); setPhoto(null); setDup(false); setConfirmDup(false)
+    setErr(undefined); setPickedId(undefined); setSearch(""); setNote(""); setPhoto(null); setConfirmDup(false); setPv(undefined); resetCrit()
     Promise.all([api.meta(), api.depts(), api.employees()]).then(([m, d, e]) => {
       setMeta(m); setDate(m.today); setDepts(d); setEmps(e)
       const pre = e.find((x) => x.id === s.tru?.empId)
@@ -63,21 +77,61 @@ export function TruDiemDialog() {
 
   useEffect(() => {
     if (!open || !deptId) { setCrits([]); return }
-    api.criteria(deptId).then((c) => setCrits(c.filter((x) => x.active))).catch((x: Error) => setErr(x.message))
+    api.criteriaForDeduct(deptId).then(setCrits).catch((x: Error) => setErr(x.message))
   }, [open, deptId])
 
+  const picked = crits.find((c) => c.id === pickedId)
+  const unitOnly = !!picked?.unit_only
+  // Thông tin liên đới, gợi ý lũy tiến cho tiêu chí đã chọn
+  useEffect(() => {
+    setPv(undefined)
+    if (!open || !picked || !date || (!unitOnly && !empId) || !deptId) return
+    let live = true
+    api.preview({ criterion_id: picked.id, date, ...(unitOnly ? { dept_id: deptId } : { employee_id: empId }) })
+      .then((p) => { if (live) setPv(p) }).catch((x: Error) => { if (live) setErr(x.message) })
+    return () => { live = false }
+  }, [open, picked?.id, empId, deptId, date, unitOnly]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const auto = !kept && pv?.progressive ? pv.progressive.criterion : undefined
+  const crit = auto ?? picked
+  const isCustom = crit?.rule === "CUSTOM_SCORE_10_100"
+  const isCut = crit?.rule === "SUSPEND_HTNV_3_6_MONTHS"
+  const n = Number(custom.replace(",", "."))
+  const customErr = isCustom && (!custom.trim() || !(n >= 10 && n <= 100)) ? "Điểm từ 10 đến 100." : ""
+  const bbErr = isCustom && (!bbNo.trim() || !bbText.trim()) ? "Phải ghi số biên bản và nội dung biên bản." : ""
+  const atd = crit ? (isCustom ? (customErr ? 0 : n) : crit.atd) : 0
+  const htnv = crit ? (isCustom ? (customErr ? 0 : n) : crit.htnv) : 0
+  const rate = (pv?.rate ?? 50) / 100
+  const part = (x: number) => Math.round(x * rate * 100) / 100
+  const head = pv?.head
+  const headIsMe = !!head && head.id === empId
+  const useLead = !!crit && !unitOnly && crit.lead_allowed && !!head && !headIsMe && (crit.ld_mode === "MANDATORY" || lead)
+  const useCol = !!crit && !unitOnly && (crit.ld_mode === "MANDATORY" || (crit.ld_mode === "OPTIONAL" && col))
+  const emp = emps.find((x) => x.id === empId)
   const deptEmps = emps.filter((e) => e.dept_id === deptId)
-  const crit = crits.find((c) => c.id === critId)
   const future = !!meta && date > meta.today
-  const ok = empId && crit && date && !future && (!dup || confirmDup) && !busy
+  const ok = crit && date && (unitOnly ? !!head : !!empId) && !future && (!dup || confirmDup) && !busy
+
+  const q = search.trim().toLowerCase()
+  const shown = crits.filter((c) => !q || c.id === pickedId || `${c.code} ${c.content}`.toLowerCase().includes(q))
+  const groups = [...new Set(shown.map((c) => (c.common ? c.group || "Khác" : `Tiêu chí riêng – ${depts.find((d) => d.id === c.dept_id)?.name ?? ""}`)))]
+  const groupOf = (c: Criterion) => (c.common ? c.group || "Khác" : `Tiêu chí riêng – ${depts.find((d) => d.id === c.dept_id)?.name ?? ""}`)
 
   const close = () => set({ tru: undefined })
   const save = async () => {
+    setTried(true)
+    if (customErr || bbErr) return
     setBusy(true); setErr(undefined)
     try {
-      await api.deduct({ employee_id: empId!, criterion_id: critId!, date, note, confirm_duplicate: confirmDup, photo })
-      const e = emps.find((x) => x.id === empId)!
-      toast.success(`Đã trừ ${fmt(crit!.points)} điểm của ${e.name}`)
+      const r = await api.deduct({
+        criterion_id: crit!.id, date, note, confirm_duplicate: confirmDup, photo,
+        ...(unitOnly ? { dept_id: deptId } : { employee_id: empId }),
+        lead: crit!.ld_mode === "OPTIONAL" && lead, collective: crit!.ld_mode === "OPTIONAL" && col,
+        ...(isCustom ? { custom_points: n, bb_no: bbNo, bb_text: bbText } : {}),
+        ...(isCut ? { cut_months: months } : {}),
+      })
+      toast.success(`Đã trừ ${r.employee_name}: ATĐ ${fmt(r.atd)}, HTNV ${fmt(r.htnv)}`)
+      r.warnings.forEach((w) => toast.warning(w))
       close(); refresh()
     } catch (x) {
       if (x instanceof ApiError && x.status === 409) setDup(true)
@@ -87,44 +141,116 @@ export function TruDiemDialog() {
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Trừ điểm</DialogTitle>
-          <DialogDescription>Trừ là tính ngay vào điểm tháng của ngày vi phạm.</DialogDescription>
+          <DialogDescription>Một lỗi trừ cả điểm ATĐ và điểm HTNV theo tiêu chí, tính ngay vào tháng của ngày vi phạm.</DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <div className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel>Phòng ban</FieldLabel>
-              <DeptSelect depts={depts} value={deptId ?? "all"} onChange={(v) => { setDeptId(v as number); setEmpId(undefined); setCritId(undefined); setDup(false) }} />
+              <DeptSelect depts={depts} value={deptId ?? "all"} onChange={(v) => { setDeptId(v as number); setEmpId(undefined); setPickedId(undefined); resetCrit() }} />
             </Field>
-            <Field>
+            {!unitOnly && <Field>
               <FieldLabel>Nhân viên</FieldLabel>
-              <NativeSelect value={empId ?? ""} onChange={(e) => { setEmpId(Number(e.target.value) || undefined); setDup(false) }}>
+              <NativeSelect value={empId ?? ""} onChange={(e) => { setEmpId(Number(e.target.value) || undefined); setDup(false); setKept(false) }}>
                 <NativeSelectOption value="">Chọn nhân viên</NativeSelectOption>
                 {deptEmps.map((e) => <NativeSelectOption key={e.id} value={e.id}>{e.code} – {e.name}</NativeSelectOption>)}
               </NativeSelect>
               <FieldDescription>Người đã nghỉ việc không có trong danh sách.</FieldDescription>
-            </Field>
+            </Field>}
           </div>
           <Field>
             <FieldLabel>Tiêu chí vi phạm</FieldLabel>
-            <NativeSelect value={critId ?? ""} onChange={(e) => { setCritId(Number(e.target.value) || undefined); setDup(false) }}>
-              <NativeSelectOption value="">{crits.length ? "Chọn tiêu chí" : "Phòng này chưa có tiêu chí"}</NativeSelectOption>
-              {[...new Set(crits.map((c) => c.group))].map((g) => (
-                <NativeSelectOptGroup key={g} label={g || "Khác"}>
-                  {crits.filter((c) => c.group === g).map((c) => (
-                    <NativeSelectOption key={c.id} value={c.id}>{c.code} · {c.content} (−{fmt(c.points)})</NativeSelectOption>
+            <div className="relative"><Search className="text-muted-foreground absolute top-2.5 left-2 size-4" />
+              <Input className="pl-8" placeholder="Gõ mã hoặc chữ trong hành vi để lọc, ví dụ A.II.03" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
+            <NativeSelect value={pickedId ?? ""} onChange={(e) => { setPickedId(Number(e.target.value) || undefined); resetCrit() }}>
+              <NativeSelectOption value="">{!crits.length ? "Chưa có tiêu chí nào (nhập bộ tiêu chí chung ở Danh mục)" : shown.length ? `Chọn tiêu chí (${shown.length})` : "Không có tiêu chí khớp"}</NativeSelectOption>
+              {groups.map((g) => (
+                <NativeSelectOptGroup key={g} label={g}>
+                  {shown.filter((c) => groupOf(c) === g).map((c) => (
+                    <NativeSelectOption key={c.id} value={c.id}>{c.code} · {c.content.length > 90 ? c.content.slice(0, 90) + "…" : c.content}</NativeSelectOption>
                   ))}
                 </NativeSelectOptGroup>
               ))}
             </NativeSelect>
-            {crit && <FieldDescription>Số điểm trừ: <b className="text-foreground">{fmt(crit.points)} điểm</b></FieldDescription>}
           </Field>
+          {auto && picked && (
+            <Alert className="border-amber-300">
+              <Info />
+              <AlertDescription className="flex flex-wrap items-center gap-2">
+                {pv!.progressive!.message}
+                <Button size="xs" variant="outline" onClick={() => setKept(true)}>Vẫn tính theo {picked.code}</Button>
+              </AlertDescription>
+            </Alert>
+          )}
+          {crit && (
+            <div className="grid gap-2 rounded-md border p-3 text-sm">
+              <div><b>{crit.code}</b> · {crit.content}</div>
+              <div className="flex flex-wrap gap-1.5">
+                {crit.scopes.map((x) => <Badge key={x} variant="outline">{SCOPE_LABEL[x]}</Badge>)}
+                {crit.ld_mode !== "NONE" && <Badge variant="outline">Liên đới: {LD_LABEL[crit.ld_mode]}</Badge>}
+                {crit.rule !== "STANDARD" && <Badge className="bg-amber-100 text-amber-900">{RULE_LABEL[crit.rule]}</Badge>}
+              </div>
+              {crit.tech_note && <div className="text-muted-foreground text-xs">{crit.tech_note}</div>}
+            </div>
+          )}
+          {isCustom && (
+            <div className="grid gap-3 rounded-md border p-3">
+              <Field data-invalid={(tried && !!customErr) || undefined}>
+                <FieldLabel>Điểm trừ (10–100, áp cho cả ATĐ và HTNV)</FieldLabel>
+                <Input className="w-32" inputMode="decimal" value={custom} onChange={(e) => setCustom(e.target.value)} />
+                {tried && customErr && <FieldError>{customErr}</FieldError>}
+              </Field>
+              <Field data-invalid={(tried && !bbNo.trim()) || undefined}>
+                <FieldLabel>Số biên bản của Hội đồng</FieldLabel>
+                <Input value={bbNo} onChange={(e) => setBbNo(e.target.value)} placeholder="Ví dụ: BB-01/2026" />
+              </Field>
+              <Field data-invalid={(tried && !bbText.trim()) || undefined}>
+                <FieldLabel>Nội dung biên bản</FieldLabel>
+                <Textarea rows={2} value={bbText} onChange={(e) => setBbText(e.target.value)} />
+                {tried && bbErr && <FieldError>{bbErr}</FieldError>}
+              </Field>
+            </div>
+          )}
+          {isCut && (
+            <Field>
+              <FieldLabel>Cắt điểm HTNV trong</FieldLabel>
+              <NativeSelect value={months} onChange={(e) => setMonths(Number(e.target.value))}>
+                {[3, 4, 5, 6].map((k) => <NativeSelectOption key={k} value={k}>{k} tháng tiếp theo</NativeSelectOption>)}
+              </NativeSelect>
+              <FieldDescription>Tháng này trừ {fmt(crit!.htnv)} điểm HTNV; {months} tháng sau điểm HTNV ghi 0 với nhãn "Đang cắt HTNV".</FieldDescription>
+            </Field>
+          )}
+          {unitOnly && pv && (head
+            ? <p className="text-sm">Tiêu chí áp dụng cho Đơn vị: trừ trực tiếp Trưởng đơn vị <b>{head.name} ({head.code})</b> của {pv.dept_name}.</p>
+            : <Alert variant="destructive"><AlertTriangle /><AlertDescription>{pv.dept_name} chưa có Trưởng đơn vị, chưa trừ được. Chọn Trưởng đơn vị ở Danh mục → Phòng ban.</AlertDescription></Alert>)}
+          {crit && (unitOnly ? head : emp) && (
+            <Table>
+              <TableHeader><TableRow><TableHead>Bị trừ</TableHead><TableHead className="text-right">ATĐ</TableHead><TableHead className="text-right">HTNV</TableHead></TableRow></TableHeader>
+              <TableBody>
+                <TableRow><TableCell>{unitOnly ? `${head!.name} (Trưởng đơn vị)` : `${emp!.name} (cá nhân)`}</TableCell><TableCell className="text-right tabular-nums">{neg(atd)}</TableCell>
+                  <TableCell className="text-right tabular-nums">{neg(htnv)}{isCut && ` + cắt ${months} tháng`}</TableCell></TableRow>
+                {useLead && <TableRow><TableCell>{head!.name} (liên đới Trưởng đơn vị {fmt(rate * 100)}%)</TableCell><TableCell className="text-right tabular-nums">{neg(part(atd))}</TableCell><TableCell className="text-right tabular-nums">{neg(part(htnv))}</TableCell></TableRow>}
+                {useCol && <TableRow><TableCell>Tập thể {pv?.dept_name} (liên đới {fmt(rate * 100)}%)</TableCell><TableCell className="text-right tabular-nums">{neg(part(atd))}</TableCell><TableCell className="text-right tabular-nums">{neg(part(htnv))}</TableCell></TableRow>}
+              </TableBody>
+            </Table>
+          )}
+          {crit && !unitOnly && crit.ld_mode === "OPTIONAL" && (
+            <div className="grid gap-2 rounded-md border p-3 text-sm">
+              <div className="font-medium">Liên đới gợi ý: {crit.ld_desc}</div>
+              {crit.lead_allowed && head && !headIsMe && <label className="flex items-center gap-2"><Checkbox checked={lead} onCheckedChange={(v) => setLead(v === true)} /> Trừ Trưởng đơn vị {head.name} {fmt(rate * 100)}%</label>}
+              <label className="flex items-center gap-2"><Checkbox checked={col} onCheckedChange={(v) => setCol(v === true)} /> Trừ Tập thể {pv?.dept_name} {fmt(rate * 100)}%</label>
+            </div>
+          )}
+          {crit && !unitOnly && crit.ld_mode === "MANDATORY" && <p className="text-muted-foreground text-xs">Liên đới bắt buộc: {crit.ld_desc}. Ứng dụng tự trừ, không bỏ được.</p>}
+          {crit && !unitOnly && crit.ld_mode !== "NONE" && pv?.warnings.map((w) => <Alert key={w} className="border-amber-300"><AlertTriangle /><AlertDescription>{w}</AlertDescription></Alert>)}
+          {crit?.kpi && <Alert className="border-red-300"><AlertTriangle /><AlertDescription>Lỗi có phạm vi Công ty: được ghi nhận vào KPI Công ty.</AlertDescription></Alert>}
           <div className="grid grid-cols-2 gap-3">
             <Field data-invalid={future || undefined}>
               <FieldLabel>Ngày vi phạm</FieldLabel>
-              <Input type="date" value={date} max={meta?.today} onChange={(e) => { setDate(e.target.value); setDup(false) }} />
+              <Input type="date" value={date} max={meta?.today} onChange={(e) => { setDate(e.target.value); setDup(false); setKept(false) }} />
               {future && <FieldError>Ngày vi phạm không được sau hôm nay.</FieldError>}
             </Field>
             <Field>
@@ -173,7 +299,7 @@ export function CancelDialog({ d, onClose }: { d?: Deduction; onClose: () => voi
     setBusy(true); setErr(undefined)
     try {
       await api.cancel(d.id, reason)
-      toast.success(`Đã hủy, ${d.employee_name} được cộng lại ${fmt(d.points)} điểm`)
+      toast.success(`Đã hủy, ${d.employee_name} được cộng lại ${pts(d)}${d.kind === "personal" && d.parent_id === null ? " (kèm các lượt liên đới)" : ""}`)
       close(); refresh()
     } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
   }
@@ -182,7 +308,7 @@ export function CancelDialog({ d, onClose }: { d?: Deduction; onClose: () => voi
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Hủy lượt trừ</DialogTitle>
-          <DialogDescription>{d.employee_name} · {d.code} · −{fmt(d.points)} điểm · ngày {dmy(d.date)}</DialogDescription>
+          <DialogDescription>{d.employee_name} · {d.code} · {pts(d)} · ngày {dmy(d.date)}</DialogDescription>
         </DialogHeader>
         {d.locked && (
           <Alert className="border-amber-300">
@@ -206,9 +332,9 @@ export function CancelDialog({ d, onClose }: { d?: Deduction; onClose: () => voi
 }
 
 /** Nhập Excel: chọn file, gửi lên, hiện số dòng thêm/ghi đè và dòng lỗi */
-export function ImportDialog({ open, onClose, title, cols, template, upload, extra }: {
-  open: boolean; onClose: () => void; title: string; cols: string; template: string
-  upload: (f: File) => Promise<ImportResult>; extra?: ReactNode
+export function ImportDialog({ open, onClose, title, cols, template, upload, extra, accept = ".xlsx", desc }: {
+  open: boolean; onClose: () => void; title: string; cols?: string; template: string
+  upload: (f: File) => Promise<ImportResult>; extra?: ReactNode; accept?: string; desc?: string
 }) {
   const [res, setRes] = useState<ImportResult>()
   const [busy, setBusy] = useState(false)
@@ -225,19 +351,19 @@ export function ImportDialog({ open, onClose, title, cols, template, upload, ext
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>File Excel (.xlsx), dòng đầu là tiêu đề, gồm các cột: {cols}. Dòng trùng mã sẽ được ghi đè bằng nội dung mới; dòng lỗi được bỏ qua.</DialogDescription>
+          <DialogDescription>{desc ?? `File Excel (.xlsx), dòng đầu là tiêu đề, gồm các cột: ${cols}. Dòng trùng mã sẽ được ghi đè bằng nội dung mới; dòng lỗi được bỏ qua.`}</DialogDescription>
         </DialogHeader>
         {extra}
-        <input ref={ref} type="file" accept=".xlsx" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+        <input ref={ref} type="file" accept={accept} className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
         <button type="button" disabled={busy} onClick={() => ref.current?.click()}
           className="hover:bg-muted flex flex-col items-center gap-2 rounded-lg border border-dashed p-8 text-sm disabled:opacity-60">
           {busy ? <Spinner className="size-6" /> : <Upload className="text-muted-foreground size-6" />}
-          {busy ? "Đang đọc file..." : res ? "Chọn file khác" : "Bấm để chọn file Excel"}
+          {busy ? "Đang đọc file..." : res ? "Chọn file khác" : accept.includes("json") ? "Bấm để chọn file JSON hoặc Excel" : "Bấm để chọn file Excel"}
         </button>
         {res && (
           <Alert>
             <FileSpreadsheet />
-            <AlertTitle>Đã nhận {res.added + res.updated} dòng: thêm mới {res.added}, ghi đè {res.updated}</AlertTitle>
+            <AlertTitle>Đã nhận {res.added + res.updated} dòng: thêm mới {res.added}, ghi đè {res.updated}{res.total !== undefined && ` · bộ hiện có ${res.total} tiêu chí`}</AlertTitle>
             {res.errors.length > 0 && <AlertDescription><div>Bỏ qua {res.errors.length} dòng lỗi:</div><ul className="list-disc pl-4">{res.errors.map((r) => <li key={r}>{r}</li>)}</ul></AlertDescription>}
           </Alert>
         )}
@@ -293,7 +419,7 @@ export function FeedbackDialog({ d, onClose }: { d?: Deduction; onClose: () => v
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Phản hồi lượt bị trừ</DialogTitle>
-          <DialogDescription>{d.code} · {d.content} · −{fmt(d.points)} điểm · ngày {dmy(d.date)}</DialogDescription>
+          <DialogDescription>{d.code} · {d.content} · {pts(d)} · ngày {dmy(d.date)}</DialogDescription>
         </DialogHeader>
         <Field>
           <FieldLabel>Nội dung phản hồi</FieldLabel>
@@ -322,7 +448,7 @@ export function ReplyDialog({ d, onClose }: { d?: Deduction; onClose: () => void
     setBusy(true); setErr(undefined)
     try {
       await api.reply(d.id, choice, reason)
-      toast.success(choice === "cancel" ? `Đã hủy lượt trừ, ${d.employee_name} được cộng lại ${fmt(d.points)} điểm` : "Đã trả lời: giữ nguyên lượt trừ")
+      toast.success(choice === "cancel" ? `Đã hủy lượt trừ, ${d.employee_name} được cộng lại ${pts(d)}` : "Đã trả lời: giữ nguyên lượt trừ")
       close(); refresh()
     } catch (x) { setErr((x as Error).message) } finally { setBusy(false) }
   }
@@ -331,7 +457,7 @@ export function ReplyDialog({ d, onClose }: { d?: Deduction; onClose: () => void
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Trả lời phản hồi</DialogTitle>
-          <DialogDescription>{d.employee_name} · {d.code} · −{fmt(d.points)} điểm · ngày {dmy(d.date)}</DialogDescription>
+          <DialogDescription>{d.employee_name} · {d.code} · {pts(d)} · ngày {dmy(d.date)}</DialogDescription>
         </DialogHeader>
         <div className="bg-muted rounded-md p-3 text-sm">“{d.feedback.text}”</div>
         <div className="grid grid-cols-2 gap-2">
@@ -344,7 +470,7 @@ export function ReplyDialog({ d, onClose }: { d?: Deduction; onClose: () => void
         <Field>
           <FieldLabel>Lý do</FieldLabel>
           <Textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={choice === "keep" ? "Ví dụ: Có ảnh chụp vi phạm" : "Ví dụ: Xem lại camera, có đeo găng"} />
-          <FieldDescription>Nhân viên sẽ thấy lý do này.{choice === "cancel" && ` Điểm được cộng lại ${fmt(d.points)}.`}</FieldDescription>
+          <FieldDescription>Nhân viên sẽ thấy lý do này.{choice === "cancel" && ` Điểm được cộng lại: ${pts(d)}.`}</FieldDescription>
         </Field>
         {err && <Alert variant="destructive"><AlertTriangle /><AlertDescription>{err}</AlertDescription></Alert>}
         <DialogFooter>

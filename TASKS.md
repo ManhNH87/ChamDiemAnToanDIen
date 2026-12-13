@@ -24,8 +24,8 @@
 - [x] Hai loại điểm trong bảng điểm, chi tiết, Điểm của tôi (F23)
 - [x] Liên đới Trưởng đơn vị và Tập thể, điểm Tập thể, hủy kèm theo, B.V.06 (F24, R12)
 - [x] Xử lý đặc biệt: lũy tiến, cắt HTNV, điểm tùy chỉnh; ghi nhận KPI Công ty (F25, F26, R9, R10, R11)
-- [ ] Giao diện: Danh mục tiêu chí chung, Phòng ban có Trưởng đơn vị, hộp thoại Trừ điểm mới, hai cột điểm, điểm Tập thể
-- [ ] Build và chạy thử cả ứng dụng
+- [x] Giao diện: Danh mục tiêu chí chung, Phòng ban có Trưởng đơn vị, hộp thoại Trừ điểm mới, hai cột điểm, điểm Tập thể
+- [x] Build và chạy thử cả ứng dụng
 
 ## GĐ4. Tổng quan và báo cáo — chưa làm
 - [ ] Tổng quan 3 mức Cá nhân / Phòng / Công ty theo quyền (F27)

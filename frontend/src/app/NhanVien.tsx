@@ -7,10 +7,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { go, type ScreenProps } from "@/shell/types"
-import { api, type Deduction } from "./api"
+import { api, type Deduction, type Scores } from "./api"
 import { CancelDialog, ReplyDialog } from "./dialogs"
 import { useCan } from "./session"
-import { dmy, fmt, GradeBadge, Loadable, set, StateBadge, useApi, useMeta, useStore } from "./store"
+import { CutBadge, dmy, fmt, GradeBadge, HtnvGrade, KindNote, Loadable, neg, set, StateBadge, useApi, useMeta, useStore } from "./store"
 
 export function DeductionActions({ d, onCancel, onReply, showEmployee }: { d: Deduction; onCancel: (d: Deduction) => void; onReply?: (d: Deduction) => void; showEmployee?: boolean }) {
   const reply = d.can_reply && onReply
@@ -20,7 +20,7 @@ export function DeductionActions({ d, onCancel, onReply, showEmployee }: { d: De
       <DropdownMenuTrigger asChild><Button size="icon" variant="ghost" aria-label="Thao tác"><MoreHorizontal /></Button></DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {reply && <DropdownMenuItem onSelect={() => onReply(d)}><MessageSquare /> Trả lời phản hồi</DropdownMenuItem>}
-        {showEmployee && <DropdownMenuItem onSelect={() => { set({ empId: d.employee_id }); go("chi-tiet") }}>Xem nhân viên</DropdownMenuItem>}
+        {showEmployee && d.employee_id && <DropdownMenuItem onSelect={() => { set({ empId: d.employee_id ?? undefined }); go("chi-tiet") }}>Xem nhân viên</DropdownMenuItem>}
         {d.photo && <DropdownMenuItem onSelect={() => window.open(api.photoUrl(d.id), "_blank")}>Xem ảnh bằng chứng</DropdownMenuItem>}
         {d.can_cancel && <DropdownMenuItem variant="destructive" onSelect={() => onCancel(d)}>Hủy lượt trừ{d.locked && " (tháng đã khóa)"}</DropdownMenuItem>}
       </DropdownMenuContent>
@@ -32,6 +32,9 @@ export function CritCell({ d }: { d: Deduction }) {
   return (
     <>
       <div><span className="font-medium">{d.code}</span> · {d.content}</div>
+      <KindNote d={d} />
+      {d.bb_no && <div className="text-muted-foreground text-xs">Biên bản {d.bb_no}{d.bb_text && `: ${d.bb_text}`}</div>}
+      {d.cut_months && <div className="text-xs text-red-700">Cắt HTNV {d.cut_months} tháng tiếp theo</div>}
       {(d.note || d.photo) && <div className="text-muted-foreground flex items-center gap-1 text-xs">{d.photo && <Camera className="size-3" />}{d.note}</div>}
       {d.status === "cancelled" && !(d.feedback?.reply === "cancel") && <div className="text-muted-foreground text-xs">Hủy bởi {d.cancelled_by}: {d.cancel_reason}</div>}
       {d.feedback && <FeedbackNote d={d} />}
@@ -63,7 +66,7 @@ export function DeductionList({ list, compact }: { list: Deduction[]; compact?: 
     <>
       <Table>
         <TableHeader><TableRow>
-          <TableHead className="w-24">Ngày</TableHead><TableHead>Tiêu chí</TableHead><TableHead className="text-right">Điểm</TableHead>
+          <TableHead className="w-24">Ngày</TableHead><TableHead>Tiêu chí</TableHead><TableHead className="text-right">ATĐ</TableHead><TableHead className="text-right">HTNV</TableHead>
           {!compact && <TableHead>Người trừ</TableHead>}<TableHead>Tình trạng</TableHead><TableHead className="w-12" />
         </TableRow></TableHeader>
         <TableBody>
@@ -71,7 +74,8 @@ export function DeductionList({ list, compact }: { list: Deduction[]; compact?: 
             <TableRow key={d.id} className={d.status === "cancelled" ? "text-muted-foreground" : ""}>
               <TableCell>{dmy(d.date)}</TableCell>
               <TableCell className="whitespace-normal"><CritCell d={d} /></TableCell>
-              <TableCell className="text-right tabular-nums">−{fmt(d.points)}</TableCell>
+              <TableCell className="text-right tabular-nums">{neg(d.atd)}</TableCell>
+              <TableCell className="text-right tabular-nums">{neg(d.htnv)}</TableCell>
               {!compact && <TableCell>{d.by}</TableCell>}
               <TableCell><StateBadge d={d} /></TableCell>
               <TableCell className="text-right"><DeductionActions d={d} onCancel={setCancel} onReply={setReply} /></TableCell>
@@ -82,6 +86,22 @@ export function DeductionList({ list, compact }: { list: Deduction[]; compact?: 
       <CancelDialog d={cancel} onClose={() => setCancel(undefined)} />
       <ReplyDialog d={reply} onClose={() => setReply(undefined)} />
     </>
+  )
+}
+
+/** Hai điểm ATĐ, HTNV của tháng đang xem */
+export function ScorePair({ s }: { s: Scores & { month: string; locked: boolean } }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="text-muted-foreground text-xs">Điểm tháng {s.month}</div>
+      <div className="flex flex-wrap items-end gap-6">
+        <div><div className="text-muted-foreground text-xs">An toàn điện (ATĐ)</div>
+          <div className="flex items-center gap-2"><span className="text-4xl font-semibold tabular-nums">{fmt(s.atd)}</span><GradeBadge grade={s.grade_atd} /></div></div>
+        <div><div className="text-muted-foreground text-xs">Hoàn thành nhiệm vụ (HTNV)</div>
+          <div className="flex items-center gap-2"><span className="text-4xl font-semibold tabular-nums">{fmt(s.htnv)}</span><HtnvGrade r={s} /></div></div>
+      </div>
+      <div className="text-muted-foreground text-xs">{s.count} lần bị trừ{s.count > 0 && `, tổng ATĐ ${neg(s.lost_atd)}, HTNV ${neg(s.lost_htnv)}`}{s.locked && " · tháng đã khóa"}</div>
+    </div>
   )
 }
 
@@ -101,18 +121,15 @@ export function EmployeeDetail({ empId, compact }: { empId: number; compact?: bo
               <CardAction>{canDeduct && s.employee.active && <Button onClick={() => set({ tru: { empId: s.employee.id } })}><Plus /> Trừ điểm</Button>}</CardAction>
             </CardHeader>
             <CardContent className="flex flex-wrap items-end gap-6">
-              <div>
-                <div className="text-muted-foreground text-xs">Điểm tháng {s.month}</div>
-                <div className="flex items-center gap-2"><span className="text-4xl font-semibold tabular-nums">{fmt(s.score)}</span><GradeBadge grade={s.grade} /></div>
-                <div className="text-muted-foreground text-xs">{s.count} lần bị trừ{s.count > 0 && `, tổng −${fmt(s.lost)} điểm`}{s.locked && " · tháng đã khóa"}</div>
-              </div>
+              <ScorePair s={s} />
               <div className={`grid flex-1 gap-2 ${compact ? "grid-cols-3" : "grid-cols-6"}`}>
                 {s.history.slice(0, compact ? 3 : 6).map((h) => (
                   <button key={h.month} type="button" onClick={() => set({ month: h.month })}
                     className={`rounded-lg border p-2 text-left text-xs ${h.month === s.month ? "border-primary ring-primary/30 ring-2" : "hover:bg-muted"}`}>
                     <div className="text-muted-foreground">{h.month}</div>
-                    <div className="text-base font-semibold tabular-nums">{fmt(h.score)}</div>
-                    <GradeBadge grade={h.grade} />
+                    <div className="flex items-center justify-between gap-1 tabular-nums">ATĐ <b className="text-sm">{fmt(h.atd)}</b></div>
+                    <div className="flex items-center justify-between gap-1 tabular-nums">HTNV <b className="text-sm">{fmt(h.htnv)}</b></div>
+                    {h.cut && <CutBadge />}
                   </button>
                 ))}
               </div>

@@ -283,8 +283,9 @@ function CaiDatForm({ initial }: { initial: Settings }) {
           {num("start", "Điểm đầu tháng")}
           {num("good", "Tốt: từ", "điểm trở lên")}
           {num("fair", "Khá: từ", "đến dưới mức Tốt")}
+          {num("lien_doi", "Tỷ lệ liên đới", "% điểm của lỗi, trừ Trưởng đơn vị và Tập thể", "1")}
         </CardContent>
-        <CardFooter className="text-muted-foreground text-xs">Dưới {fmt(f.fair)} điểm: Cần nhắc nhở.</CardFooter>
+        <CardFooter className="text-muted-foreground text-xs">Dưới {fmt(f.fair)} điểm: Cần nhắc nhở. Áp dụng cho cả điểm ATĐ, HTNV và điểm Tập thể.</CardFooter>
       </Card>
       <Card>
         <CardHeader><CardTitle>Bảo mật đăng nhập</CardTitle><CardDescription>Áp dụng cho mọi tài khoản.</CardDescription></CardHeader>

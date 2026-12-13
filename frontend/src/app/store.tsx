@@ -4,16 +4,17 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import type { Deduction, Grade } from "./api"
+import type { Deduction, Grade, LdMode, Rule, Scope } from "./api"
 
 // ---- Trạng thái giao diện dùng chung (bộ lọc, hộp thoại đang mở) ----
 type State = {
   month: string; deptId: number | "all"; grade: Grade | "all"; search: string
+  gradeKind: "atd" | "htnv" // xếp loại đang lọc theo điểm nào
   empId?: number // nhân viên đang xem chi tiết
   tru?: { empId?: number } // hộp thoại trừ điểm đang mở
   version: number // tăng sau mỗi lần ghi dữ liệu để các màn hình tải lại
 }
-let state: State = { month: "", deptId: "all", grade: "all", search: "", version: 0 }
+let state: State = { month: "", deptId: "all", grade: "all", gradeKind: "atd", search: "", version: 0 }
 const subs = new Set<() => void>()
 export const useStore = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => state)
 export const set = (patch: Partial<State> | ((s: State) => Partial<State>)) => {
@@ -63,10 +64,33 @@ export const fmt = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDig
 export const dmy = (iso?: string | null) => (iso ? iso.split("-").reverse().join("/") : "")
 export const monthOf = (iso: string) => `${iso.slice(5, 7)}/${iso.slice(0, 4)}`
 
+/** Điểm trừ dạng "−20" hoặc "0" */
+export const neg = (n: number) => (n ? `−${fmt(n)}` : "0")
+/** Điểm của một lượt trừ: "ATĐ −20, HTNV 0" */
+export const pts = (d: { atd: number; htnv: number }) => `ATĐ ${neg(d.atd)}, HTNV ${neg(d.htnv)}`
+export const SCOPE_LABEL: Record<Scope, string> = { CA_NHAN: "Cá nhân", DON_VI: "Đơn vị", CONG_TY: "Công ty" }
+export const LD_LABEL: Record<LdMode, string> = { MANDATORY: "Bắt buộc", OPTIONAL: "Gợi ý", NONE: "Không" }
+export const RULE_LABEL: Record<Rule, string> = {
+  STANDARD: "Thường", PROGRESSIVE_STEP_1: "Lũy tiến – lần 1", PROGRESSIVE_STEP_2: "Lũy tiến – lần 2", PROGRESSIVE_STEP_3: "Lũy tiến – lần 3",
+  SUSPEND_HTNV_3_6_MONTHS: "Cắt HTNV 3–6 tháng", CUSTOM_SCORE_10_100: "Điểm tùy chỉnh 10–100",
+}
+
 export const gradeLabel: Record<Grade, string> = { good: "Tốt", fair: "Khá", warn: "Cần nhắc nhở" }
 const tone = { ok: "bg-green-100 text-green-800", warn: "bg-amber-100 text-amber-900", bad: "bg-red-100 text-red-800" }
 export function GradeBadge({ grade }: { grade: Grade }) {
   return <Badge className={grade === "good" ? tone.ok : grade === "fair" ? tone.warn : tone.bad}>{gradeLabel[grade]}</Badge>
+}
+export function CutBadge() {
+  return <Badge className={tone.bad}>Đang cắt HTNV</Badge>
+}
+/** Điểm HTNV: đang cắt thì hiện nhãn thay cho xếp loại */
+export function HtnvGrade({ r }: { r: { grade_htnv: Grade; cut: boolean } }) {
+  return r.cut ? <CutBadge /> : <GradeBadge grade={r.grade_htnv} />
+}
+/** Lượt liên đới: ghi rõ loại và do lỗi của ai */
+export function KindNote({ d }: { d: Deduction }) {
+  if (d.kind === "personal") return d.kpi ? <Badge className={tone.bad}>KPI Công ty</Badge> : null
+  return <span className="text-muted-foreground text-xs">{d.kind_label}{d.of_name && ` · Do lỗi của ${d.of_name} (${d.of_code})`}</span>
 }
 export function StateBadge({ d }: { d: Deduction }) {
   if (d.status === "cancelled") return <Badge variant="outline">Đã hủy</Badge>
