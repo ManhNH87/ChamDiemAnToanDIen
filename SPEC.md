@@ -4,7 +4,7 @@ status: approved
 # Chấm điểm An toàn
 
 ## Mục tiêu
-Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 6 phòng ban, phân xưởng. Mỗi người bắt đầu tháng với 100 điểm. Quản lý trừ điểm nhân viên phòng mình theo bộ tiêu chí riêng của phòng. Nhân viên xem điểm và phản hồi khi bị trừ. Ban lãnh đạo xem bảng điểm, xếp loại và xuất Excel báo cáo nhanh. Quản trị viên quản lý tài khoản và quyền truy cập.
+Theo dõi điểm hằng tháng của khoảng 150 nhân viên thuộc 6 phòng ban, phân xưởng theo Phụ lục VI của Công ty: mỗi người có 2 điểm, An toàn điện (ATĐ, Ki) và Hoàn thành nhiệm vụ (HTNV, Khtnvi), mỗi điểm bắt đầu tháng ở 100. Quản lý trừ điểm nhân viên phòng mình theo bộ 171 tiêu chí chung của Công ty và tiêu chí riêng của phòng; lỗi nặng thì trừ liên đới Trưởng đơn vị và Tập thể phòng. Bảng tổng quan cho thấy tình hình ở mức cá nhân, phòng và Công ty. Nhân viên xem điểm và phản hồi khi bị trừ. Ban lãnh đạo xem bảng điểm, xếp loại và xuất Excel báo cáo nhanh. Quản trị viên quản lý tài khoản và quyền truy cập.
 
 ## Chức năng
 - F1. Quản lý phòng ban, phân xưởng: thêm, sửa tên (6 đơn vị ban đầu).
@@ -23,34 +23,44 @@ Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 
 - F14. Bảo mật: mật khẩu lưu dạng mã hóa; nhập sai 5 lần liên tiếp thì khóa tài khoản 15 phút; tự đăng xuất sau 30 phút không thao tác (3 con số này sửa được trong Cài đặt).
 - F15. Nhật ký thao tác: ghi ai làm gì, lúc nào (trừ điểm, hủy, trả lời phản hồi, đổi quyền, đặt lại mật khẩu, tải tiêu chí). Không ai sửa hay xóa được nhật ký.
 - F16. Cài đặt điểm: điểm đầu tháng và ngưỡng xếp loại sửa được (mặc định 100; Tốt = 100; Khá từ 80 đến dưới 100; Cần nhắc nhở dưới 80). Điểm được phép xuống dưới 0 để thấy đúng mức vi phạm (bị trừ 115 điểm thì còn −15).
-- F17. Xuất Excel: theo bộ lọc đang xem hoặc toàn bộ. Trang 1 "Tổng hợp": Mã NV, Họ tên, Phòng ban, Tháng, Số lần bị trừ, Tổng điểm bị trừ, Điểm còn lại, Xếp loại. Trang 2 "Chi tiết": Ngày, Mã NV, Họ tên, Phòng ban, Tiêu chí, Số điểm, Người trừ, Ghi chú, Tình trạng.
-- F18. Thống kê theo phòng trong tháng: số nhân viên, điểm trung bình, số người mỗi loại; 5 tiêu chí bị vi phạm nhiều nhất.
+- F17. Xuất Excel: theo bộ lọc đang xem hoặc toàn bộ. Trang 1 "Tổng hợp": Mã NV, Họ tên, Phòng ban, Tháng, Số lần bị trừ, Điểm trừ ATĐ, Điểm ATĐ, Xếp loại ATĐ, Điểm trừ HTNV, Điểm HTNV, Xếp loại HTNV, Đang cắt HTNV. Trang 2 "Chi tiết": Ngày, Mã NV, Họ tên, Phòng ban, Mã tiêu chí, Hành vi vi phạm, Điểm ATĐ, Điểm HTNV, Loại (Cá nhân / Liên đới Trưởng đơn vị / Liên đới Tập thể), Người trừ, Ghi chú, Tình trạng. Trang 3 "Tập thể": Phòng ban, Tháng, Điểm tập thể ATĐ, Điểm tập thể HTNV, Số lượt liên đới.
 - F19. Ba kiểu bố cục: A (bảng điểm, menu ngang), B (danh sách bên trái, chi tiết bên phải, menu dọc), C (thẻ phòng ban ở đầu trang). Mỗi người tự chọn trong menu tài khoản, ứng dụng nhớ lựa chọn cho lần sau; mặc định A. Giao diện theo phong cách EVN, logo EVNGENCO1 – Công ty Thủy điện Đồng Nai.
 - F20. Khởi tạo lần đầu: khi chưa có tài khoản nào, mở ứng dụng sẽ hiện màn hình "Tạo tài khoản quản trị viên" gồm Mã NV, Họ tên, Chức vụ (điền sẵn "Chuyên viên IT"), Phòng ban (điền sẵn "Phòng Kỹ thuật – An toàn", chưa có thì tự thêm), mật khẩu. Ứng dụng tạo người đó trong danh sách nhân sự và tài khoản nhóm Quản trị viên. Đã có tài khoản thì màn hình này không hiện nữa.
 - F21. Tạo tài khoản hàng loạt: nút "Tạo tài khoản cho tất cả nhân viên chưa có" trong Quản trị → Người dùng; quản trị viên nhập một mật khẩu ban đầu dùng chung; mọi tài khoản tạo ra thuộc nhóm Nhân viên, bắt buộc đổi mật khẩu ở lần đăng nhập đầu. Nhân viên đã nghỉ việc không được tạo.
+- F22. Bộ tiêu chí chung Công ty (Phụ lục VI): nhập từ file chuẩn hóa (JSON như file `Danh_Muc_Tieu_Chi_ATD_HTNV_ChuanHoa-v2.json`, 171 tiêu chí) hoặc Excel cùng các cột; trùng mã tiêu chí thì ghi đè, dòng lỗi bỏ qua và liệt kê. Mỗi tiêu chí có: mã, mã phụ lục gốc, lĩnh vực (A–K), nghiệp vụ, phạm vi áp dụng (Cá nhân / Đơn vị / Công ty, có thể nhiều), đối tượng áp dụng, hành vi vi phạm, đơn vị tính, điểm trừ ATĐ, điểm trừ HTNV (ô trống tính là 0), mức liên đới (Bắt buộc / Gợi ý / Không, kèm mô tả), xử lý đặc biệt (mã quy tắc, kèm mô tả), ghi chú. Xem dạng bảng, lọc theo lĩnh vực, đối tượng, liên đới, xử lý đặc biệt; tìm theo mã hoặc chữ trong hành vi; ngưng dùng từng tiêu chí. Tiêu chí riêng của phòng (F3) vẫn giữ, có cùng các cột; khi trừ điểm, danh sách gồm tiêu chí chung và tiêu chí riêng của phòng nhân viên.
+- F23. Hai loại điểm: mỗi người mỗi tháng có điểm ATĐ và điểm HTNV, đều bắt đầu từ điểm đầu tháng (100). Một lượt trừ trừ cả hai theo đúng 2 cột của tiêu chí. Mỗi điểm xếp loại riêng theo cùng ngưỡng Tốt / Khá / Cần nhắc nhở. Bảng điểm, chi tiết nhân viên, Điểm của tôi hiện cả hai điểm.
+- F24. Liên đới: mỗi phòng chọn một Trưởng đơn vị (một nhân viên). Mỗi phòng có điểm Tập thể ATĐ và HTNV hằng tháng, bắt đầu từ 100. Tiêu chí liên đới Bắt buộc: khi trừ cá nhân, ứng dụng tự tạo thêm lượt trừ cho Trưởng đơn vị và cho Tập thể phòng, mỗi lượt bằng 50% điểm ATĐ và HTNV của lỗi (tỷ lệ sửa được trong Cài đặt). Tiêu chí Gợi ý: người trừ tự đánh dấu có liên đới Trưởng đơn vị, Tập thể hay không (mô tả chỉ nói Tập thể thì chỉ có ô Tập thể). Tiêu chí chỉ áp dụng cho Đơn vị (B.V.06): chọn phòng thay vì chọn người, trừ thẳng Trưởng đơn vị 100%. Hủy lượt trừ cá nhân thì các lượt liên đới đi kèm cũng hủy theo.
+- F25. Xử lý đặc biệt: (1) Lũy tiến: chọn tiêu chí "lần 1" mà người đó đã có lượt "lần 1" cùng lỗi còn hiệu lực trong tháng thì ứng dụng báo và tự chuyển sang "lần 2" (đã có lần 2 thì sang lần 3 nếu có); người trừ vẫn đổi lại được. (2) Cắt HTNV (I.02): trừ 100 HTNV tháng này; người trừ chọn số tháng cắt từ 3 đến 6; các tháng tiếp theo đó điểm HTNV của người này ghi 0 kèm nhãn "Đang cắt HTNV". (3) Điểm tùy chỉnh (K.01): phải nhập số điểm từ 10 đến 100 (áp cho cả ATĐ và HTNV) và số, nội dung biên bản của Hội đồng.
+- F26. Ghi nhận KPI Công ty: lượt trừ theo tiêu chí có phạm vi Công ty được đánh dấu "Ghi nhận KPI Công ty"; không có điểm Công ty, chỉ đếm và liệt kê.
+- F27. Bảng tổng quan (trang mới "Tổng quan"), 3 mức, chọn tháng:
+  - Cá nhân: điểm ATĐ, HTNV và xếp loại tháng này; đường điểm 12 tháng; số lượt và điểm trừ theo lĩnh vực A–K; các lượt trừ gần nhất, nhãn Đang cắt HTNV.
+  - Phòng: số nhân viên; điểm trung bình ATĐ, HTNV; điểm Tập thể ATĐ, HTNV; số người Tốt / Khá / Cần nhắc nhở theo từng loại điểm (bấm để mở bảng điểm lọc đúng những người đó); 5 tiêu chí vi phạm nhiều nhất; 5 người bị trừ nhiều nhất; đường điểm trung bình và Tập thể 12 tháng; các lượt liên đới.
+  - Công ty: tổng lượt trừ, tổng điểm trừ ATĐ, HTNV; so sánh các phòng (điểm trung bình, điểm Tập thể, số lượt); số người mỗi xếp loại toàn Công ty; 10 tiêu chí vi phạm nhiều nhất; lượt trừ theo lĩnh vực A–K; số vụ việc Ghi nhận KPI Công ty và danh sách; đường 12 tháng.
+  - Ai xem: Nhân viên xem mức Cá nhân của mình; người có quyền xem phòng xem thêm Cá nhân từng người và mức Phòng của phòng mình phụ trách; người có quyền xem toàn công ty xem cả 3 mức.
 
 ## Dữ liệu
 | Loại thông tin | Các mục cần lưu | Bắt buộc | Ghi chú |
 |---|---|---|---|
-| Phòng ban | Tên | Có | 6 đơn vị, tên thật nhập khi dùng |
+| Phòng ban | Tên, Trưởng đơn vị (một nhân viên) | Tên | 6 đơn vị, tên thật nhập khi dùng |
 | Nhân viên | Mã NV, Họ tên, Phòng ban, Chức vụ, Ngày vào làm, Đang làm / Đã nghỉ | Mã, Họ tên, Phòng | Mã NV không trùng, cũng là tên đăng nhập |
-| Tiêu chí | Phòng ban, Mã tiêu chí, Nội dung, Nhóm, Số điểm trừ, Đang dùng / Ngưng | Phòng, Mã, Nội dung, Điểm | Mã không trùng trong cùng phòng; điểm lớn hơn 0, có thể lẻ 0,5 |
-| Lượt trừ | Nhân viên, Tiêu chí, Số điểm (lưu tại lúc trừ), Ngày vi phạm, Ghi chú, Ảnh, Người trừ, Thời điểm ghi, Tình trạng (Hiệu lực / Đã hủy), Lý do hủy, Người hủy | Nhân viên, Tiêu chí, Ngày | Sửa tiêu chí sau này không làm đổi điểm các lượt đã trừ |
+| Tiêu chí | Loại (Chung Công ty / Riêng của phòng nào), Mã tiêu chí, Mã phụ lục gốc, Lĩnh vực, Nghiệp vụ, Phạm vi áp dụng (Cá nhân, Đơn vị, Công ty), Đối tượng áp dụng, Hành vi vi phạm, Đơn vị tính, Điểm trừ ATĐ, Điểm trừ HTNV, Mức liên đới (Bắt buộc / Gợi ý / Không) + mô tả, Xử lý đặc biệt (Thường / Lũy tiến lần 1, 2, 3 / Cắt HTNV 3–6 tháng / Điểm tùy chỉnh 10–100) + mô tả, Ghi chú, Đang dùng / Ngưng | Mã, Hành vi, ít nhất một điểm lớn hơn 0 | Mã không trùng trong bộ chung; tiêu chí riêng không trùng mã trong cùng phòng. Ô điểm trống tính là 0 |
+| Lượt trừ | Loại (Cá nhân / Liên đới Trưởng đơn vị / Liên đới Tập thể), Nhân viên (trống nếu Tập thể), Phòng ban, Tiêu chí, Điểm ATĐ, Điểm HTNV (lưu tại lúc trừ), Lượt gốc (với lượt liên đới), Ngày vi phạm, Ghi chú, Ảnh, Số và nội dung biên bản (K.01), Số tháng cắt HTNV (I.02), Ghi nhận KPI Công ty, Người trừ, Thời điểm ghi, Tình trạng (Hiệu lực / Đã hủy), Lý do hủy, Người hủy | Loại, Phòng, Tiêu chí, Ngày | Sửa tiêu chí sau này không làm đổi điểm các lượt đã trừ. Lượt trừ cũ chỉ có một số điểm được tính là điểm ATĐ, HTNV = 0 |
 | Phản hồi | Lượt trừ, Nội dung, Thời điểm gửi, Trả lời (Giữ nguyên / Hủy lượt trừ), Lý do, Người trả lời | Nội dung | Mỗi lượt trừ một phản hồi |
 | Tài khoản | Nhân viên, Nhóm quyền, Phòng phụ trách, Mật khẩu (mã hóa), Phải đổi mật khẩu, Khóa / Mở, Lần đăng nhập cuối | Có | Mỗi tài khoản gắn với đúng một nhân viên trong danh sách, tên đăng nhập là Mã NV; kể cả quản trị viên và Ban giám đốc. Nhân viên nghỉ việc thì tài khoản bị khóa. |
 | Nhóm quyền | Tên, Danh sách chức năng được dùng | Có | |
 | Nhật ký | Thời điểm, Người làm, Việc làm, Đối tượng, Nội dung trước / sau | Có | Chỉ thêm, không sửa, không xóa |
-| Cài đặt | Điểm đầu tháng, Ngưỡng Tốt, Ngưỡng Khá | Có | |
+| Cài đặt | Điểm đầu tháng, Ngưỡng Tốt, Ngưỡng Khá, Tỷ lệ liên đới (50%), Số lần sai, Thời gian khóa, Thời gian tự đăng xuất | Có | |
 
 ## Màn hình
 - M1. Đăng nhập: ô mã nhân viên, mật khẩu, nút Đăng nhập. Lần đầu thì chuyển sang đổi mật khẩu.
-- M2. Bảng điểm (trang đầu): chọn tháng, phòng; 4 số gọn: Tổng nhân viên, Tốt, Khá, Cần nhắc nhở (bấm để lọc); bảng nhân viên với số lần bị trừ, điểm còn lại, xếp loại; nút chính "Trừ điểm"; nút "Xuất Excel" (theo bộ lọc / toàn bộ); thẻ "Theo phòng" xem thống kê. Bấm dòng mở M3.
+- M0. Tổng quan (trang đầu): 3 thẻ Cá nhân / Phòng / Công ty (chỉ hiện thẻ được phép xem), chọn tháng, chọn phòng hoặc người.
+- M2. Bảng điểm: chọn tháng, phòng; 4 số gọn: Tổng nhân viên, Tốt, Khá, Cần nhắc nhở (bấm để lọc); bảng nhân viên với số lần bị trừ, điểm còn lại, xếp loại; nút chính "Trừ điểm"; nút "Xuất Excel" (theo bộ lọc / toàn bộ); thẻ "Theo phòng" xem thống kê. Bấm dòng mở M3.
 - M3. Chi tiết nhân viên: thông tin, điểm 6 tháng gần nhất, lượt trừ của tháng đang chọn, hủy lượt trừ.
 - M4. Lượt trừ: danh sách mọi lượt trừ trong tháng, lọc Tất cả / Chờ trả lời / Đã hủy; trả lời phản hồi; hủy.
-- M5. Danh mục: thẻ Nhân sự (thêm, sửa, nhập Excel, đánh dấu nghỉ việc), thẻ Tiêu chí (chọn phòng, thêm, sửa, tải Excel), thẻ Phòng ban.
+- M5. Danh mục: thẻ Nhân sự (thêm, sửa, nhập Excel, đánh dấu nghỉ việc), thẻ Tiêu chí chung (bảng 171 tiêu chí, lọc, tìm, nhập JSON hoặc Excel), thẻ Tiêu chí riêng (chọn phòng, thêm, sửa, tải Excel), thẻ Phòng ban (tên, Trưởng đơn vị).
 - M6. Quản trị: thẻ Người dùng, thẻ Nhóm quyền (bảng đánh dấu chức năng), thẻ Nhật ký, thẻ Cài đặt điểm.
 - M7. Điểm của tôi (nhân viên): điểm, xếp loại tháng này, các lượt bị trừ, nút Phản hồi, đổi mật khẩu.
-- Hộp thoại Trừ điểm: chọn nhân viên (chỉ phòng mình), chọn tiêu chí (bộ của phòng nhân viên), số điểm hiện tự động, ngày, ghi chú, ảnh.
+- Hộp thoại Trừ điểm: chọn nhân viên (chỉ phòng mình) hoặc phòng (tiêu chí chỉ áp dụng Đơn vị); tìm tiêu chí trong bộ chung và bộ riêng của phòng; điểm ATĐ, HTNV hiện tự động; khung liên đới (Bắt buộc: hiện sẵn, không bỏ được; Gợi ý: ô đánh dấu) cho thấy Trưởng đơn vị và Tập thể bị trừ bao nhiêu; báo chuyển lần lũy tiến; ô số tháng cắt HTNV; ô điểm và biên bản cho K.01; ngày, ghi chú, ảnh.
 
 ## Quy tắc kiểm tra
 - R1 (`tru_ngoai_pham_vi`). Quản lý chọn nhân viên không thuộc phòng mình phụ trách thì chặn.
@@ -61,6 +71,11 @@ Theo dõi điểm an toàn hằng tháng của khoảng 150 nhân viên thuộc 
 - R6 (`tieu_chi_loi`). Dòng Excel tiêu chí thiếu mã, thiếu nội dung, hoặc điểm không phải số lớn hơn 0 thì bỏ qua dòng đó và liệt kê dòng lỗi sau khi tải.
 - R7 (`nhan_vien_nghi`). Nhân viên đã nghỉ thì không chọn được khi trừ điểm.
 - R8 (`mat_khau_yeu`). Mật khẩu mới dưới 8 ký tự, hoặc không có cả chữ và số, thì chặn.
+- R9 (`luy_tien`). Chọn tiêu chí lũy tiến lần N mà người đó đã có lượt lần N cùng lỗi còn hiệu lực trong tháng: báo "Tái phạm trong tháng, chuyển sang lần N+1" và tự chọn lần N+1 nếu bộ tiêu chí có.
+- R10 (`diem_tuy_chinh`). Tiêu chí điểm tùy chỉnh: điểm ngoài 10–100 hoặc thiếu biên bản thì chặn.
+- R11 (`cat_htnv`). Tiêu chí cắt HTNV: số tháng ngoài 3–6 thì chặn.
+- R12 (`thieu_truong_don_vi`). Lỗi liên đới Trưởng đơn vị mà phòng chưa chọn Trưởng đơn vị: báo "Phòng chưa có Trưởng đơn vị", vẫn lưu lượt cá nhân và lượt Tập thể. Người vi phạm chính là Trưởng đơn vị thì không trừ liên đới Trưởng đơn vị thêm lần nữa.
+- R13 (`tieu_chi_chung_loi`). Dòng tiêu chí chung thiếu mã, thiếu hành vi, điểm không phải số không âm, hoặc mã liên đới / mã quy tắc không thuộc danh sách thì bỏ qua và liệt kê.
 
 ## Dùng AI
 Không.
@@ -68,7 +83,10 @@ Không.
 ## Ghi chú kỹ thuật
 - File Excel tiêu chí: một trang, dòng đầu là tiêu đề, các cột: Mã tiêu chí, Nội dung, Nhóm, Số điểm trừ. Tải lên trong thẻ Tiêu chí, sau khi đã chọn phòng. Ứng dụng có nút tải file mẫu trống.
 - File Excel nhân sự: các cột Mã NV, Họ tên, Phòng ban, Chức vụ, Ngày vào làm. Tên phòng phải khớp danh sách phòng ban.
-- Chưa có file mẫu thật; dữ liệu thử dùng 6 phòng giả định và vài tiêu chí an toàn điện thông dụng.
+- File tiêu chí chung: JSON có `metadata` và mảng `data`, mỗi phần tử có các khóa `ma_tieu_chi`, `ma_phu_luc_goc`, `nhom_linh_vuc`, `nhom_nghiep_vu`, `pham_vi_ap_dung` (mảng CA_NHAN / DON_VI / CONG_TY), `doi_tuong_ap_dung`, `hanh_vi_vi_pham`, `don_vi_tinh`, `diem_tru_atd`, `diem_tru_htnv` (số nguyên, ô trống đã thành 0), `muc_do_lien_doi` {`mode`: MANDATORY / OPTIONAL / NONE, `mo_ta`}, `xu_ly_dac_biet` {`rule_code`: STANDARD / PROGRESSIVE_STEP_1..3 / SUSPEND_HTNV_3_6_MONTHS / CUSTOM_SCORE_10_100, `mo_ta`}, `ghi_chu_ky_thuat`. File mẫu bản 2.0 có 171 tiêu chí, 11 lĩnh vực, 23 đối tượng; liên đới: 42 Bắt buộc, 78 Gợi ý, 51 Không; xử lý đặc biệt: 160 Thường, 9 Lũy tiến (A.II.03, A.II.04, A.II.06, C.II.01), 1 Cắt HTNV (I.02), 1 Điểm tùy chỉnh (K.01); 21 tiêu chí điểm ATĐ bằng 0, 7 tiêu chí điểm HTNV bằng 0; chỉ B.V.06 áp dụng riêng Đơn vị. Excel tiêu chí chung dùng cùng tên cột, phạm vi ghi cách nhau bởi dấu phẩy.
+- Nhóm lũy tiến: các tiêu chí cùng mã bỏ phần cuối (A.II.03.1, A.II.03.2 thuộc nhóm A.II.03), thứ tự theo PROGRESSIVE_STEP_1, 2, 3.
+- Ghi nhận KPI Công ty: tiêu chí có CONG_TY trong phạm vi áp dụng (20 tiêu chí).
+- Dữ liệu thử: 6 phòng giả định, nhân viên giả định, bộ 171 tiêu chí thật.
 
 ## Tiêu chí chấp nhận
 - [ ] C1. Thêm phòng "Phân xưởng Vận hành" và nhân viên NV001 "Nguyễn Văn An" thuộc phòng đó thì NV001 hiện trong bảng điểm tháng này với 100 điểm, xếp loại Tốt.
@@ -87,10 +105,20 @@ Không.
 - [ ] C14. Ngày 02/01/2027, quản lý thử hủy lượt trừ ngày 28/12/2026: bị chặn với thông báo "Tháng đã khóa". Quản trị viên hủy được.
 - [ ] C15. Quản trị viên bỏ đánh dấu "Trừ điểm" khỏi nhóm Quản lý phòng: quản lý đăng nhập lại không còn nút Trừ điểm.
 - [ ] C16. Sau C4, C5, C13, thẻ Nhật ký hiện đủ các việc: trừ điểm, hủy, trả lời phản hồi, kèm người làm và thời điểm.
-- [ ] C17. Lọc Phân xưởng Vận hành, tháng 12/2026, bấm "Xuất Excel theo bộ lọc": file có 2 trang Tổng hợp và Chi tiết, chỉ có nhân viên phòng đó, đúng các cột ở F17, điểm ghi kiểu 85 hoặc 92,5.
-- [ ] C18. Thẻ "Theo phòng" tháng 12/2026: mỗi phòng hiện số nhân viên, điểm trung bình, số người Tốt / Khá / Cần nhắc nhở, cộng lại bằng số ở bảng điểm.
+- [ ] C17. Lọc Phân xưởng Vận hành, tháng 12/2026, bấm "Xuất Excel theo bộ lọc": file có 3 trang Tổng hợp, Chi tiết, Tập thể, chỉ có phòng đó, đúng các cột ở F17, điểm ghi kiểu 85 hoặc 92,5.
+- [ ] C18. Tổng quan mức Công ty tháng 12/2026: số người Tốt / Khá / Cần nhắc nhở theo ATĐ của từng phòng cộng lại bằng số trên bảng điểm toàn Công ty; bấm số "Cần nhắc nhở" của một phòng thì bảng điểm mở ra chỉ có đúng những người đó.
 - [ ] C19. Chọn bố cục B trong menu tài khoản rồi đóng và mở lại ứng dụng: vẫn ở bố cục B, bảng điểm hiện danh sách bên trái và chi tiết bên phải, cùng số liệu như bố cục A.
 - [ ] C20. Mở ứng dụng lần đầu (chưa có tài khoản): hiện màn hình Tạo tài khoản quản trị viên với Chức vụ "Chuyên viên IT" và Phòng "Phòng Kỹ thuật – An toàn" điền sẵn. Nhập IT01, Trần Văn IT, mật khẩu Abc12345 rồi lưu: đăng nhập được bằng IT01, IT01 có trong Danh mục → Nhân sự thuộc Phòng Kỹ thuật – An toàn. Mở lại ứng dụng thì vào màn hình đăng nhập, không còn màn hình khởi tạo.
+- [ ] C22. Nhập file `Danh_Muc_Tieu_Chi_ATD_HTNV_ChuanHoa-v2.json`: báo nhận 171 tiêu chí; lọc liên đới "Bắt buộc" còn 42 dòng; B.IV.01 hiện ATĐ 0, HTNV 10. Nhập lại file lần nữa: vẫn 171, không sinh thêm.
+- [ ] C23. Trừ NV001 theo D.I.01.1 (ATĐ 20, HTNV 0): bảng điểm NV001 hiện ATĐ 80 Khá, HTNV 100 Tốt.
+- [ ] C24. Phân xưởng Vận hành có Trưởng đơn vị QL01. Trừ NV001 theo A.I.04.3 (100/100, liên đới Bắt buộc): NV001 còn ATĐ 0, HTNV 0; QL01 còn ATĐ 50, HTNV 50; điểm Tập thể Phân xưởng Vận hành còn ATĐ 50, HTNV 50. Hủy lượt của NV001: cả ba trở về 100.
+- [ ] C25. Trừ NV001 theo A.II.03.1 (50/50) rồi chọn lại A.II.03.1 cùng tháng: hộp thoại báo tái phạm và tự chọn A.II.03.2 (100/100); lưu xong NV001 còn ATĐ −50, HTNV −50.
+- [ ] C26. Trừ NV001 theo B.V.04.2 (50/50, Gợi ý liên đới), không đánh dấu ô liên đới: chỉ NV001 bị trừ 50/50; QL01 và Tập thể giữ nguyên. Làm lại có đánh dấu ô Tập thể: Tập thể bị trừ thêm 25/25.
+- [ ] C27. Trừ NV001 theo K.01 với 5 điểm: bị chặn "Điểm từ 10 đến 100"; nhập 40 và biên bản "BB-01/2026": NV001 bị trừ 40/40.
+- [ ] C28. Trừ NV001 theo I.02 tháng 12/2026, chọn cắt 3 tháng: tháng 12/2026 HTNV còn 0; các tháng 01, 02, 03/2027 HTNV ghi 0 với nhãn "Đang cắt HTNV"; tháng 04/2027 HTNV 100.
+- [ ] C29. Trừ theo B.V.06 cho Phân xưởng Vận hành: chỉ QL01 bị trừ 50/50 (100% điểm của lỗi), không có lượt cá nhân nào khác.
+- [ ] C30. Trừ NV001 theo C.I.01 (phạm vi có Công ty): Tổng quan mức Công ty hiện "Ghi nhận KPI Công ty: 1" và lượt đó trong danh sách.
+- [ ] C31. NV002 (nhân viên) mở Tổng quan: chỉ thấy thẻ Cá nhân của mình. QL01 thấy Cá nhân và Phòng của Phân xưởng Vận hành, không thấy Công ty.
 - [ ] C21. Có 150 nhân viên, 5 người đã có tài khoản, 2 người khác đã nghỉ việc: bấm "Tạo tài khoản cho tất cả nhân viên chưa có" với mật khẩu Ndt2026a thì tạo đúng 143 tài khoản nhóm Nhân viên; NV002 đăng nhập bằng Ndt2026a bị bắt đổi mật khẩu.
 
 ## Giai đoạn
@@ -102,9 +130,20 @@ Không.
 - Chức năng: F8, F9, F10, F11, F12, F13, F14, F15, F20, F21
 - Hoàn thành khi: C9, C10, C11, C12, C13, C14, C15, C16, C20, C21
 
-### GĐ3. Báo cáo
-- Chức năng: F17, F18
-- Hoàn thành khi: C17, C18
+### GĐ3. Bộ tiêu chí Phụ lục VI, hai loại điểm, liên đới
+- Chức năng: F22, F23, F24, F25, F26
+- Hoàn thành khi: C22, C23, C24, C25, C26, C27, C28, C29
+
+### GĐ4. Tổng quan và báo cáo
+- Chức năng: F17, F27
+- Hoàn thành khi: C17, C18, C30, C31
+
+## Cần xác nhận
+- Tỷ lệ liên đới 50% áp cho cả Trưởng đơn vị và Tập thể, cả điểm ATĐ và HTNV (sửa được trong Cài đặt).
+- Lũy tiến chỉ xét trong cùng tháng ("trong kỳ" hiểu là tháng).
+- Điểm Tập thể và điểm của Trưởng đơn vị cũng xếp loại Tốt / Khá / Cần nhắc nhở theo cùng ngưỡng.
+- Lượt liên đới của Trưởng đơn vị hiện trong Điểm của tôi của người đó, ghi rõ "Liên đới do lỗi của NV001"; Trưởng đơn vị gửi phản hồi được như lượt thường.
+- Trang Excel thêm cột ATĐ, HTNV và trang "Tập thể" (thay đổi so với F17 đã duyệt).
 
 ## Để sau
 - Bậc an toàn điện của từng người, ngày huấn luyện, nhắc khi sắp đến hạn huấn luyện lại.

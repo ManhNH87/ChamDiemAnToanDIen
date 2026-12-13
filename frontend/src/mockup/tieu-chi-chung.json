@@ -1,0 +1,4087 @@
+{
+  "metadata": {
+    "ten_danh_muc": "Bảng tiêu chí đánh giá An toàn điện (Ki) và Hoàn thành nhiệm vụ (Khtnvi)",
+    "nguon": "Phụ lục VI - Công ty Thủy điện Đồng Nai",
+    "version": "2.0",
+    "tong_so_tieu_chi": 171,
+    "pham_vi_ho_tro": [
+      "CA_NHAN",
+      "DON_VI",
+      "CONG_TY"
+    ]
+  },
+  "data": [
+    {
+      "ma_tieu_chi": "A.I.01",
+      "ma_phu_luc_goc": "A.I.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "I - Vi phạm nội quy lao động, kỷ luật lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Trang phục khi tham gia hội họp/đào tạo… tại văn phòng sai quy định/lần trong tháng",
+      "don_vi_tinh": "Lần/Tháng",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.I.02.1",
+      "ma_phu_luc_goc": "A.I.2.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "I - Vi phạm nội quy lao động, kỷ luật lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Trang bị BHLĐ cá nhân không đúng quy định (quần áo BHLĐ, dụng cụ BHLĐ) - Không trang bị",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.I.02.2",
+      "ma_phu_luc_goc": "A.I.2.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "I - Vi phạm nội quy lao động, kỷ luật lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Trang bị BHLĐ cá nhân không đúng quy định (quần áo BHLĐ, dụng cụ BHLĐ) - Trang bị sai/thiếu (mỗi món trừ)",
+      "don_vi_tinh": "Món",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.I.03",
+      "ma_phu_luc_goc": "A.I.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "I - Vi phạm nội quy lao động, kỷ luật lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Để dụng cụ, tư trang cá nhân không đúng nơi quy định/lần trong tháng",
+      "don_vi_tinh": "Lần/Tháng",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.I.04.1",
+      "ma_phu_luc_goc": "A.I.4.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "I - Vi phạm nội quy lao động, kỷ luật lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Tự ý đổi lịch trực đã được Lãnh đạo duyệt khi chưa có sự đồng ý của lãnh đạo phân xưởng - Chưa gây ra sự cố",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.I.04.2",
+      "ma_phu_luc_goc": "A.I.4.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "I - Vi phạm nội quy lao động, kỷ luật lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Tự ý đổi lịch trực đã được Lãnh đạo duyệt khi chưa có sự đồng ý của lãnh đạo phân xưởng - Gây ra sự cố nhẹ nhưng không dừng tổ máy",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.I.04.3",
+      "ma_phu_luc_goc": "A.I.4.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "I - Vi phạm nội quy lao động, kỷ luật lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Tự ý đổi lịch trực đã được Lãnh đạo duyệt khi chưa có sự đồng ý của lãnh đạo phân xưởng - Gây ra sự cố nặng phải dừng tổ máy",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.01",
+      "ma_phu_luc_goc": "A.II.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Nghỉ làm không xin phép (ngoại trừ trường hợp nhập viện cấp cứu chưa kịp xin phép)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.02.1",
+      "ma_phu_luc_goc": "A.II.2.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Đi làm trễ không xin phép (trên 30 phút)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.02.2",
+      "ma_phu_luc_goc": "A.II.2.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Đi làm bỏ về sớm không xin phép (trên 30 phút)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.03.1",
+      "ma_phu_luc_goc": "A.II.3.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Bỏ vị trí, khu vực trong giờ làm việc không có lý do chính đáng/không xin phép - Nhắc nhở lần 1",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_1",
+        "mo_ta": "Lũy tiến lần 1"
+      },
+      "ghi_chu_ky_thuat": "Tự động gợi ý lần 2 nếu tái phạm trong kỳ"
+    },
+    {
+      "ma_tieu_chi": "A.II.03.2",
+      "ma_phu_luc_goc": "A.II.3.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Bỏ vị trí, khu vực trong giờ làm việc không có lý do chính đáng/không xin phép - Nhắc nhở lần 2",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_2",
+        "mo_ta": "Lũy tiến lần 2"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.04.1",
+      "ma_phu_luc_goc": "A.II.4.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Ngủ trong giờ làm việc; làm việc riêng trong giờ làm việc (chơi game, xem phim, đọc truyện, chơi điện tử, đánh cờ…) - Nhắc nhở lần 1",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_1",
+        "mo_ta": "Lũy tiến lần 1"
+      },
+      "ghi_chu_ky_thuat": "Tự động gợi ý lần 2 nếu tái phạm trong kỳ"
+    },
+    {
+      "ma_tieu_chi": "A.II.04.2",
+      "ma_phu_luc_goc": "A.II.4.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Ngủ trong giờ làm việc; làm việc riêng trong giờ làm việc (chơi game, xem phim, đọc truyện, chơi điện tử, đánh cờ…) - Nhắc nhở lần 2",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_2",
+        "mo_ta": "Lũy tiến lần 2"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.05.1",
+      "ma_phu_luc_goc": "A.II.5.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Tổ chức/tham gia/xem đánh bài ăn tiền dưới mọi hình thức (trong giờ làm việc hoặc khu vực Công ty quản lý) - Tổ chức đánh bài",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.05.2",
+      "ma_phu_luc_goc": "A.II.5.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Tổ chức/tham gia/xem đánh bài ăn tiền dưới mọi hình thức (trong giờ làm việc hoặc khu vực Công ty quản lý) - Tham gia đánh bài",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.05.3",
+      "ma_phu_luc_goc": "A.II.5.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Tổ chức/tham gia/xem đánh bài ăn tiền dưới mọi hình thức (trong giờ làm việc hoặc khu vực Công ty quản lý) - Xem đánh bài",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.06.1",
+      "ma_phu_luc_goc": "A.II.6.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Sử dụng bia, rượu (trong thời gian làm việc hoặc khu vực thuộc Công ty quản lý) - Nhắc nhở lần 1",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_1",
+        "mo_ta": "Lũy tiến lần 1"
+      },
+      "ghi_chu_ky_thuat": "Tự động gợi ý lần 2 nếu tái phạm trong kỳ"
+    },
+    {
+      "ma_tieu_chi": "A.II.06.2",
+      "ma_phu_luc_goc": "A.II.6.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Sử dụng bia, rượu (trong thời gian làm việc hoặc khu vực thuộc Công ty quản lý) - Nhắc nhở lần 2",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_2",
+        "mo_ta": "Lũy tiến lần 2"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.II.07",
+      "ma_phu_luc_goc": "A.II.7",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "II - Vi phạm về thời gian làm việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Sử dụng chất kích thích ma túy (trong thời gian làm việc hoặc khu vực thuộc Công ty quản lý)",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.III.01.1",
+      "ma_phu_luc_goc": "A.III.1.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "III - Vi phạm văn hóa doanh nghiệp",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Gây mất đoàn kết trong đơn vị - Mức 1: Có lời nói thiếu chuẩn mực, tranh cãi, thái độ thiếu hợp tác với đồng nghiệp nhưng chưa gây ảnh hưởng đáng kể đến công việc",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.III.01.2",
+      "ma_phu_luc_goc": "A.III.1.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "III - Vi phạm văn hóa doanh nghiệp",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Gây mất đoàn kết trong đơn vị - Mức 2: Xúc phạm, công kích, gây mâu thuẫn giữa cá nhân/nhóm; có hành vi làm ảnh hưởng đến phối hợp công tác, gây mất đoàn kết trong bộ phận",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.III.01.3",
+      "ma_phu_luc_goc": "A.III.1.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "III - Vi phạm văn hóa doanh nghiệp",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Gây mất đoàn kết trong đơn vị - Mức 3: Xúc phạm nghiêm trọng danh dự, nhân phẩm; đe dọa, gây gổ, cố ý gây mất đoàn kết; tái phạm sau khi đã được nhắc nhở/xử lý",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.III.01.4",
+      "ma_phu_luc_goc": "A.III.1.4",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "III - Vi phạm văn hóa doanh nghiệp",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Gây mất đoàn kết trong đơn vị - Mức 4: Đánh nhau, hành hung; gây thương tích; hành vi xúc phạm nghiêm trọng kéo dài hoặc gây hậu quả lớn, ảnh hưởng đến an ninh, trật tự, uy tín đơn vị",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.01",
+      "ma_phu_luc_goc": "A.IV.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "CBCNV có tên trong danh sách khám sức khỏe nhưng không tham gia khám hoặc không khám đầy đủ các mục khám Công ty đã thông báo mà không có lý do chính đáng",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.02",
+      "ma_phu_luc_goc": "A.IV.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Đi xe đạp, xe máy, ô tô trong khu vực thuộc quản lý của Công ty mà không được phép hoặc để xe không đúng quy định",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.03",
+      "ma_phu_luc_goc": "A.IV.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không tắt đèn phòng/kho (để bảo vệ hoặc người quản lý phát hiện ra)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.04.1",
+      "ma_phu_luc_goc": "A.IV.4.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không khóa cửa kho (để bảo vệ hoặc người quản lý phát hiện ra) - Không gây mất tài sản",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 40,
+      "diem_tru_htnv": 40,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.04.2",
+      "ma_phu_luc_goc": "A.IV.4.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không khóa cửa kho (để bảo vệ hoặc người quản lý phát hiện ra) - Gây mất tổng tài sản dưới 10 triệu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 60,
+      "diem_tru_htnv": 60,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.04.3",
+      "ma_phu_luc_goc": "A.IV.4.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không khóa cửa kho (để bảo vệ hoặc người quản lý phát hiện ra) - Gây mất tổng tài sản từ 10-50 triệu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 80,
+      "diem_tru_htnv": 80,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.04.4",
+      "ma_phu_luc_goc": "A.IV.4.4",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không khóa cửa kho (để bảo vệ hoặc người quản lý phát hiện ra) - Gây mất tổng tài sản trên 50 triệu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.05.1",
+      "ma_phu_luc_goc": "A.IV.5.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Vi phạm quy chế thi - Quay cóp thi bị lập biên bản trừ điểm",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.05.2",
+      "ma_phu_luc_goc": "A.IV.5.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Vi phạm quy chế thi - Quay cóp bị đình chỉ thi",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.05.3",
+      "ma_phu_luc_goc": "A.IV.5.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Vi phạm quy chế thi - Người thi hộ và người nhờ thi hộ; bỏ thi mà không có lý do chính đáng",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.06.1",
+      "ma_phu_luc_goc": "A.IV.6.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Viễn thông/CNTT",
+      "hanh_vi_vi_pham": "Lỗi không đảm bảo kết nối các đường truyền thông tin ảnh hưởng đến sản xuất (do lỗi chủ quan) - Để mất thông tin kết nối từ 4 giờ đến dưới 16 giờ",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.06.2",
+      "ma_phu_luc_goc": "A.IV.6.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Viễn thông/CNTT",
+      "hanh_vi_vi_pham": "Lỗi không đảm bảo kết nối các đường truyền thông tin ảnh hưởng đến sản xuất (do lỗi chủ quan) - Để mất thông tin kết nối từ 16 giờ trở lên",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.07.1",
+      "ma_phu_luc_goc": "A.IV.7.1",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Trộm cắp tài sản của Công ty (ngoài xử lý pháp luật) - Thiệt hại dưới 10 triệu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.07.2",
+      "ma_phu_luc_goc": "A.IV.7.2",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Trộm cắp tài sản của Công ty (ngoài xử lý pháp luật) - Thiệt hại từ 10-50 triệu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 70,
+      "diem_tru_htnv": 70,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "A.IV.07.3",
+      "ma_phu_luc_goc": "A.IV.7.3",
+      "nhom_linh_vuc": "A - Nội quy, thời gian làm việc, VHDN",
+      "nhom_nghiep_vu": "IV - Các vi phạm khác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Trộm cắp tài sản của Công ty (ngoài xử lý pháp luật) - Thiệt hại trên 50 triệu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.I.01",
+      "ma_phu_luc_goc": "B.I.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "I - Phát hành văn bản đi",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Phát hành văn bản chậm (quá 03 ngày so với yêu cầu nội dung văn bản mà không có lý do chính đáng); không đúng thể thức, sai quy định (bị EVN/EVNGENCO1/Đối tác yêu cầu phát hành lại)",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.I.02",
+      "ma_phu_luc_goc": "B.I.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "I - Phát hành văn bản đi",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Tự ý sửa đổi văn bản làm sai lệch nội dung đã được Lãnh đạo Công ty trực tiếp chỉnh sửa, có ý kiến chỉ đạo",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.I.03",
+      "ma_phu_luc_goc": "B.I.3",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "I - Phát hành văn bản đi",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Vi phạm quy định, thủ tục trình ký văn bản",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.I.04",
+      "ma_phu_luc_goc": "B.I.4",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "I - Phát hành văn bản đi",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Văn thư / Hành chính",
+      "hanh_vi_vi_pham": "Chậm trễ trong việc phân loại và báo cáo Lãnh đạo Công ty khi tiếp nhận các văn bản đến: Văn bản khẩn (phải báo cáo ngay); Văn bản không khẩn (chậm nhất sau 1 giờ kể từ khi tiếp nhận)",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.I.05.1",
+      "ma_phu_luc_goc": "B.I.5.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "I - Phát hành văn bản đi",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Lãnh đạo đơn vị & Người soạn thảo",
+      "hanh_vi_vi_pham": "Phát hành văn bản sai nội dung, số liệu làm ảnh hưởng đến công việc tiếp theo hoặc phải thu hồi, phát hành lại - Chưa làm ảnh hưởng đến đơn vị, Công ty",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.I.05.2",
+      "ma_phu_luc_goc": "B.I.5.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "I - Phát hành văn bản đi",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Lãnh đạo đơn vị & Người soạn thảo",
+      "hanh_vi_vi_pham": "Phát hành văn bản sai nội dung, số liệu làm ảnh hưởng đến công việc tiếp theo hoặc phải thu hồi, phát hành lại - Làm ảnh hưởng tới công tác quản lý, điều hành của đơn vị, Công ty",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.I.05.3",
+      "ma_phu_luc_goc": "B.I.5.3",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "I - Phát hành văn bản đi",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Lãnh đạo đơn vị & Người soạn thảo",
+      "hanh_vi_vi_pham": "Phát hành văn bản sai nội dung, số liệu làm ảnh hưởng đến công việc tiếp theo hoặc phải thu hồi, phát hành lại - Làm ảnh hưởng đến uy tín của Công ty",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.II.01",
+      "ma_phu_luc_goc": "B.II.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "II - Xử lý văn bản đến",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Người được giao chủ trì giải quyết công việc thực hiện chậm so với thời hạn được giao trên hệ thống DO",
+      "don_vi_tinh": "Văn bản/Công việc",
+      "diem_tru_atd": 5,
+      "diem_tru_htnv": 5,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.III.01.1",
+      "ma_phu_luc_goc": "B.III.1.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "III - Hồ sơ công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Hồ sơ điện tử - Để tồn đọng 01 văn bản không đưa vào hồ sơ công việc",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 5,
+      "diem_tru_htnv": 5,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.III.01.2",
+      "ma_phu_luc_goc": "B.III.1.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "III - Hồ sơ công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Hồ sơ điện tử - Để tồn đọng 01 hồ sơ công việc đã hoàn thành nhưng không kết thúc hoặc kết thúc nhưng không giao nộp vào lưu trữ cơ quan",
+      "don_vi_tinh": "Hồ sơ",
+      "diem_tru_atd": 5,
+      "diem_tru_htnv": 5,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.III.01.3",
+      "ma_phu_luc_goc": "B.III.1.3",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "III - Hồ sơ công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Hồ sơ điện tử - Hồ sơ công việc vi phạm sai về tên hồ sơ hoặc xác định sai thời hạn bảo quản hoặc sai thành phần tài liệu trong hồ sơ (bị EVN/EVNGENCO1 trả lại)",
+      "don_vi_tinh": "Hồ sơ",
+      "diem_tru_atd": 5,
+      "diem_tru_htnv": 5,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.III.02.1",
+      "ma_phu_luc_goc": "B.III.2.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "III - Hồ sơ công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Hồ sơ giấy - Không viết bìa hồ sơ, không đánh số tờ, không viết chứng từ kết thúc, không xác định thời hạn bảo quản",
+      "don_vi_tinh": "Hồ sơ",
+      "diem_tru_atd": 5,
+      "diem_tru_htnv": 5,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.III.02.2",
+      "ma_phu_luc_goc": "B.III.2.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "III - Hồ sơ công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Hồ sơ giấy - Làm hư hỏng, mất hồ sơ, chứng từ, tài liệu được giao quản lý",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.IV.01",
+      "ma_phu_luc_goc": "B.IV.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "IV - Sử dụng con dấu của Công ty sai quy định",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Văn thư / Quản lý dấu",
+      "hanh_vi_vi_pham": "Đóng dấu không đúng quy định về vị trí, hình thức hoặc loại dấu",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "B.IV.02",
+      "ma_phu_luc_goc": "B.IV.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "IV - Sử dụng con dấu của Công ty sai quy định",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Văn thư / Quản lý dấu",
+      "hanh_vi_vi_pham": "Đóng dấu vào văn bản chưa được phê duyệt/ký theo thẩm quyền",
+      "don_vi_tinh": "Văn bản",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "B.IV.03",
+      "ma_phu_luc_goc": "B.IV.3",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "IV - Sử dụng con dấu của Công ty sai quy định",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Sử dụng con dấu của Công ty khi chưa được người có thẩm quyền cho phép",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "B.IV.04",
+      "ma_phu_luc_goc": "B.IV.4",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "IV - Sử dụng con dấu của Công ty sai quy định",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Sử dụng con dấu không đúng mục đích, không đúng đối tượng hoặc không đúng nội dung được phép",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "B.IV.05",
+      "ma_phu_luc_goc": "B.IV.5",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "IV - Sử dụng con dấu của Công ty sai quy định",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Văn thư / Quản lý dấu",
+      "hanh_vi_vi_pham": "Tự ý mang con dấu ra khỏi nơi bảo quản hoặc giao con dấu cho người không có trách nhiệm quản lý",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "B.IV.06",
+      "ma_phu_luc_goc": "B.IV.6",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "IV - Sử dụng con dấu của Công ty sai quy định",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Văn thư / Quản lý dấu",
+      "hanh_vi_vi_pham": "Để xảy ra tình trạng mất, thất lạc hoặc để người khác sử dụng trái phép con dấu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "B.IV.07",
+      "ma_phu_luc_goc": "B.IV.7",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "IV - Sử dụng con dấu của Công ty sai quy định",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Sử dụng con dấu làm phát sinh văn bản, hồ sơ hoặc giao dịch trái quy định, gây thiệt hại cho Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "B.V.01.1",
+      "ma_phu_luc_goc": "B.V.1.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không thực hiện công việc, nhiệm vụ được giao theo quy định, mệnh lệnh của cấp quản lý trực tiếp - Gây ảnh hưởng đến công tác SXKD, kết quả hoàn thành nhiệm vụ của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.01.2",
+      "ma_phu_luc_goc": "B.V.1.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không thực hiện công việc, nhiệm vụ được giao theo quy định, mệnh lệnh của cấp quản lý trực tiếp - Vi phạm quy trình quy định trong quản lý vận hành thiết bị (trừ trường hợp có lý do chính đáng được chấp nhận)",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.02.1",
+      "ma_phu_luc_goc": "B.V.2.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không phối hợp khắc phục tồn tại, khiếm khuyết khi được các Phòng chức năng nhắc nhở, yêu cầu, biên bản họp hoặc chỉ đạo của lãnh đạo Công ty không có lý do chính đáng - Chưa ảnh hưởng đến công tác SXKD của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.02.2",
+      "ma_phu_luc_goc": "B.V.2.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không phối hợp khắc phục tồn tại, khiếm khuyết khi được các Phòng chức năng nhắc nhở, yêu cầu, biên bản họp hoặc chỉ đạo của lãnh đạo Công ty không có lý do chính đáng - Ảnh hưởng đến công tác SXKD của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.03",
+      "ma_phu_luc_goc": "B.V.3",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Không báo cáo kịp thời với lãnh đạo đơn vị để tháo gỡ, giải quyết công việc mà làm ảnh hưởng đến kết quả, nhiệm vụ của đơn vị",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.04.1",
+      "ma_phu_luc_goc": "B.V.4.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Giải quyết công việc được giao sơ sài - Chưa phải thực hiện lại",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.04.2",
+      "ma_phu_luc_goc": "B.V.4.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Giải quyết công việc được giao sơ sài - Phải thực hiện lại",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.05.1",
+      "ma_phu_luc_goc": "B.V.5.1",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Giải quyết chậm trễ công việc được giao, công việc không đảm bảo chất lượng - Làm ảnh hưởng đến công việc của bộ phận khác hoặc kết quả, nhiệm vụ của đơn vị",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.05.2",
+      "ma_phu_luc_goc": "B.V.5.2",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Giải quyết chậm trễ công việc được giao, công việc không đảm bảo chất lượng - Làm ảnh hưởng đến hoạt động SXKD, quản lý điều hành, hoặc gây thiệt hại kinh tế, uy tín của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "B.V.06",
+      "ma_phu_luc_goc": "B.V.6",
+      "nhom_linh_vuc": "B - Văn bản, hồ sơ, con dấu, xử lý công việc",
+      "nhom_nghiep_vu": "V - Xử lý công việc",
+      "pham_vi_ap_dung": [
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Lãnh đạo Phòng / Phân xưởng",
+      "hanh_vi_vi_pham": "Lãnh đạo phòng/phân xưởng không phân loại đánh giá hệ số thành tích CBCNV của phòng/phân xưởng mình quản lý",
+      "don_vi_tinh": "Kỳ đánh giá",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Trừ trực tiếp Lãnh đạo Phòng/Phân xưởng (100%)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.I.01",
+      "ma_phu_luc_goc": "C.I.1",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "I - Vi phạm an toàn lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Để xảy ra tai nạn lao động cho bản thân và cho người khác (do nguyên nhân chủ quan)",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.I.02",
+      "ma_phu_luc_goc": "C.I.2",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "I - Vi phạm an toàn lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Xảy ra tai nạn giao thông (được coi là TNLĐ) do lỗi của bản thân",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.I.03",
+      "ma_phu_luc_goc": "C.I.3",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "I - Vi phạm an toàn lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Sử dụng bếp để đun nấu ăn trong khu vực sản xuất, nơi công tác hoặc không đúng nơi quy định",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.I.04.1",
+      "ma_phu_luc_goc": "C.I.4.1",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "I - Vi phạm an toàn lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Để xảy ra cháy nổ do lỗi chủ quan trong khu vực được giao quản lý - Chưa gây ra thiệt hại đối với con người và tài sản",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.I.04.2",
+      "ma_phu_luc_goc": "C.I.4.2",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "I - Vi phạm an toàn lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Để xảy ra cháy nổ do lỗi chủ quan trong khu vực được giao quản lý - Đến mức phải huy động người và phương tiện tham gia chữa cháy nhưng chưa gây thiệt hại về người và tài sản",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.I.04.3",
+      "ma_phu_luc_goc": "C.I.4.3",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "I - Vi phạm an toàn lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Để xảy ra cháy nổ do lỗi chủ quan trong khu vực được giao quản lý - Gây ra thiệt hại đối với con người hoặc tài sản",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.II.01.1",
+      "ma_phu_luc_goc": "C.II.1.1",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "II - Vi phạm vệ sinh lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Phạm vi được giao quản lý và nơi làm việc không gọn gàng, sạch sẽ (trừ trường hợp sự cố) - Nhắc nhở lần 1",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_1",
+        "mo_ta": "Lũy tiến lần 1"
+      },
+      "ghi_chu_ky_thuat": "Tự động gợi ý lần 2 nếu tái phạm trong kỳ"
+    },
+    {
+      "ma_tieu_chi": "C.II.01.2",
+      "ma_phu_luc_goc": "C.II.1.2",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "II - Vi phạm vệ sinh lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Phạm vi được giao quản lý và nơi làm việc không gọn gàng, sạch sẽ (trừ trường hợp sự cố) - Nhắc nhở lần 2",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_2",
+        "mo_ta": "Lũy tiến lần 2"
+      },
+      "ghi_chu_ky_thuat": "Tự động gợi ý lần 3 nếu tái phạm trong kỳ"
+    },
+    {
+      "ma_tieu_chi": "C.II.01.3",
+      "ma_phu_luc_goc": "C.II.1.3",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "II - Vi phạm vệ sinh lao động",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Phạm vi được giao quản lý và nơi làm việc không gọn gàng, sạch sẽ (trừ trường hợp sự cố) - Nhắc nhở lần 3",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "PROGRESSIVE_STEP_3",
+        "mo_ta": "Lũy tiến lần 3"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.III.01",
+      "ma_phu_luc_goc": "C.III.1",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "III - Vi phạm về bảo vệ môi trường",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Môi trường",
+      "hanh_vi_vi_pham": "Quản lý, theo dõi khu chứa chất thải không đảm bảo an toàn",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 40,
+      "diem_tru_htnv": 40,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "C.III.02",
+      "ma_phu_luc_goc": "C.III.2",
+      "nhom_linh_vuc": "C - An toàn, vệ sinh lao động, bảo vệ môi trường",
+      "nhom_nghiep_vu": "III - Vi phạm về bảo vệ môi trường",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Vi phạm công tác môi trường làm ảnh hưởng đến môi trường trong khu vực sản xuất, sinh hoạt (Quản lý chất thải nguy hại, phân loại chất thải, quản lý nguồn xả thải, tập kết chất thải không đúng quy định)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 40,
+      "diem_tru_htnv": 40,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.I.01.1",
+      "ma_phu_luc_goc": "D.I.1.1",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "I - Công tác giao nhận ca",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Vi phạm quy trình giao nhận ca - Chưa gây hậu quả",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 0,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột HTNV -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "D.I.01.2",
+      "ma_phu_luc_goc": "D.I.1.2",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "I - Công tác giao nhận ca",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Vi phạm quy trình giao nhận ca - Gây hậu quả nhưng chưa dừng máy",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 0,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột HTNV -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "D.I.01.3",
+      "ma_phu_luc_goc": "D.I.1.3",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "I - Công tác giao nhận ca",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Vi phạm quy trình giao nhận ca - Gây hậu quả nghiêm trọng phải dừng máy, hoặc hư hỏng thiết bị",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 0,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột HTNV -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "D.II.01.1",
+      "ma_phu_luc_goc": "D.II.1.1",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "II - Thực hiện phiếu công tác/lệnh công tác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Thực hiện phiếu công tác/lệnh công tác không đúng quy định - Chưa gây hậu quả đến Công ty",
+      "don_vi_tinh": "Phiếu/Lệnh",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 0,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột HTNV -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "D.II.01.2",
+      "ma_phu_luc_goc": "D.II.1.2",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "II - Thực hiện phiếu công tác/lệnh công tác",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Thực hiện phiếu công tác/lệnh công tác không đúng quy định - Gây tai nạn, sự cố dừng máy hoặc hư hỏng thiết bị",
+      "don_vi_tinh": "Phiếu/Lệnh",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 0,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột HTNV -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "D.III.01",
+      "ma_phu_luc_goc": "D.III.1",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không phát hiện ra hiện tượng bất thường, khiếm khuyết thiết bị có nguy cơ gây hư hỏng; để cán bộ kỹ thuật/ca sau phát hiện",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.02",
+      "ma_phu_luc_goc": "D.III.2",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Chậm báo cáo, đề xuất xử lý tồn tại, khiếm khuyết; chưa ảnh hưởng đến vận hành, an toàn",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.03",
+      "ma_phu_luc_goc": "D.III.3",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Đã phát hiện nhưng không kịp thời phối hợp khắc phục, để tồn tại kéo dài hoặc tái diễn",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.04",
+      "ma_phu_luc_goc": "D.III.4",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không phát hiện/không báo cáo hoặc thiếu phối hợp xử lý, làm ảnh hưởng đến tình trạng kỹ thuật, vận hành hoặc an toàn thiết bị",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.05",
+      "ma_phu_luc_goc": "D.III.5",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không thực hiện hoặc cố tình bỏ qua việc phát hiện, báo cáo, phối hợp khắc phục, dẫn đến sự cố, mất an toàn hoặc thiệt hại về người/tài sản",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.06.1",
+      "ma_phu_luc_goc": "D.III.6.1",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không phối hợp khắc phục tồn tại, khiếm khuyết khi được các Phòng chức năng nhắc nhở, yêu cầu mà không có lý do chính đáng - Chưa ảnh hưởng đến công tác SXKD của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.06.2",
+      "ma_phu_luc_goc": "D.III.6.2",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không phối hợp khắc phục tồn tại, khiếm khuyết khi được các Phòng chức năng nhắc nhở, yêu cầu mà không có lý do chính đáng - Làm ảnh hưởng đến công tác SXKD của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.07",
+      "ma_phu_luc_goc": "D.III.7",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Để xảy ra sự cố chủ quan do thao tác của người vận hành",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.08.1",
+      "ma_phu_luc_goc": "D.III.8.1",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Xử lý sự cố chậm - Chưa ảnh hưởng đến phương thức vận hành",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.08.2",
+      "ma_phu_luc_goc": "D.III.8.2",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Xử lý sự cố chậm - Ảnh hưởng đến phương thức vận hành",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.09",
+      "ma_phu_luc_goc": "D.III.9",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Thực hiện không đúng quy định về chế độ ghi chép, quản lý sổ sách vận hành (thông số vận hành, nhật ký vận hành, theo dõi tác động hệ thống bảo vệ, sổ khiếm khuyết thiết bị)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.10.1",
+      "ma_phu_luc_goc": "D.III.10.1",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Thị trường điện",
+      "hanh_vi_vi_pham": "Phối hợp thực hiện lập kế hoạch phân bố Qc theo ngày, giờ, tháng tiếp theo - Chậm trễ cung cấp thông tin cho các đơn vị liên quan trong việc lập Qc cho các tổ máy tháng tiếp theo",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.10.2",
+      "ma_phu_luc_goc": "D.III.10.2",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Thị trường điện",
+      "hanh_vi_vi_pham": "Phối hợp thực hiện lập kế hoạch phân bố Qc theo ngày, giờ, tháng tiếp theo - Không báo cáo hoặc báo cáo không kịp thời làm ảnh hưởng đến công tác quản lý, điều hành của Lãnh đạo Công ty",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.10.3",
+      "ma_phu_luc_goc": "D.III.10.3",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Thị trường điện",
+      "hanh_vi_vi_pham": "Phối hợp thực hiện lập kế hoạch phân bố Qc theo ngày, giờ, tháng tiếp theo - Do lỗi chủ quan không cung cấp thông tin để NSMO lập kế hoạch phân bố Qc tháng theo quy định làm ảnh hưởng đến kết quả SXKD của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.11",
+      "ma_phu_luc_goc": "D.III.11",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Thị trường điện / Kế hoạch",
+      "hanh_vi_vi_pham": "Lập và gửi bản chào giá không đúng quy định/Lập và gửi hồ sơ thanh toán chậm (vì lý do chủ quan)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.12",
+      "ma_phu_luc_goc": "D.III.12",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Sửa chữa",
+      "hanh_vi_vi_pham": "Công tác lập phương án, giám sát thực hiện sửa chữa không kịp thời hoặc không đảm bảo tiến độ, chất lượng",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.13",
+      "ma_phu_luc_goc": "D.III.13",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Sửa chữa",
+      "hanh_vi_vi_pham": "Tự ý thay đổi biện pháp thi công/phương án sửa chữa đã được phê duyệt hoặc phương án chưa phê duyệt đã tự ý thực hiện",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.14",
+      "ma_phu_luc_goc": "D.III.14",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Sửa chữa",
+      "hanh_vi_vi_pham": "Tự ý thao tác thay đổi vật tư, thiết bị, chủng loại hoặc thông số kỹ thuật khi chưa được lãnh đạo thông qua",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.15",
+      "ma_phu_luc_goc": "D.III.15",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không tổ chức khắc phục kịp thời các kiến nghị sau kiểm tra đánh giá của các đoàn liên quan Công tác QLKT",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.16",
+      "ma_phu_luc_goc": "D.III.16",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Sửa chữa",
+      "hanh_vi_vi_pham": "Che giấu, không báo cáo khuyết tật phát hiện trong quá trình sửa chữa",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "D.III.17",
+      "ma_phu_luc_goc": "D.III.17",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Tự ý thao tác thiết bị điện, đóng/cắt thiết bị khi chưa được phân công hoặc cho phép nhưng chưa gây nguy hiểm cho người và thiết bị",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 0,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột HTNV -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "D.III.18",
+      "ma_phu_luc_goc": "D.III.18",
+      "nhom_linh_vuc": "D - Vận hành, sửa chữa, thị trường điện",
+      "nhom_nghiep_vu": "III - Phát hiện, khắc phục khiếm khuyết, sửa chữa, TTĐ",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Làm việc trong khu vực có điện nhưng không thực hiện đầy đủ khoảng cách an toàn, che chắn hoặc rào chắn",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 0,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột HTNV -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "E.01",
+      "ma_phu_luc_goc": "E.1",
+      "nhom_linh_vuc": "E - Quản lý an toàn hồ đập",
+      "nhom_nghiep_vu": "I - Công tác quản lý an toàn hồ đập",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối An toàn đập / Thủy công",
+      "hanh_vi_vi_pham": "Không theo dõi công tác kiểm tra định kỳ hệ thống mốc quan trắc, các công trình xây dựng liên quan Nhà máy thủy điện Đồng Nai 3, 4",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "E.02",
+      "ma_phu_luc_goc": "E.2",
+      "nhom_linh_vuc": "E - Quản lý an toàn hồ đập",
+      "nhom_nghiep_vu": "I - Công tác quản lý an toàn hồ đập",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối An toàn đập / Thủy công",
+      "hanh_vi_vi_pham": "Không thực hiện công tác kiểm tra: Các đập, hệ thống các mốc, hệ thống công trình Nhà máy",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "E.03",
+      "ma_phu_luc_goc": "E.3",
+      "nhom_linh_vuc": "E - Quản lý an toàn hồ đập",
+      "nhom_nghiep_vu": "I - Công tác quản lý an toàn hồ đập",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối An toàn đập / Thủy công",
+      "hanh_vi_vi_pham": "Hồ sơ lưu trữ quản lý công tác An toàn đập không đầy đủ và không cập nhật kịp thời (Biên bản, báo cáo và các hồ sơ, bản vẽ liên quan)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "E.04",
+      "ma_phu_luc_goc": "E.4",
+      "nhom_linh_vuc": "E - Quản lý an toàn hồ đập",
+      "nhom_nghiep_vu": "I - Công tác quản lý an toàn hồ đập",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối An toàn đập / Thủy công",
+      "hanh_vi_vi_pham": "Không thực hiện quan trắc đập, phân tích số liệu quan trắc, có nhận định-đánh giá về số liệu quan trắc; Theo dõi mức độ thấm của từng vị trí tương ứng mức nước hồ; đề xuất giải pháp đảm bảo quản lý vận hành an toàn",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "E.05",
+      "ma_phu_luc_goc": "E.5",
+      "nhom_linh_vuc": "E - Quản lý an toàn hồ đập",
+      "nhom_nghiep_vu": "I - Công tác quản lý an toàn hồ đập",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối An toàn đập / Thủy công",
+      "hanh_vi_vi_pham": "Không tổ chức khắc phục kịp thời các kiến nghị của các đoàn kiểm tra, thanh tra về công tác An toàn đập",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "E.06",
+      "ma_phu_luc_goc": "E.6",
+      "nhom_linh_vuc": "E - Quản lý an toàn hồ đập",
+      "nhom_nghiep_vu": "I - Công tác quản lý an toàn hồ đập",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối An toàn đập / Thủy công",
+      "hanh_vi_vi_pham": "Để xảy ra thiếu sót trong công tác quản lý An toàn đập bị các đoàn kiểm tra, thanh tra lập biên bản",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "F.01",
+      "ma_phu_luc_goc": "F.1",
+      "nhom_linh_vuc": "F - Công tác quản lý kỹ thuật",
+      "nhom_nghiep_vu": "I - Công tác quản lý kỹ thuật",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Thực hiện không đảm bảo các quy trình, quy định liên quan công tác QLKT của EVN, EVNGENCO1 và các yêu cầu tiêu chuẩn, quy chuẩn khác",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "F.02",
+      "ma_phu_luc_goc": "F.2",
+      "nhom_linh_vuc": "F - Công tác quản lý kỹ thuật",
+      "nhom_nghiep_vu": "I - Công tác quản lý kỹ thuật",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Vận hành / Trực ca",
+      "hanh_vi_vi_pham": "Phối hợp với các cấp điều độ A0, A2, TTĐ không tốt, không đảm bảo Quy trình, quy định",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "F.03",
+      "ma_phu_luc_goc": "F.3",
+      "nhom_linh_vuc": "F - Công tác quản lý kỹ thuật",
+      "nhom_nghiep_vu": "I - Công tác quản lý kỹ thuật",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Thực hiện không đảm bảo 01 trong các Chỉ tiêu KTKT EVNGENCO1 giao/năm (hệ số khả dụng, tỉ lệ điện tự dùng, suất sự cố) theo yêu cầu",
+      "don_vi_tinh": "Chỉ tiêu/Năm",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "F.04",
+      "ma_phu_luc_goc": "F.4",
+      "nhom_linh_vuc": "F - Công tác quản lý kỹ thuật",
+      "nhom_nghiep_vu": "I - Công tác quản lý kỹ thuật",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không tổ chức điều tra, phân tích và báo cáo sự cố kịp thời theo quy định",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "F.05",
+      "ma_phu_luc_goc": "F.5",
+      "nhom_linh_vuc": "F - Công tác quản lý kỹ thuật",
+      "nhom_nghiep_vu": "I - Công tác quản lý kỹ thuật",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Để xảy ra sự cố do nguyên nhân chủ quan",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "F.06",
+      "ma_phu_luc_goc": "F.6",
+      "nhom_linh_vuc": "F - Công tác quản lý kỹ thuật",
+      "nhom_nghiep_vu": "I - Công tác quản lý kỹ thuật",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Để xảy ra sự cố do nguyên nhân khách quan",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "F.07",
+      "ma_phu_luc_goc": "F.7",
+      "nhom_linh_vuc": "F - Công tác quản lý kỹ thuật",
+      "nhom_nghiep_vu": "I - Công tác quản lý kỹ thuật",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Kỹ thuật & Vận hành",
+      "hanh_vi_vi_pham": "Không thực hiện cập nhật các thông số, các báo cáo trong các phần mềm PMIS, IMIS và các phần mềm dùng chung khác kịp thời đúng quy định",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.I.01",
+      "ma_phu_luc_goc": "G.I.1",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "I - Lập HSMT, đánh giá HSDT, ký kết hợp đồng",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Đấu thầu / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Lập hoặc phát hành HSMT, dự thảo hợp đồng có sai sót về nội dung, biểu mẫu, thể thức nhưng chưa ảnh hưởng đến quá trình lựa chọn nhà thầu hoặc ký kết hợp đồng",
+      "don_vi_tinh": "Gói thầu/HĐ",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.I.02",
+      "ma_phu_luc_goc": "G.I.2",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "I - Lập HSMT, đánh giá HSDT, ký kết hợp đồng",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Đấu thầu / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Phát hành HSMT, hoàn thiện hoặc ký kết hợp đồng không đúng quy trình, trình tự, thời hạn hoặc thẩm quyền, phải chỉnh sửa hoặc thực hiện lại",
+      "don_vi_tinh": "Gói thầu/HĐ",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.I.03",
+      "ma_phu_luc_goc": "G.I.3",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "I - Lập HSMT, đánh giá HSDT, ký kết hợp đồng",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Tổ chuyên gia xét thầu / Đấu thầu",
+      "hanh_vi_vi_pham": "Thực hiện đánh giá HSDT không đúng quy định dẫn đến phải hủy thầu, làm chậm tiến độ lựa chọn nhà thầu hoặc gây thiệt hại cho Công ty",
+      "don_vi_tinh": "Gói thầu",
+      "diem_tru_atd": 70,
+      "diem_tru_htnv": 70,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.I.04",
+      "ma_phu_luc_goc": "G.I.4",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "I - Lập HSMT, đánh giá HSDT, ký kết hợp đồng",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Đấu thầu / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Vi phạm quy định dẫn đến sai lệch kết quả lựa chọn nhà thầu, ký kết hợp đồng trái quy định hoặc gây thiệt hại nghiêm trọng",
+      "don_vi_tinh": "Gói thầu",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.I.05",
+      "ma_phu_luc_goc": "G.I.5",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "I - Lập HSMT, đánh giá HSDT, ký kết hợp đồng",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Tiết lộ thông tin hồ sơ thầu cho đối tác",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.01.1",
+      "ma_phu_luc_goc": "G.II.1.1",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Mua vật tư - Đề xuất, lập đơn hàng mua sắm vật tư thiết bị (hình thành gói thầu mới) trùng danh mục hợp đồng còn hiệu lực hoặc gói thầu đã có KQLCNT không phù hợp và vượt hạn mức dự phòng số lượng/giá trị lớn",
+      "don_vi_tinh": "Đơn hàng",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.01.2",
+      "ma_phu_luc_goc": "G.II.1.2",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kế hoạch",
+      "hanh_vi_vi_pham": "Mua vật tư - Không hoàn tất các thủ tục mua sắm vật tư cần gấp trong thời gian quy định với số lượng lớn do lỗi chủ quan",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "G.II.01.3",
+      "ma_phu_luc_goc": "G.II.1.3",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Mua vật tư - Đề xuất vật tư thiết bị quá nhu cầu với số lượng lớn dẫn đến tồn kho không luân chuyển (trừ vật tư chỉ xác định chuẩn xác khi dừng máy, kiểm tra)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.01.4",
+      "ma_phu_luc_goc": "G.II.1.4",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Mua vật tư - Đề xuất mua sắm không đủ nhu cầu dẫn đến phải mua sắm với thủ tục gấp với số lượng/giá trị lớn",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.01.5",
+      "ma_phu_luc_goc": "G.II.1.6 (Gốc)",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Mua vật tư - Lập Tờ trình, Đề xuất mua sắm vật tư thiết bị không đúng biểu mẫu, không đầy đủ thông số kỹ thuật cần mua sắm và bị yêu cầu làm lại hoặc cung cấp bổ sung",
+      "don_vi_tinh": "Tờ trình",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Mã gốc bị nhảy số 1.6 (thiếu 1.5), đã đánh lại G.II.01.5"
+    },
+    {
+      "ma_tieu_chi": "G.II.01.6",
+      "ma_phu_luc_goc": "G.II.1.7 (Gốc)",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kế hoạch / Kỹ thuật",
+      "hanh_vi_vi_pham": "Mua vật tư - Tự ý thay đổi vật tư, thiết bị, chủng loại hoặc thông số kỹ thuật khi chưa được lãnh đạo thông qua",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Mã gốc là 1.7, đã chuẩn hóa thành G.II.01.6"
+    },
+    {
+      "ma_tieu_chi": "G.II.02.1",
+      "ma_phu_luc_goc": "G.II.2.1",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kho",
+      "hanh_vi_vi_pham": "Cấp vật tư, thiết bị - Lập phiếu đề xuất/Cấp vật tư, thiết bị không kịp thời nhưng chưa ảnh hưởng đến tiến độ công việc",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.02.2",
+      "ma_phu_luc_goc": "G.II.2.2",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kho",
+      "hanh_vi_vi_pham": "Cấp vật tư, thiết bị - Lập phiếu đề xuất/Cấp vật tư, thiết bị chậm, ảnh hưởng đến tiến độ thực hiện công việc nhưng chưa gây thiệt hại hoặc ảnh hưởng đến vận hành",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.02.3",
+      "ma_phu_luc_goc": "G.II.2.3",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kho",
+      "hanh_vi_vi_pham": "Cấp vật tư, thiết bị - Lập phiếu đề xuất/Cấp vật tư, thiết bị không kịp thời làm chậm tiến độ công trình, sửa chữa, sản xuất hoặc ảnh hưởng đến kế hoạch SXKD",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 70,
+      "diem_tru_htnv": 70,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.02.4",
+      "ma_phu_luc_goc": "G.II.2.4",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kho",
+      "hanh_vi_vi_pham": "Cấp vật tư, thiết bị - Lập phiếu đề xuất/Cấp vật tư, thiết bị chậm dẫn đến sự cố, ngừng/giảm khả năng vận hành, thiệt hại về tài chính hoặc ảnh hưởng nghiêm trọng đến SXKD",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX + Ghi nhận KPI Công ty"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "G.II.03.1",
+      "ma_phu_luc_goc": "G.II.3.1 (Gốc: 1)",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kỹ thuật / Kho",
+      "hanh_vi_vi_pham": "Quản lý vật tư thu hồi - Không cập nhật, ghi chép, theo dõi hoặc báo cáo vật tư thu hồi chưa đầy đủ, chưa kịp thời, nhưng vật tư vẫn được quản lý đầy đủ",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Chuẩn hóa mã cấp 4 từ 1 thành G.II.03.1"
+    },
+    {
+      "ma_tieu_chi": "G.II.03.2",
+      "ma_phu_luc_goc": "G.II.3.2 (Gốc: 2)",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kỹ thuật / Kho",
+      "hanh_vi_vi_pham": "Quản lý vật tư thu hồi - Quản lý vật tư thu hồi không đúng dẫn đến thất lạc, hư hỏng, không xác định được số lượng/chủng loại hoặc làm giảm giá trị sử dụng",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Chuẩn hóa mã cấp 4 từ 2 thành G.II.03.2"
+    },
+    {
+      "ma_tieu_chi": "G.II.03.3",
+      "ma_phu_luc_goc": "G.II.3.3 (Gốc: 3)",
+      "nhom_linh_vuc": "G - Đấu thầu, mua sắm vật tư, thiết bị",
+      "nhom_nghiep_vu": "II - Mua sắm, cấp phát, thu hồi vật tư thiết bị",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Khối Vật tư / Kỹ thuật / Kho",
+      "hanh_vi_vi_pham": "Quản lý vật tư thu hồi - Quản lý không đúng dẫn đến thất thoát tài sản, mất vật tư có giá trị, gây thiệt hại hoặc có dấu hiệu cố ý, che giấu",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Chuẩn hóa mã cấp 4 từ 3 thành G.II.03.3"
+    },
+    {
+      "ma_tieu_chi": "H.01.1",
+      "ma_phu_luc_goc": "H.1.1",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Lái xe để xảy ra va chạm giao thông khi đang thực hiện nhiệm vụ do lỗi chủ quan - Không thiệt hại về người, thiệt hại tài sản không đáng kể, phương tiện vẫn tiếp tục hoạt động",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "H.01.2",
+      "ma_phu_luc_goc": "H.1.2",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Lái xe để xảy ra va chạm giao thông khi đang thực hiện nhiệm vụ do lỗi chủ quan - Gây hư hỏng phương tiện hoặc tài sản, phải sửa chữa nhưng không thiệt hại về người và không ảnh hưởng nghiêm trọng nhiệm vụ",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "H.01.3",
+      "ma_phu_luc_goc": "H.1.3",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Lái xe để xảy ra va chạm giao thông khi đang thực hiện nhiệm vụ do lỗi chủ quan - Gây thiệt hại đáng kể về phương tiện, tài sản; gây thương tích cho người hoặc ảnh hưởng thực hiện nhiệm vụ",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 70,
+      "diem_tru_htnv": 70,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "H.01.4",
+      "ma_phu_luc_goc": "H.1.4",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Lái xe để xảy ra va chạm giao thông khi đang thực hiện nhiệm vụ do lỗi chủ quan - Gây thiệt hại nghiêm trọng về người, tài sản hoặc ảnh hưởng nghiêm trọng đến hoạt động của Công ty",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "H.02.1",
+      "ma_phu_luc_goc": "H.2.1",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Trực lái xe không đảm bảo việc phục vụ khi được huy động - Tự ý lái xe ra khỏi phạm vi công tác nhưng không báo cáo",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "H.02.2",
+      "ma_phu_luc_goc": "H.2.2",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Trực lái xe không đảm bảo việc phục vụ khi được huy động - Quản lý, bảo quản xe được giao không chặt chẽ (không biết người sử dụng xe, nguyên nhân hư hỏng xe)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.02.3",
+      "ma_phu_luc_goc": "H.2.3",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Trực lái xe không đảm bảo việc phục vụ khi được huy động - Thái độ phục vụ CBCNV không tốt, bị phản ánh",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.03.1",
+      "ma_phu_luc_goc": "H.3.1",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Không kiểm tra bảo dưỡng hàng ngày - Không quan sát toàn bộ bên ngoài và bên trong xe, phát hiện khiếm khuyết buồng lái, thùng xe, kính chắn gió, gương, biển số, nâng hạ kính, cửa, nắp động cơ, khung gầm, nhíp, vỏ xe và áp suất hơi",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.03.2",
+      "ma_phu_luc_goc": "H.3.2",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Không kiểm tra bảo dưỡng hàng ngày - Không kiểm tra hệ thống điện: Ắc quy, đồng hồ buồng lái, đèn tín hiệu, đèn chiếu sáng gần-xa, đèn phanh, còi, gạt nước, rửa kính, hệ thống lạnh",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.03.3",
+      "ma_phu_luc_goc": "H.3.3",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Không kiểm tra bảo dưỡng hàng ngày - Không kiểm tra hệ thống lái: hành trình tự do vành lái, trạng thái làm việc bộ trợ lực tay lái, rô-tuyn lái",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.03.4",
+      "ma_phu_luc_goc": "H.3.4",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Không kiểm tra bảo dưỡng hàng ngày - Không kiểm tra hệ thống thắng: trạng thái làm việc, đường ống dẫn hơi/dầu, độ mòn má thắng, đĩa thắng, dầu trợ lực thắng",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.03.5",
+      "ma_phu_luc_goc": "H.3.5",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Không kiểm tra bảo dưỡng hàng ngày - Không kiểm tra sự làm việc ổn định của động cơ, các cụm và tổng quát các hệ thống khác (nhiên liệu, bôi trơn, làm mát, truyền lực chính)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.03.6",
+      "ma_phu_luc_goc": "H.3.6",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Không kiểm tra bảo dưỡng hàng ngày - Không kiểm tra châm dầu bôi trơn động cơ, nước làm mát, dung dịch ắc quy, dầu thắng, dầu trợ lực tay lái… bơm mỡ các vị trí truyền động nếu có",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "H.03.7",
+      "ma_phu_luc_goc": "H.3.7",
+      "nhom_linh_vuc": "H - Quản lý, vận hành phương tiện (Lái xe)",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên lái xe / người được giao lái xe",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Lái xe",
+      "hanh_vi_vi_pham": "Không kiểm tra bảo dưỡng hàng ngày - Không vệ sinh sạch sẽ bên trong và bên ngoài xe (trừ trường hợp ngoại lệ)",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "I.01.1",
+      "ma_phu_luc_goc": "I.1.1",
+      "nhom_linh_vuc": "I - Công tác Y tế cơ quan",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên y tế",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Y tế",
+      "hanh_vi_vi_pham": "Cấp phát thuốc không đảm bảo chất lượng, thuốc hết hạn sử dụng, cấp phát nhầm thuốc - Được phát hiện kịp thời, chưa sử dụng và chưa ảnh hưởng đến người lao động",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "I.01.2",
+      "ma_phu_luc_goc": "I.1.2",
+      "nhom_linh_vuc": "I - Công tác Y tế cơ quan",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên y tế",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Y tế",
+      "hanh_vi_vi_pham": "Cấp phát thuốc không đảm bảo chất lượng, thuốc hết hạn sử dụng, cấp phát nhầm thuốc - Người lao động đã sử dụng thuốc nhưng chưa ghi nhận ảnh hưởng đến sức khỏe, phải theo dõi hoặc xử lý",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "I.01.3",
+      "ma_phu_luc_goc": "I.1.3",
+      "nhom_linh_vuc": "I - Công tác Y tế cơ quan",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên y tế",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Y tế",
+      "hanh_vi_vi_pham": "Cấp phát thuốc không đảm bảo chất lượng, thuốc hết hạn sử dụng, cấp phát nhầm thuốc - Gây ảnh hưởng đến sức khỏe người lao động",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": "Gốc để trống cột ATĐ -> Quy ước 0"
+    },
+    {
+      "ma_tieu_chi": "I.02",
+      "ma_phu_luc_goc": "I.2",
+      "nhom_linh_vuc": "I - Công tác Y tế cơ quan",
+      "nhom_nghiep_vu": "I - Vi phạm của nhân viên y tế",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Y tế",
+      "hanh_vi_vi_pham": "Nhân viên y tế từ chối xử lý các trường hợp khám, sơ cứu tại phòng y tế khi xảy ra các trường hợp bị chấn thương, tai nạn lao động",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 0,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "SUSPEND_HTNV_3_6_MONTHS",
+        "mo_ta": "Cắt HTNV 03-06 tháng"
+      },
+      "ghi_chu_ky_thuat": "Gốc ghi: Cắt hết tiền HTNV từ 03-06 tháng. Hệ thống trừ 100 điểm tháng hiện tại + khóa/cảnh báo 3-6 tháng"
+    },
+    {
+      "ma_tieu_chi": "J.I.01",
+      "ma_phu_luc_goc": "J.I.1",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "I - Vi phạm về công tác PCCC",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ / Đội PCCC",
+      "hanh_vi_vi_pham": "Không bảo đảm tình trạng sẵn sàng của phương tiện, thiết bị PCCC được giao quản lý, sử dụng khi xảy ra cháy, nổ hoặc khi kiểm tra phát hiện",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.I.02",
+      "ma_phu_luc_goc": "J.I.2",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "I - Vi phạm về công tác PCCC",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ / Đội PCCC",
+      "hanh_vi_vi_pham": "Sử dụng phương tiện, thiết bị PCCC không đúng quy trình, không đúng chủng loại hoặc không phù hợp với tình huống cháy, nổ, làm ảnh hưởng hiệu quả xử lý sự cố hoặc khi được yêu cầu",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.II.01.1",
+      "ma_phu_luc_goc": "J.II.1.1",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "II - Vi phạm về công tác bảo vệ, kiểm soát an ninh",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Không thực hiện hoặc thực hiện không đúng quy định kiểm soát người, phương tiện ra/vào Công ty, khu vực SXKD, khu vực hạn chế - Chưa ảnh hưởng đến an ninh, an toàn",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.II.01.2",
+      "ma_phu_luc_goc": "J.II.1.2",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "II - Vi phạm về công tác bảo vệ, kiểm soát an ninh",
+      "pham_vi_ap_dung": [
+        "CA_NHAN"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Không thực hiện hoặc thực hiện không đúng quy định kiểm soát người, phương tiện ra/vào Công ty, khu vực SXKD, khu vực hạn chế - Phải nhắc nhở, xử lý hoặc báo cáo nhưng chưa gây hậu quả",
+      "don_vi_tinh": "Lần",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "NONE",
+        "mo_ta": "Không liên đới (Chỉ trừ cá nhân)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.II.01.3",
+      "ma_phu_luc_goc": "J.II.1.3",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "II - Vi phạm về công tác bảo vệ, kiểm soát an ninh",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Không thực hiện hoặc thực hiện không đúng quy định kiểm soát người, phương tiện ra/vào Công ty, khu vực SXKD, khu vực hạn chế - Ảnh hưởng đến an ninh, trật tự, an toàn hoặc hoạt động sản xuất",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.II.01.4",
+      "ma_phu_luc_goc": "J.II.1.4",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "II - Vi phạm về công tác bảo vệ, kiểm soát an ninh",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Không thực hiện hoặc thực hiện không đúng quy định kiểm soát người, phương tiện ra/vào Công ty, khu vực SXKD, khu vực hạn chế - Gây sự cố, thiệt hại về tài sản, ảnh hưởng vận hành hoặc mất an toàn cho con người",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.II.02",
+      "ma_phu_luc_goc": "J.II.2",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "II - Vi phạm về công tác bảo vệ, kiểm soát an ninh",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Không phát hiện, ngăn chặn hoặc báo cáo kịp thời hành vi vi phạm, lấn chiếm hành lang, đất công trình và khu vực do Công ty quản lý",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.III.01.1",
+      "ma_phu_luc_goc": "J.III.1.1",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "III - Vi phạm về quản lý, bảo vệ tài sản",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Để xảy ra mất, hư hỏng vật tư, thiết bị, tài sản, dụng cụ hoặc phương tiện được giao trực tiếp quản lý, bảo vệ - Giá trị thiệt hại dưới 5.000.000 đồng",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.III.01.2",
+      "ma_phu_luc_goc": "J.III.1.2",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "III - Vi phạm về quản lý, bảo vệ tài sản",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Để xảy ra mất, hư hỏng vật tư, thiết bị, tài sản, dụng cụ hoặc phương tiện được giao trực tiếp quản lý, bảo vệ - Giá trị thiệt hại từ 5.000.000 đồng đến 10.000.000 đồng",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.III.01.3",
+      "ma_phu_luc_goc": "J.III.1.3",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "III - Vi phạm về quản lý, bảo vệ tài sản",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Để xảy ra mất, hư hỏng vật tư, thiết bị, tài sản, dụng cụ hoặc phương tiện được giao trực tiếp quản lý, bảo vệ - Giá trị thiệt hại trên 10.000.000 đồng",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.III.02.1",
+      "ma_phu_luc_goc": "J.III.2.1",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "III - Vi phạm về quản lý, bảo vệ tài sản",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Để xảy ra mất vật tư, thiết bị hoặc tài sản của Công ty trong khu vực thuộc phạm vi trực tiếp bảo vệ - Phát hiện, báo cáo kịp thời và thu hồi đầy đủ, chưa gây thiệt hại thực tế",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 20,
+      "diem_tru_htnv": 20,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.III.02.2",
+      "ma_phu_luc_goc": "J.III.2.2",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "III - Vi phạm về quản lý, bảo vệ tài sản",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Để xảy ra mất vật tư, thiết bị hoặc tài sản của Công ty trong khu vực thuộc phạm vi trực tiếp bảo vệ - Giá trị dưới 5 triệu đồng hoặc gây ảnh hưởng nhỏ đến hoạt động của đơn vị",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 30,
+      "diem_tru_htnv": 30,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Ghi nhận điểm thi đua Tập thể Phòng/PX (Nếu lỗi hệ thống/nhiều người)"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.III.02.3",
+      "ma_phu_luc_goc": "J.III.2.3",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "III - Vi phạm về quản lý, bảo vệ tài sản",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Để xảy ra mất vật tư, thiết bị hoặc tài sản của Công ty trong khu vực thuộc phạm vi trực tiếp bảo vệ - Giá trị từ 5 triệu đến dưới 10 triệu đồng, chưa thu hồi được hoặc ảnh hưởng hoạt động SX/công tác",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 50,
+      "diem_tru_htnv": 50,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Gợi ý liên đới Trưởng đơn vị / Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "J.III.02.4",
+      "ma_phu_luc_goc": "J.III.2.4",
+      "nhom_linh_vuc": "J - Công tác Bảo vệ, PCCC, An ninh",
+      "nhom_nghiep_vu": "III - Vi phạm về quản lý, bảo vệ tài sản",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI"
+      ],
+      "doi_tuong_ap_dung": "Nhân viên Bảo vệ",
+      "hanh_vi_vi_pham": "Để xảy ra mất vật tư, thiết bị hoặc tài sản của Công ty trong khu vực thuộc phạm vi trực tiếp bảo vệ - Giá trị từ 10 triệu đồng trở lên, không thu hồi được hoặc gây ảnh hưởng nghiêm trọng SX, an ninh, an toàn",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 100,
+      "diem_tru_htnv": 100,
+      "muc_do_lien_doi": {
+        "mode": "MANDATORY",
+        "mo_ta": "Bắt buộc liên đới Trưởng đơn vị & Tập thể Phòng/PX"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "STANDARD",
+        "mo_ta": "Không"
+      },
+      "ghi_chu_ky_thuat": null
+    },
+    {
+      "ma_tieu_chi": "K.01",
+      "ma_phu_luc_goc": "K",
+      "nhom_linh_vuc": "K - Vi phạm khác (Hội đồng quyết định)",
+      "nhom_nghiep_vu": "I - Các vi phạm khác ngoài danh mục",
+      "pham_vi_ap_dung": [
+        "CA_NHAN",
+        "DON_VI",
+        "CONG_TY"
+      ],
+      "doi_tuong_ap_dung": "Toàn Công ty",
+      "hanh_vi_vi_pham": "Những vi phạm khác không nêu trong Tiêu chí này, tùy theo mức độ nặng nhẹ mà Hội đồng đưa ra các mức trừ phù hợp (10 - 100 điểm)",
+      "don_vi_tinh": "Vụ việc",
+      "diem_tru_atd": 10,
+      "diem_tru_htnv": 10,
+      "muc_do_lien_doi": {
+        "mode": "OPTIONAL",
+        "mo_ta": "Tùy chọn theo Quyết định của Hội đồng"
+      },
+      "xu_ly_dac_biet": {
+        "rule_code": "CUSTOM_SCORE_10_100",
+        "mo_ta": "Nhập điểm tùy chỉnh (10-100)"
+      },
+      "ghi_chu_ky_thuat": "Điểm hiển thị 10 là mức sàn; Web App mở ô nhập số từ 10-100 và bắt buộc nhập biên bản/lý do"
+    }
+  ]
+}
